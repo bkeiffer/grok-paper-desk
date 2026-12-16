@@ -1,0 +1,3 @@
+2026-12-16 07:40:29 AZ [test] start: role test, branch ci-test, run 49822446609-1, trading day True
+2026-12-16 07:40:30 AZ [test] TEST data: SPY 1m bars 11, last 2026-12-16 09:40:00-05:00; expiries ['2026-12-16', '2026-12-17']; chain rows 248
+2026-12-16 07:40:30 AZ [test] paper runner started (pid 2499)
