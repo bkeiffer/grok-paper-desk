@@ -32,14 +32,16 @@ OWNED = ["PAPER_LEDGER", "PERFORMANCE", "SKIPPED_TRADES", "LOSS_REVIEWS", "DAILY
          "engine/logs", "APPROVED", "AUDIT_LOG", "STATE/actions", "KILL", "KILL_REASON.md", "PAUSE",
          "STRATEGY_LAB/premium_shadow.jsonl", "PERFORMANCE/strategy_stats.md", "PERFORMANCE/strategy_stats.json"]
 T0 = time.time()
+SKIPPED_IGNORED = set()
 
 def now(): return datetime.now(AZ)
 def say(msg):
     line = f"{now():%Y-%m-%d %H:%M:%S} AZ [{ARGS.role}] {msg}"
     print(line, flush=True)
     with open(os.path.join(ROOT, "engine", "logs", f"ci-{now():%Y-%m-%d}-{ARGS.role}.log"), "a") as f: f.write(line + "\n")   # one file per role: no merge conflicts
-def git(*a, check=True):
-    r = subprocess.run(["git", *a], cwd=ROOT, capture_output=True, text=True)
+def git(*a, check=True, timeout=120):
+    try: r = subprocess.run(["git", *a], cwd=ROOT, capture_output=True, text=True, timeout=timeout)   # a hung fetch/push must not freeze the loop
+    except subprocess.TimeoutExpired: r = subprocess.CompletedProcess(["git", *a], 124, "", f"timed out after {timeout}s")
     if check and r.returncode: raise RuntimeError(f"git {' '.join(a)}: {r.stderr.strip()[:300]}")
     return r
 def rd(path, default=None):
@@ -58,13 +60,27 @@ def guard_paper():
         sys.exit(1)
 
 def commit(msg):
-    git("add", "-A", "--", *[p for p in OWNED if os.path.exists(os.path.join(ROOT, p)) or git("ls-files", p, check=False).stdout])
+    # Dec 16, 2026 fix: "git add" exits 1 for an explicitly named path that .gitignore ignores (e.g. STRATEGY_LAB/premium_shadow.jsonl
+    # before it was whitelisted). That made every sync raise, so no state was pushed and no box controls were pulled. Ignored, untracked
+    # paths are now skipped (and reported once); a remaining add error falls back to adding each path on its own.
+    paths = [p for p in OWNED if os.path.exists(os.path.join(ROOT, p)) or git("ls-files", p, check=False).stdout]
+    keep = []
+    for p in paths:
+        if git("check-ignore", "-q", p, check=False).returncode == 0 and not git("ls-files", p, check=False).stdout:
+            if p not in SKIPPED_IGNORED: SKIPPED_IGNORED.add(p); say(f"commit: skipping {p} (ignored by .gitignore, not tracked)")
+            continue
+        keep.append(p)
+    if keep and git("add", "-A", "--", *keep, check=False).returncode:
+        for p in keep:
+            r = git("add", "-A", "--", p, check=False)
+            if r.returncode: say(f"commit: git add {p} failed: {r.stderr.strip()[:160]}")
     if git("diff", "--cached", "--quiet", check=False).returncode == 0: return False
     git("commit", "-q", "-m", msg); return True
 
 def sync(msg, push_now=False):
     """Commit local state, pull the box's changes (rebase), push. Returns True when the remote had new commits."""
-    commit(msg)
+    try: commit(msg)
+    except Exception as e: say(f"commit failed (still pulling box controls): {e}"); print(f"::warning::commit failed: {str(e)[:200]}", flush=True)
     git("fetch", "-q", "origin", BRANCH)
     behind = int(git("rev-list", "--count", f"HEAD..origin/{BRANCH}").stdout.strip() or 0)
     ahead = int(git("rev-list", "--count", f"origin/{BRANCH}..HEAD").stdout.strip() or 0)
@@ -162,7 +178,7 @@ def run_session(role, end_fn):
         if news or time.time() - last_push >= 300:
             lease_set(role, "running")
             try: sync(f"{role}: state {now():%H:%M}", push_now=True); last_push = time.time()
-            except Exception as e: say(f"sync failed: {e}")
+            except Exception as e: say(f"sync failed: {e}"); print(f"::warning::sync failed: {str(e)[:200]}", flush=True)
             if news: say("pulled box changes; controls now present: " + (", ".join(n for n in ("KILL", "PAUSE", "engine/STOP") if os.path.exists(os.path.join(ROOT, n))) or "none") + f"; owner={(rd('control/OWNER', 'actions') or '').strip()}")
         why = control_check()
         if why: stop_runner(why); lease_set(role, "done-control", reason=why); push(f"{role}: stopped ({why})"); return why

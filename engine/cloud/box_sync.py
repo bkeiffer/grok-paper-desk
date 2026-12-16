@@ -28,7 +28,7 @@ STATE_F = os.path.join(DESK, "STATE", f"cloud_sync_state{'' if BR == 'main' else
 PULL = ["PAPER_LEDGER/state.json", "PAPER_LEDGER/positions.json", "PAPER_LEDGER/fills.jsonl", "PAPER_LEDGER/closed_trades.jsonl", "PAPER_LEDGER/spread_fills.jsonl", "PAPER_LEDGER/spread_trades.jsonl",
         "PAPER_LEDGER/equity_log.csv", "PERFORMANCE/runner_heartbeat.json", "PERFORMANCE/status.json", "PERFORMANCE/report.md",
         "PERFORMANCE/GOAL_REACHED.md", "SKIPPED_TRADES/*", "LOSS_REVIEWS/*", "DAILY_REPORTS/*-scorecard.md",
-        "STRATEGY_LAB/shadow_signals.jsonl", "engine/logs/runner-*.log", "engine/logs/ci-*.log", "engine/logs/done.json",
+        "STRATEGY_LAB/shadow_signals.jsonl", "STRATEGY_LAB/premium_shadow.jsonl", "PERFORMANCE/strategy_stats.md", "PERFORMANCE/strategy_stats.json", "engine/logs/runner-*.log", "engine/logs/ci-*.log", "engine/logs/done.json",
         "APPROVED/processed/*", "APPROVED/.waiting.json", "STATE/actions/*"]
 SEED = PULL[:7] + ["PERFORMANCE/runner_heartbeat.json", "PERFORMANCE/status.json", "PERFORMANCE/report.md", "STRATEGY_LAB/shadow_signals.jsonl",
                    "LOSS_REVIEWS/*", "SKIPPED_TRADES/*", "engine/logs/done.json"]
