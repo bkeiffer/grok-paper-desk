@@ -24,9 +24,12 @@ def load():
 def save(s):
     jdump(STATE, s); jdump(POSV, s["positions"])
 
-def mult(p): return 100 if p["asset_type"] == "option" else 1
+def mult(p): return 100 if p["asset_type"] in ("option", "spread") else 1
 
-def pos_value(p): return p.get("last_bid", p["entry_price"]) * p["qty"] * mult(p)
+def pos_value(p):
+    if p.get("asset_type") == "spread":   # credit spread (engine/spreads.py): a liability = cost to close (shorts at ask, longs at bid)
+        return -min(float(p.get("last_close_cost", p.get("credit", 0.0))), float(p.get("width", 1e9))) * 100 * p["qty"]
+    return p.get("last_bid", p["entry_price"]) * p["qty"] * mult(p)
 
 def equity(s): return s["cash"] + sum(pos_value(p) for p in s["positions"])
 

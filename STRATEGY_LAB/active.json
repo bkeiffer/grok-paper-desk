@@ -62,11 +62,29 @@
       "midday": false,
       "previous_status": "active",
       "previous_reason": "SMALL-N PROBATION (added 2026-12-07, Renn's call 'win big, win small, lose small'): MIDDAY-ONLY, combined key levels (prior day/week/month H/L + daily/weekly floor pivots) break & retest on 5m bars. Lab 60d 5m midday filtered: n=27, 30% win, +$3.61/trade, +0.42R; avg win +4.07R vs avg loss -1.11R; excl. top-2 winners +0.06R (outlier-driven). Breakout-failexit alternative was -0.28R midday. Weekly analyst re-score disables it if this midday expectancy goes <= 0."
+    },
+    "premium-credit-spreads": {
+      "status": "active",
+      "reason": "ACTIVE (paper fills) from Dec 16, 2026. Renn Dec 15, 2026 10:14 PM AZ: 'Yes do it for spreads'. Gate met Dec 15 ~10:35 PM AZ: test_spreads 41/41, selftest ALL PASS, test_rebuild 58/58, synthetic_flow 75/75, test_dec15 46/46, live-loop dry run (real Yahoo chains, fake clock) with no stalls (2-6 s per loop) and the 1:50 PM AZ spread close firing. Defined-risk 0DTE put/call credit spreads and iron condors on SPY/QQQ/IWM, PAPER multi-leg fills (engine/spreads.py). Entries only when the checklist passes (EV > 0 after costs) 10:00-15:00 ET; max loss <= $100 and the daily budget; 1 position shared with long options; TP 50% of max profit, stop at a 2x-credit loss, closed by 1:50 PM AZ; no naked shorts, no rolling. To go back to log-only: set status to 'shadow' (no restart needed).",
+      "universe": [
+        "SPY 0DTE",
+        "QQQ 0DTE",
+        "IWM 0DTE"
+      ],
+      "windows": [],
+      "midday": false,
+      "structures": [
+        "put-credit-spread",
+        "call-credit-spread",
+        "iron-condor"
+      ],
+      "entry_window_et": "10:00-15:00",
+      "engine": "engine/spreads.py via engine/premium_shadow.py"
     }
   },
   "scale_ups": [],
   "premium_shadow": {
-    "status": "shadow",
+    "status": "logging (paper fills via premium-credit-spreads)",
     "strategies": [
       "put-credit-spread",
       "call-credit-spread",
@@ -77,6 +95,6 @@
       "QQQ",
       "IWM"
     ],
-    "note": "Dec 15, 2026: logged by engine/premium_shadow.py, no paper fills (ledger is single-leg long-only)."
+    "note": "Dec 15, 2026: logged by engine/premium_shadow.py every 15 min. Paper fills for these structures run through strategy 'premium-credit-spreads' (engine/spreads.py) only when its status is 'active'."
   }
 }

@@ -45,6 +45,9 @@ def main():
     for t in jl(P("PAPER_LEDGER", "closed_trades.jsonl")):
         if t.get("test"): continue
         groups["paper: " + str(t.get("strategy"))].append(float(t.get("pnl") or 0))
+    for t in jl(P("PAPER_LEDGER", "spread_trades.jsonl")):
+        if t.get("test"): continue
+        groups["paper: premium-credit-spreads/" + str(t.get("structure"))].append(float(t.get("pnl") or 0))
     for t in jl(P("STRATEGY_LAB", "premium_shadow.jsonl")):
         if t.get("kind") == "entry" and t.get("status") == "closed" and t.get("would_trade"):
             groups["shadow: " + str(t.get("strategy"))].append(float(t.get("pnl_usd") or 0))

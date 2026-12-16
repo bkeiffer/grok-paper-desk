@@ -54,6 +54,13 @@ def enter(t, s=None, allow_closed=False, sim=None, quote=None):
 
 def flatten(s, reason, sim=None):
     for p in list(s["positions"]):
+        if p.get("asset_type") == "spread":
+            try:
+                import spreads; spreads.flatten_one(s, p, reason)
+            except Exception as e:
+                audit(f"spread flatten error for {p.get('id')}: {type(e).__name__}: {e}; closing at the worst case (full width)")
+                import spreads; spreads.close_spread(s, p, p.get("width", 0), reason + " (error; closed at full width)", None)
+            continue
         q = quote_for(p, sim)
         if q and q.get("bid", 0) > 0: px = q["bid"]
         else:
@@ -80,6 +87,7 @@ def manage(sim=None, allow_closed=False):
     with ledger_lock():
         s = ledger.load(); ledger.roll_day(s); t_et = now_az().astimezone(ET)
         for p in list(s["positions"]):
+            if p.get("asset_type") == "spread": continue   # handled by spreads.manage below
             q = quote_for(p, sim); ok, why = quote_ok(q, allow_closed or bool(sim))
             late = (p["asset_type"] == "option" and p["option"]["expiry"] <= t_et.date().isoformat() and t_et.time() >= flatten_time(t_et.date()))
             if late:
@@ -90,6 +98,11 @@ def manage(sim=None, allow_closed=False):
             if q["bid"] <= p["stop"]: ledger.close_position(s, p, q["bid"], f"premium stop {p['stop']} hit (bid {q['bid']})", q)
             elif p.get("target") and q["bid"] >= p["target"]: ledger.close_position(s, p, q["bid"], f"target {p['target']} hit", q)
             elif p.get("time_stop_min") and held >= p["time_stop_min"]: ledger.close_position(s, p, q["bid"], f"time stop {p['time_stop_min']} min", q)
+        if any(p.get("asset_type") == "spread" for p in s["positions"]):
+            try:
+                import spreads; spreads.manage(s, t_et, allow_closed=allow_closed)
+            except Exception as e:
+                audit(f"spread manage error (skipped this loop): {type(e).__name__}: {e}")
         ledger.save(s)
         if os.path.exists(KILL_FILE) and (s["positions"] or not s["kill"].get("active")):
             trip_kill(s, "manual KILL file present", sim)

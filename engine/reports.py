@@ -7,7 +7,8 @@ from common import P, ET, AZ, now_az, iso, jlines, jdump, load_limits
 import ledger
 
 def _closed(include_test=False):
-    rows = jlines(ledger.CLOSED)
+    rows = jlines(ledger.CLOSED) + jlines(os.path.join(ledger.LEDGER, "spread_trades.jsonl"))   # spreads: engine/spreads.py
+    rows.sort(key=lambda r: r.get("exit_time", ""))
     return [r for r in rows if include_test or not r.get("test")]
 
 def loss_review(t):

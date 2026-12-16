@@ -25,18 +25,18 @@ A = ap.parse_args()
 DESK, CLONE, BR = A.desk, A.clone, A.branch
 STATE_F = os.path.join(DESK, "STATE", f"cloud_sync_state{'' if BR == 'main' else '-' + BR}.json")
 
-PULL = ["PAPER_LEDGER/state.json", "PAPER_LEDGER/positions.json", "PAPER_LEDGER/fills.jsonl", "PAPER_LEDGER/closed_trades.jsonl",
+PULL = ["PAPER_LEDGER/state.json", "PAPER_LEDGER/positions.json", "PAPER_LEDGER/fills.jsonl", "PAPER_LEDGER/closed_trades.jsonl", "PAPER_LEDGER/spread_fills.jsonl", "PAPER_LEDGER/spread_trades.jsonl",
         "PAPER_LEDGER/equity_log.csv", "PERFORMANCE/runner_heartbeat.json", "PERFORMANCE/status.json", "PERFORMANCE/report.md",
         "PERFORMANCE/GOAL_REACHED.md", "SKIPPED_TRADES/*", "LOSS_REVIEWS/*", "DAILY_REPORTS/*-scorecard.md",
         "STRATEGY_LAB/shadow_signals.jsonl", "engine/logs/runner-*.log", "engine/logs/ci-*.log", "engine/logs/done.json",
         "APPROVED/processed/*", "APPROVED/.waiting.json", "STATE/actions/*"]
-SEED = PULL[:5] + ["PERFORMANCE/runner_heartbeat.json", "PERFORMANCE/status.json", "PERFORMANCE/report.md", "STRATEGY_LAB/shadow_signals.jsonl",
+SEED = PULL[:7] + ["PERFORMANCE/runner_heartbeat.json", "PERFORMANCE/status.json", "PERFORMANCE/report.md", "STRATEGY_LAB/shadow_signals.jsonl",
                    "LOSS_REVIEWS/*", "SKIPPED_TRADES/*", "engine/logs/done.json"]
 CONTROL = ["KILL", "KILL_REASON.md", "PAUSE", "engine/STOP"]
 ENGINE_CODE = ["engine/" + f for f in ("common.py", "data.py", "executor.py", "key_levels.py", "ledger.py", "limits.py", "reports.py",
                "runner.py", "sources.py", "strategies.py", "backtest.py", "rescore.py", "README.md", "requirements.txt")] + \
               ["engine/cloud/ci_session.py", "engine/cloud/box_sync.py", "engine/cloud/owner.sh",
-              "engine/premium_shadow.py", "engine/pretrade_checklist.py", "engine/strategy_stats.py",
+              "engine/premium_shadow.py", "engine/spreads.py", "engine/pretrade_checklist.py", "engine/strategy_stats.py",
               "DESK_RULES/options_income_rules.md"]
 PUSH = ["DESK_RULES/limits.json", "DESK_RULES/catalyst_calendar.json", "STRATEGY_LAB/active.json", "STRATEGY_LAB/results.json",
         "STRATEGY_LAB/changelog.md"] + ENGINE_CODE

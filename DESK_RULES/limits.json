@@ -113,7 +113,7 @@
       ],
       "capital_note": "Renn, Dec 15, 2026, 9:50 PM AZ: paper capital set to $2,000 (owner-ordered capital reset). Daily hard max = 5% = $100 at $2,000. Max loss on any one trade <= the daily hard max. 1 position at a time at any equity. Long-option band $0.40-$0.65 and $65 per-contract cap unchanged: at $0.65 ask the -20% stop risks about $13 per contract, so up to 7 contracts fit in $100.",
       "premium_selling": {
-        "mode": "shadow",
+        "mode": "paper",
         "structures": [
           "put credit spread",
           "call credit spread",
@@ -134,7 +134,7 @@
           "wheel"
         ],
         "rolling": "no roll unless the new position passes every test",
-        "engine": "engine/premium_shadow.py logs hypothetical spreads only"
+        "engine": "engine/spreads.py: PAPER multi-leg fills for strategy premium-credit-spreads (STRATEGY_LAB/active.json status 'active' from Dec 16, 2026); engine/premium_shadow.py builds and logs candidates. Short legs only inside covered spreads; instruments.short_options stays false."
       }
     },
     "desk_10k": {

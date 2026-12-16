@@ -127,6 +127,16 @@ BUDGET_S = 60          # wall-clock budget for one shadow pass; never lets shado
 _T0 = {"t": 0.0}
 def _over_budget(): return time.time() - _T0["t"] > BUDGET_S
 
+def jl_today_entries(slot):
+    out = []
+    try:
+        for line in open(LOG):
+            try: r = json.loads(line)
+            except Exception: continue
+            if r.get("kind") == "entry" and r.get("slot") == slot: out.append(r)
+    except FileNotFoundError: pass
+    return out
+
 def scan(log=print):
     _T0["t"] = time.time()
     if data.hung_threads() > 0:
@@ -160,3 +170,10 @@ def scan(log=print):
         except Exception as e:
             log("PREMIUM-SHADOW %s: error %s: %s" % (sym, type(e).__name__, e))
     _mark_pass(chains, log)
+    try:
+        import spreads
+        if spreads.is_active():
+            cands = [r for r in jl_today_entries(slot) if r.get("would_trade")]
+            if cands: spreads.try_enter(cands, chains, log)
+    except Exception as e:
+        log("SPREAD entry error (skipped): %s: %s" % (type(e).__name__, e))
