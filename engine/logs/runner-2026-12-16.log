@@ -974,3 +974,18 @@
 2026-12-16 12:07:00 AZ entries check IWM 0DTE [midday]: 462 completed 1m bars, last 14:06 ET, age 1s, fresh signals 0
 2026-12-16 12:07:00 AZ entries check QQQ 0DTE [midday]: 594 completed 1m bars, last 14:06 ET, age 1s, fresh signals 0
 2026-12-16 12:07:01 AZ entries check SPY 0DTE [midday]: 573 completed 1m bars, last 14:06 ET, age 1s, fresh signals 0
+2026-12-16 12:08:01 AZ entries check IWM 0DTE [midday]: 463 completed 1m bars, last 14:07 ET, age 1s, fresh signals 0
+2026-12-16 12:08:01 AZ entries check QQQ 0DTE [midday]: 595 completed 1m bars, last 14:07 ET, age 1s, fresh signals 0
+2026-12-16 12:08:01 AZ entries check SPY 0DTE [midday]: 574 completed 1m bars, last 14:07 ET, age 1s, fresh signals 1 vwap-ema-trend-C
+2026-12-16 12:09:00 AZ entries check IWM 0DTE [midday]: 464 completed 1m bars, last 14:08 ET, age 0s, fresh signals 0
+2026-12-16 12:09:00 AZ entries check QQQ 0DTE [midday]: 596 completed 1m bars, last 14:08 ET, age 1s, fresh signals 0
+2026-12-16 12:09:00 AZ entries check SPY 0DTE [midday]: 575 completed 1m bars, last 14:08 ET, age 1s, fresh signals 1 vwap-ema-trend-C
+2026-12-16 12:10:00 AZ entries check IWM 0DTE [midday]: 465 completed 1m bars, last 14:09 ET, age 1s, fresh signals 0
+2026-12-16 12:10:00 AZ entries check QQQ 0DTE [midday]: 597 completed 1m bars, last 14:09 ET, age 1s, fresh signals 0
+2026-12-16 12:10:00 AZ entries check SPY 0DTE [midday]: 576 completed 1m bars, last 14:09 ET, age 1s, fresh signals 0
+2026-12-16 12:11:01 AZ entries check IWM 0DTE [midday]: 466 completed 1m bars, last 14:10 ET, age 1s, fresh signals 0
+2026-12-16 12:11:01 AZ entries check QQQ 0DTE [midday]: 598 completed 1m bars, last 14:10 ET, age 1s, fresh signals 1 ema13-reversion-P
+2026-12-16 12:11:01 AZ entries check SPY 0DTE [midday]: 577 completed 1m bars, last 14:10 ET, age 1s, fresh signals 0
+2026-12-16 12:12:00 AZ entries check IWM 0DTE [midday]: 467 completed 1m bars, last 14:11 ET, age 0s, fresh signals 0
+2026-12-16 12:12:00 AZ entries check QQQ 0DTE [midday]: 599 completed 1m bars, last 14:11 ET, age 0s, fresh signals 1 ema13-reversion-P
+2026-12-16 12:12:00 AZ entries check SPY 0DTE [midday]: 578 completed 1m bars, last 14:11 ET, age 1s, fresh signals 0
