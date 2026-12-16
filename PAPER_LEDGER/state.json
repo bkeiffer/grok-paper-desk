@@ -5,16 +5,13 @@
   "positions": [],
   "realized_total": -24.48,
   "day": {
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "start_equity": 2000.0,
     "realized": 0.0,
     "trades": 0
   },
   "kill": {
-    "active": true,
-    "since": "2026-12-15T07:30:44-07:00",
-    "date": "2026-12-15",
-    "reason": "manual KILL file present"
+    "active": false
   },
   "busted": false,
   "goal_reached": false,
