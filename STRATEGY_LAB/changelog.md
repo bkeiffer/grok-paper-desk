@@ -64,3 +64,13 @@ Every activation, kill, promotion and scale-up, with the reason.
 - Tests: new engine/tests/test_spreads.py 41/41; selftest ALL PASS (43); test_rebuild 58/58 (one check updated: only premium-credit-spreads may be active); synthetic_flow_test 75/75; test_dec15_changes 46/46. Live-loop dry run (temp desk, real Yahoo chains, fake clock Dec 16): loops 2-6 s, no stalls, open spread marked, 1:50 PM AZ close fired. SKEPTIC on the real desk: 0 hard / 0 warn.
 - STRATEGY_LAB/active.json: premium-credit-spreads = ACTIVE (paper fills) from Wed Dec 16. Long-option strategies unchanged (pm-break-retest shadow, rest inactive). limits.json premium_selling.mode = paper (descriptive; no limit loosened).
 - Backups: engine_backup_2026-12-15c/. Paper only; live_trading_enabled false.
+
+## 2026-12-15 22:45 AZ: Expansion research, micro futures / FX / spot crypto (ANALYST; Renn via Trading Desk) RESEARCH ONLY
+- Backtested 9 markets with 2 pre-set intraday candidates each (ORB and MR fade) on free Yahoo bars. Primary: 1h, ~730 days. Recent check: 5m, ~60 days.
+- Markets: MES/MNQ/M2K/MGC via ES=F/NQ=F/RTY=F/GC=F at micro multipliers; EURUSD/USDJPY/GBPUSD in 1,000-unit lots; BTC/ETH spot, long only.
+- Sizing: $2,000, $100 per trade and per day, 1 position. A trade is skipped if one unit risks more than $100.
+- Costs: futures $1.25/side + 1 tick per side; FX 1.0–1.5 pip spread + 0.2–0.3 pip slippage per side; crypto 0.25% taker + half-spread per side. Stress test at 2× costs.
+- Result: no candidate passes (OOS EV > 0, beats random p95, positive without top 2, positive at 2× costs, n ≥ 30). No pitches written. Verdict: drop all three for now.
+- Leads to re-test only: EURUSD asia-range-london-break and M2K 5m rth-open-orb (small n).
+- Files: STRATEGY_LAB/expansion_research.md, STRATEGY_LAB/expansion-2026-12-15/ (lab.py, fetch.py, results.json, trades_*.csv, data/), STRATEGY_LAB/expansion-2026-12-15-desk-lead-message.md.
+- No change to engine, limits.json, universe, strategies.py, active.json or runner. No orders. Paper only.
