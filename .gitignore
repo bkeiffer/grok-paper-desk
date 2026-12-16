@@ -26,6 +26,7 @@
 !/STRATEGY_LAB/results.json
 !/STRATEGY_LAB/changelog.md
 !/STRATEGY_LAB/shadow_signals.jsonl
+!/STRATEGY_LAB/premium_shadow.jsonl
 /STATE/*
 !/STATE/actions/
 /PAPER_LEDGER/archive/
