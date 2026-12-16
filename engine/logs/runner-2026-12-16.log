@@ -1099,3 +1099,28 @@
 2026-12-16 12:42:00 AZ entries check IWM 0DTE [midday]: 497 completed 1m bars, last 14:41 ET, age 1s, fresh signals 0
 2026-12-16 12:42:01 AZ entries check QQQ 0DTE [midday]: 629 completed 1m bars, last 14:41 ET, age 1s, fresh signals 0
 2026-12-16 12:42:01 AZ entries check SPY 0DTE [midday]: 608 completed 1m bars, last 14:41 ET, age 1s, fresh signals 0
+2026-12-16 12:43:01 AZ entries check IWM 0DTE [midday]: 498 completed 1m bars, last 14:42 ET, age 1s, fresh signals 0
+2026-12-16 12:43:01 AZ entries check QQQ 0DTE [midday]: 630 completed 1m bars, last 14:42 ET, age 1s, fresh signals 0
+2026-12-16 12:43:01 AZ entries check SPY 0DTE [midday]: 609 completed 1m bars, last 14:42 ET, age 1s, fresh signals 0
+2026-12-16 12:44:00 AZ entries check IWM 0DTE [midday]: 499 completed 1m bars, last 14:43 ET, age 0s, fresh signals 0
+2026-12-16 12:44:00 AZ entries check QQQ 0DTE [midday]: 631 completed 1m bars, last 14:43 ET, age 1s, fresh signals 0
+2026-12-16 12:44:00 AZ entries check SPY 0DTE [midday]: 610 completed 1m bars, last 14:43 ET, age 1s, fresh signals 0
+2026-12-16 12:45:00 AZ entries check IWM 0DTE [midday]: 500 completed 1m bars, last 14:44 ET, age 1s, fresh signals 0
+2026-12-16 12:45:00 AZ entries check QQQ 0DTE [midday]: 632 completed 1m bars, last 14:44 ET, age 1s, fresh signals 0
+2026-12-16 12:45:01 AZ entries check SPY 0DTE [midday]: 611 completed 1m bars, last 14:44 ET, age 1s, fresh signals 0
+2026-12-16 12:45:01 AZ PREMIUM-SHADOW SPY-put-credit-spread: credit 0.13 width 1.0 max loss $87.12 EV $1.1 would_trade=True [] (shadow, no order)
+2026-12-16 12:45:01 AZ PREMIUM-SHADOW SPY-call-credit-spread: credit 0.48 width 1.0 max loss $52.12 EV $5.92 would_trade=True [] (shadow, no order)
+2026-12-16 12:45:01 AZ PREMIUM-SHADOW SPY-iron-condor: credit 0.61 width 1.0 max loss $39.24 EV $4.65 would_trade=True [] (shadow, no order)
+2026-12-16 12:45:01 AZ PREMIUM-SHADOW QQQ-put-credit-spread: credit 0.13 width 1.0 max loss $87.12 EV $1.91 would_trade=True [] (shadow, no order)
+2026-12-16 12:45:01 AZ PREMIUM-SHADOW QQQ-call-credit-spread: credit 0.38 width 1.0 max loss $62.12 EV $8.46 would_trade=True [] (shadow, no order)
+2026-12-16 12:45:01 AZ PREMIUM-SHADOW QQQ-iron-condor: credit 0.51 width 1.0 max loss $49.24 EV $7.85 would_trade=True [] (shadow, no order)
+2026-12-16 12:45:03 AZ PREMIUM-SHADOW IWM-put-credit-spread: credit 0.08 width 1.0 max loss $92.12 EV $1.82 would_trade=True [] (shadow, no order)
+2026-12-16 12:45:03 AZ PREMIUM-SHADOW IWM-call-credit-spread: credit 0.2 width 1.0 max loss $80.12 EV $3.93 would_trade=True [] (shadow, no order)
+2026-12-16 12:45:03 AZ PREMIUM-SHADOW IWM-iron-condor: credit 0.28 width 1.0 max loss $72.24 EV $4.02 would_trade=True [] (shadow, no order)
+2026-12-16 12:45:04 AZ SPREAD no entry: QQQ-iron-condor: a leg quote is 912s old (> 900s) | QQQ-call-credit-spread: a leg quote is 912s old (> 900s) | SPY-iron-condor: a leg quote is 911s old (> 900s); short C 697.0 sits inside 90% of the expected move (0.78 < 0.86) | SPY-call-credit-spread: a leg quote is 909s old (> 900s); short C 697.0 sits inside 90% of the expected move (0.78 < 0.86) | IWM-iron-condor: a leg quote is 1014s old (> 900s) | IWM-call-credit-spread: a leg quote is 935s old (> 900s) | QQQ-put-credit-spread: a leg quote is 909s old (> 900s) | IWM-put-credit-spread: a leg quote is 1014s old (> 900s) | SPY-put-credit-spread: a leg quote is 911s old (> 900s)
+2026-12-16 12:46:00 AZ entries check IWM 0DTE [midday]: 501 completed 1m bars, last 14:45 ET, age 0s, fresh signals 0
+2026-12-16 12:46:00 AZ entries check QQQ 0DTE [midday]: 633 completed 1m bars, last 14:45 ET, age 0s, fresh signals 0
+2026-12-16 12:46:00 AZ entries check SPY 0DTE [midday]: 612 completed 1m bars, last 14:45 ET, age 1s, fresh signals 0
+2026-12-16 12:47:00 AZ entries check IWM 0DTE [midday]: 502 completed 1m bars, last 14:46 ET, age 1s, fresh signals 0
+2026-12-16 12:47:00 AZ entries check QQQ 0DTE [midday]: 634 completed 1m bars, last 14:46 ET, age 1s, fresh signals 0
+2026-12-16 12:47:01 AZ entries check SPY 0DTE [midday]: 613 completed 1m bars, last 14:46 ET, age 1s, fresh signals 0
