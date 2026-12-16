@@ -899,3 +899,22 @@
 2026-12-16 11:46:00 AZ entries check IWM 0DTE [midday]: 441 completed 1m bars, last 13:45 ET, age 1s, fresh signals 0
 2026-12-16 11:46:01 AZ entries check QQQ 0DTE [midday]: 573 completed 1m bars, last 13:45 ET, age 1s, fresh signals 2 orb-breakout-C, vwap-ema-trend-C
 2026-12-16 11:46:01 AZ entries check SPY 0DTE [midday]: 552 completed 1m bars, last 13:45 ET, age 1s, fresh signals 0
+2026-12-16 11:47:01 AZ entries check IWM 0DTE [midday]: 442 completed 1m bars, last 13:46 ET, age 1s, fresh signals 1 pm-break-retest-C
+2026-12-16 11:47:01 AZ signal pm-break-retest-C ignored: midday entries are off for it in active.json
+2026-12-16 11:47:01 AZ entries check QQQ 0DTE [midday]: 574 completed 1m bars, last 13:46 ET, age 1s, fresh signals 3 orb-breakout-C, vwap-ema-trend-C, pm-break-retest-C
+2026-12-16 11:47:01 AZ signal pm-break-retest-C ignored: midday entries are off for it in active.json
+2026-12-16 11:47:01 AZ entries check SPY 0DTE [midday]: 553 completed 1m bars, last 13:46 ET, age 1s, fresh signals 0
+2026-12-16 11:48:00 AZ entries check IWM 0DTE [midday]: 443 completed 1m bars, last 13:47 ET, age 0s, fresh signals 1 pm-break-retest-C
+2026-12-16 11:48:00 AZ signal pm-break-retest-C ignored: midday entries are off for it in active.json
+2026-12-16 11:48:00 AZ entries check QQQ 0DTE [midday]: 575 completed 1m bars, last 13:47 ET, age 1s, fresh signals 1 pm-break-retest-C
+2026-12-16 11:48:00 AZ signal pm-break-retest-C ignored: midday entries are off for it in active.json
+2026-12-16 11:48:00 AZ entries check SPY 0DTE [midday]: 554 completed 1m bars, last 13:47 ET, age 1s, fresh signals 0
+2026-12-16 11:49:00 AZ entries check IWM 0DTE [midday]: 444 completed 1m bars, last 13:48 ET, age 1s, fresh signals 0
+2026-12-16 11:49:00 AZ entries check QQQ 0DTE [midday]: 576 completed 1m bars, last 13:48 ET, age 1s, fresh signals 0
+2026-12-16 11:49:01 AZ entries check SPY 0DTE [midday]: 555 completed 1m bars, last 13:48 ET, age 1s, fresh signals 0
+2026-12-16 11:50:00 AZ entries check IWM 0DTE [midday]: 445 completed 1m bars, last 13:49 ET, age 1s, fresh signals 0
+2026-12-16 11:50:01 AZ entries check QQQ 0DTE [midday]: 577 completed 1m bars, last 13:49 ET, age 1s, fresh signals 0
+2026-12-16 11:50:01 AZ entries check SPY 0DTE [midday]: 556 completed 1m bars, last 13:49 ET, age 1s, fresh signals 0
+2026-12-16 11:51:00 AZ entries check IWM 0DTE [midday]: 446 completed 1m bars, last 13:50 ET, age 0s, fresh signals 0
+2026-12-16 11:51:00 AZ entries check QQQ 0DTE [midday]: 578 completed 1m bars, last 13:50 ET, age 0s, fresh signals 0
+2026-12-16 11:51:00 AZ entries check SPY 0DTE [midday]: 557 completed 1m bars, last 13:50 ET, age 1s, fresh signals 0
