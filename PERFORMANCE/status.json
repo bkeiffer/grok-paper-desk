@@ -1,0 +1,13 @@
+{
+  "equity": 475.52,
+  "starting_equity": 500.0,
+  "goal": 10000.0,
+  "goal_reached": false,
+  "busted": false,
+  "kill_active": true,
+  "open_positions": 0,
+  "profile": "challenge_200",
+  "broker": "local_ledger",
+  "live_trading_enabled": false,
+  "last_updated": "2026-12-15T14:21:59-07:00"
+}

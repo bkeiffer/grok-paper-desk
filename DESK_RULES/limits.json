@@ -1,0 +1,164 @@
+{
+  "_note": "Machine-enforced limits. Read by engine/limits.py on every check. Paper only. Going live requires Branden's written instruction; no code path here talks to a live broker.",
+  "mode": "paper",
+  "live_trading_enabled": false,
+  "autonomous_paper": true,
+  "broker": "local_ledger",
+  "alpaca_paper_endpoint_if_keys_supplied_later": "https://paper-api.alpaca.markets",
+  "active_profile": "challenge_200",
+  "profiles": {
+    "challenge_200": {
+      "description": "Grow paper equity to $10,000 with proper risk management. SPY 0DTE long calls/puts first. Approved by Branden Dec 4, 2026, 11:30 PM AZ. Tightened by Branden Dec 5, 2026, 12:43 AM AZ (via RISK): 5% risk per trade, -20% premium stop, 15-minute time stop, 10% daily loss stop. Changed by Renn Dec 8, 2026, 3:08 PM AZ: paper capital set to $500; the per-trade cap is replaced by a DAILY LOSS BUDGET of 5% of the day's starting equity ($25 at $500). A new trade's max risk must be <= the remaining budget = 5% of day-start equity - today's realized losses net of gains (never above 5%) - planned risk of any open position. max_risk_per_trade_pct 0.05 is kept as the single-trade ceiling (5% of day-start equity), so one trade may use the whole budget. daily_loss_stop_pct tightened 0.10 -> 0.05. Tighten again when the account scales to higher capital ranges. Renn Dec 8, 2026, 3:19 PM AZ: spend up to $65 per contract (ask <= $0.65) is approved; total loss stays capped by the 5% daily budget via the -20% stop.",
+      "starting_equity": 500.0,
+      "goal_equity": 10000.0,
+      "max_risk_per_trade_pct": 0.05,
+      "max_risk_per_trade_usd": null,
+      "premium_stop_pct": 0.2,
+      "premium_target_pct": 1.0,
+      "daily_loss_stop_pct": 0.05,
+      "daily_loss_stop_usd": null,
+      "max_open_positions_rules": [
+        {
+          "equity_below": 1000.0,
+          "max": 1
+        },
+        {
+          "equity_below": null,
+          "max": 2
+        }
+      ],
+      "allow_averaging_down": false,
+      "bust_equity_usd": 20.0,
+      "time_stop_minutes": 15,
+      "base_universe": [
+        "SPY 0DTE"
+      ],
+      "scaling_milestones": [
+        {
+          "equity_at_least": 1000.0,
+          "may_add": [
+            "QQQ 0DTE",
+            "SPY 1-2 DTE",
+            "QQQ 1-2 DTE"
+          ]
+        },
+        {
+          "equity_at_least": 3000.0,
+          "may_add": [
+            "liquid single-name watchlist options"
+          ]
+        }
+      ],
+      "scaling_rule": "An add-on universe is used only after STRATEGY_LAB shows positive net expectancy for it, and each scale-up is logged in STRATEGY_LAB/changelog.md.",
+      "primary_underlying": "SPY",
+      "primary_windows_note": "First hour and last hour are primary. Midday entries need the midday_filter. No new entries after 15:45 ET; all 0DTE flat by 15:55 ET.",
+      "midday_filter": {
+        "rule": "Midday entries only if (a) SPY 5-min volume >= rvol_min x its 20-day average for that time of day, or (b) a scheduled or breaking catalyst. Otherwise no midday entries. Each midday trade records the filter that allowed it.",
+        "rvol_min": 1.5,
+        "rvol_lookback_days": 20,
+        "scheduled_catalysts_file": "DESK_RULES/catalyst_calendar.json",
+        "breaking_news_source": "latest X_SCANS/*.md within the last 60 minutes, keyword match",
+        "breaking_news_keywords": [
+          "FOMC",
+          "Powell",
+          "Fed ",
+          "Federal Reserve",
+          "rate cut",
+          "rate hike",
+          "CPI",
+          "PPI",
+          "inflation",
+          "jobs report",
+          "payrolls",
+          "tariff",
+          "halt",
+          "circuit breaker",
+          "emergency",
+          "war",
+          "default",
+          "downgrade"
+        ]
+      },
+      "windows_et": {
+        "_note": "Defined in New York time so they follow the market through daylight-saving changes. Arizona does not observe DST: Nov-Mar the US session is 7:30 AM-2:00 PM AZ; Mar-Nov it is 6:30 AM-1:00 PM AZ.",
+        "first_hour": [
+          "09:30",
+          "10:30"
+        ],
+        "midday": [
+          "10:30",
+          "15:00"
+        ],
+        "last_hour": [
+          "15:00",
+          "15:45"
+        ],
+        "flatten_0dte_by": "15:55",
+        "early_close_last_entry": "12:30",
+        "early_close_flatten_by": "12:55"
+      },
+      "windows_arizona_winter": {
+        "first_hour": "7:30-8:30 AM",
+        "midday_filtered": "8:30 AM-1:00 PM",
+        "last_hour_entries": "1:00-1:45 PM",
+        "flatten_0dte_by": "1:55 PM"
+      },
+      "risk_model": "daily_loss_budget",
+      "daily_loss_budget_rule": "remaining = daily_loss_stop_pct x day.start_equity + min(0, day.realized) - sum(risk_usd of open positions), floored at 0; also capped by max_risk_per_trade_pct x day.start_equity (single-trade ceiling). Engine: limits.remaining_daily_budget(), used by runner.try_entries/pick_contract and limits.check_entry.",
+      "max_premium_per_contract_usd": 65.0,
+      "min_premium_per_contract_usd": 40.0,
+      "min_premium_note": "Renn approved Dec 14, 2026 (TIGHTENS): option entries only with ask $0.40-$0.65 ($40-$65 per contract). If no strike in the band passes the spread/quote-age filters the signal is skipped and logged. engine/common.py also enforces a hard minimum of $40."
+    },
+    "desk_10k": {
+      "description": "Original conservative desk profile, kept for later use.",
+      "starting_equity": 10000.0,
+      "goal_equity": null,
+      "max_risk_per_trade_pct": 0.01,
+      "max_risk_per_trade_usd": 100.0,
+      "daily_loss_stop_pct": null,
+      "daily_loss_stop_usd": 100.0,
+      "allow_averaging_down": false,
+      "bust_equity_usd": null,
+      "primary_underlying": null,
+      "premium_stop_pct": 0.5,
+      "max_open_positions_rules": [
+        {
+          "equity_below": null,
+          "max": 3
+        }
+      ]
+    }
+  },
+  "instruments": {
+    "allowed_asset_types": [
+      "option",
+      "stock"
+    ],
+    "allowed_sides": [
+      "BUY"
+    ],
+    "short_options": false,
+    "short_stock": false,
+    "leverage": false,
+    "margin": false,
+    "option_risk_definition": "(entry ask - premium stop) x 100 x contracts + round-trip fees. A gap through the stop can exceed this; the daily loss stop and kill switch are the backstop."
+  },
+  "fills": {
+    "buy_at": "ask",
+    "sell_at": "bid",
+    "max_quote_age_seconds": 120,
+    "commission_per_contract_usd": 0.03,
+    "require_regular_session_for_entries": true,
+    "commission_note": "0.03/contract approximates regulatory fees at a $0-commission broker; set 0.65 for a Schwab-style schedule."
+  },
+  "session_arizona": {
+    "note": "US regular session is 09:30-16:00 ET = 7:30 AM-2:00 PM AZ in winter (now), 6:30 AM-1:00 PM AZ in summer. Early closes 13:00 ET. engine/common.py holds the NYSE 2026-2027 calendar."
+  },
+  "data_sources": {
+    "bars_and_rvol": "Yahoo Finance 1m/5m bars (consolidated volume)",
+    "option_quotes": "Alpaca market data (indicative feed, real quote timestamps) when PAPER keys are in ~/trading-desk/.env; otherwise Yahoo option chain (age = last trade time)",
+    "webull": "read-only quotes via the chat connector only; all Webull accounts are real money; never call place_* tools",
+    "cboe": "403 from this box, not used"
+  },
+  "alpaca_paper_mirror": false
+}

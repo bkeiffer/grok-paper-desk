@@ -1,0 +1,38 @@
+{
+  "profile": "challenge_200",
+  "starting_equity": 500.0,
+  "cash": 475.52,
+  "positions": [],
+  "realized_total": -24.48,
+  "day": {
+    "date": "2026-12-15",
+    "start_equity": 475.52,
+    "realized": 0.0,
+    "trades": 0
+  },
+  "kill": {
+    "active": true,
+    "since": "2026-12-15T07:30:44-07:00",
+    "date": "2026-12-15",
+    "reason": "manual KILL file present"
+  },
+  "busted": false,
+  "goal_reached": false,
+  "seq": 1,
+  "created": "2026-12-04T23:42:53-07:00",
+  "note": "fresh ledger after test-dry-run",
+  "broker": "local_ledger (Alpaca paper not connected: no PAPER keys supplied)",
+  "capital_adjustments": [
+    {
+      "time": "2026-12-08T15:11:21-07:00",
+      "type": "capital_adjustment",
+      "from_equity": 200.0,
+      "to_equity": 500.0,
+      "amount": 300.0,
+      "trades_before": 0,
+      "instructed_by": "Renn",
+      "instruction": "Increase equity to $500.",
+      "note": "Documented paper capital adjustment, not trading P&L. starting_equity/cash/day.start_equity set 200 -> 500; ledger had zero trades since start."
+    }
+  ]
+}

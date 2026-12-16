@@ -1,0 +1,5 @@
+# PAPER engine runtime deps for GitHub Actions (pinned to the box venv, Dec 15, 2026)
+yfinance==1.8.0
+pandas==3.1.2
+numpy==2.5.5
+requests==2.34.2

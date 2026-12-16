@@ -1,0 +1,66 @@
+{
+  "updated": "2026-12-14T10:05:00-07:00",
+  "strategies": {
+    "orb-breakout": {
+      "status": "inactive",
+      "reason": "n=66, expectancy $-3.42/trade, avg -0.20R on 60d 5m base",
+      "universe": [
+        "SPY 0DTE"
+      ],
+      "windows": [],
+      "midday": false
+    },
+    "pm-break-retest": {
+      "status": "shadow",
+      "reason": "SHADOW since 2026-12-14 (Renn approved 'all of the above'): signals are detected and logged (runner log SHADOW lines + STRATEGY_LAB/shadow_signals.jsonl) but NO paper orders are placed. Why: trade 20261214-0001 bought 8 x $0.14 and stopped out in 28 s (-$24.48); ANALYST hunt 2026-12-14: far-OTM -0.76R vs near-the-money +0.07R, edge carried by 2 winners. The $0.40-$0.65 premium floor went live the same day. To restore: set status back to \"active\" (Renn decides; no code change, no restart needed; see engine/README.md). Previous: n=38, expectancy $+3.33/trade, avg +0.15R on 60d 5m base",
+      "universe": [
+        "SPY 0DTE"
+      ],
+      "windows": [
+        "first_hour"
+      ],
+      "midday": false,
+      "previous_status": "active",
+      "previous_reason": "n=38, expectancy $+3.33/trade, avg +0.15R on 60d 5m base"
+    },
+    "vwap-ema-trend": {
+      "status": "inactive",
+      "reason": "n=151, expectancy $-6.99/trade, avg -0.47R on 60d 5m base",
+      "universe": [
+        "SPY 0DTE"
+      ],
+      "windows": [],
+      "midday": false
+    },
+    "power-hour-momentum": {
+      "status": "inactive",
+      "reason": "n=33, expectancy $-10.89/trade, avg -0.70R on 60d 5m base",
+      "universe": [
+        "SPY 0DTE"
+      ],
+      "windows": [],
+      "midday": false
+    },
+    "ema13-reversion": {
+      "status": "inactive",
+      "reason": "comparison strategy (not momentum), kept inactive",
+      "universe": [
+        "SPY 0DTE"
+      ],
+      "windows": [],
+      "midday": false
+    },
+    "key-level-retest": {
+      "status": "inactive",
+      "reason": "KILLED (Renn approved inactive, 2026-12-14): midday entries were already off since the Dec 11 re-score (n=35, -0.29R); ANALYST hunt 2026-12-14: n=60, -0.47R, excl top-2 -0.65R, OOS -0.27R, second hunt in a row negative. Revert only if a new key-level variant shows OOS > 0, positive excl top-2, n >= 30. Previous: SMALL-N PROBATION (added 2026-12-07, Renn's call 'win big, win small, lose small'): MIDDAY-ONLY, combined key levels (prior day/week/month H/L + daily/weekly floor pivots) break & retest on 5m bars. Lab 60d 5m midday filtered: n=27, 30% win, +$3.61/trade, +0.42R; avg win +4.07R vs avg loss -1.11R; excl. top-2 winners +0.06R (outlier-driven). Breakout-failexit alternative was -0.28R midday. Weekly analyst re-score disables it if this midday expectancy goes <= 0.",
+      "universe": [
+        "SPY 0DTE"
+      ],
+      "windows": [],
+      "midday": false,
+      "previous_status": "active",
+      "previous_reason": "SMALL-N PROBATION (added 2026-12-07, Renn's call 'win big, win small, lose small'): MIDDAY-ONLY, combined key levels (prior day/week/month H/L + daily/weekly floor pivots) break & retest on 5m bars. Lab 60d 5m midday filtered: n=27, 30% win, +$3.61/trade, +0.42R; avg win +4.07R vs avg loss -1.11R; excl. top-2 winners +0.06R (outlier-driven). Breakout-failexit alternative was -0.28R midday. Weekly analyst re-score disables it if this midday expectancy goes <= 0."
+    }
+  },
+  "scale_ups": []
+}
