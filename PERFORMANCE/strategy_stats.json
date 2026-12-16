@@ -1,0 +1,152 @@
+{
+  "generated": "2026-12-16T14:05:00-07:00",
+  "equity": 2000.0,
+  "daily_hard_max_usd": 100.0,
+  "streak5_safe_max_loss_per_trade_usd": 20.0,
+  "per_trade_max_loss_usd": 100.0,
+  "premium_shadow_entries": 230,
+  "premium_shadow_would_trade": 90,
+  "premium_shadow_closed": 230,
+  "strategies": {
+    "paper: pm-break-retest": {
+      "n": 1,
+      "win_rate": 0.0,
+      "win_rate_95": [
+        0,
+        0.0
+      ],
+      "avg_win": 0.0,
+      "avg_loss": 24.48,
+      "ev_per_trade": -24.48,
+      "half_kelly_reference_only": null,
+      "longest_losing_streak": 1,
+      "trust": "low (n < 100)"
+    },
+    "shadow: IWM-call-credit-spread": {
+      "n": 10,
+      "win_rate": 0.4,
+      "win_rate_95": [
+        0.096,
+        0.704
+      ],
+      "avg_win": 7.88,
+      "avg_loss": 37.95,
+      "ev_per_trade": -19.62,
+      "half_kelly_reference_only": -1.245,
+      "longest_losing_streak": 6,
+      "trust": "low (n < 100)"
+    },
+    "shadow: IWM-iron-condor": {
+      "n": 2,
+      "win_rate": 0.5,
+      "win_rate_95": [
+        0,
+        1
+      ],
+      "avg_win": 5.76,
+      "avg_loss": 14.24,
+      "ev_per_trade": -4.24,
+      "half_kelly_reference_only": -0.368,
+      "longest_losing_streak": 1,
+      "trust": "low (n < 100)"
+    },
+    "shadow: IWM-put-credit-spread": {
+      "n": 14,
+      "win_rate": 1.0,
+      "win_rate_95": [
+        1.0,
+        1
+      ],
+      "avg_win": 9.17,
+      "avg_loss": 0.0,
+      "ev_per_trade": 9.17,
+      "half_kelly_reference_only": null,
+      "longest_losing_streak": 0,
+      "trust": "low (n < 100)"
+    },
+    "shadow: QQQ-call-credit-spread": {
+      "n": 12,
+      "win_rate": 0.583,
+      "win_rate_95": [
+        0.304,
+        0.862
+      ],
+      "avg_win": 14.88,
+      "avg_loss": 56.32,
+      "ev_per_trade": -14.79,
+      "half_kelly_reference_only": -0.497,
+      "longest_losing_streak": 3,
+      "trust": "low (n < 100)"
+    },
+    "shadow: QQQ-iron-condor": {
+      "n": 8,
+      "win_rate": 0.0,
+      "win_rate_95": [
+        0,
+        0.0
+      ],
+      "avg_win": 0.0,
+      "avg_loss": 23.12,
+      "ev_per_trade": -23.12,
+      "half_kelly_reference_only": null,
+      "longest_losing_streak": 8,
+      "trust": "low (n < 100)"
+    },
+    "shadow: QQQ-put-credit-spread": {
+      "n": 18,
+      "win_rate": 0.944,
+      "win_rate_95": [
+        0.839,
+        1
+      ],
+      "avg_win": 15.47,
+      "avg_loss": 5.12,
+      "ev_per_trade": 14.32,
+      "half_kelly_reference_only": 0.463,
+      "longest_losing_streak": 1,
+      "trust": "low (n < 100)"
+    },
+    "shadow: SPY-call-credit-spread": {
+      "n": 12,
+      "win_rate": 0.417,
+      "win_rate_95": [
+        0.138,
+        0.696
+      ],
+      "avg_win": 16.48,
+      "avg_loss": 41.41,
+      "ev_per_trade": -17.29,
+      "half_kelly_reference_only": -0.524,
+      "longest_losing_streak": 4,
+      "trust": "low (n < 100)"
+    },
+    "shadow: SPY-iron-condor": {
+      "n": 6,
+      "win_rate": 0.667,
+      "win_rate_95": [
+        0.289,
+        1
+      ],
+      "avg_win": 12.01,
+      "avg_loss": 17.74,
+      "ev_per_trade": 2.09,
+      "half_kelly_reference_only": 0.087,
+      "longest_losing_streak": 1,
+      "trust": "low (n < 100)"
+    },
+    "shadow: SPY-put-credit-spread": {
+      "n": 8,
+      "win_rate": 1.0,
+      "win_rate_95": [
+        1.0,
+        1
+      ],
+      "avg_win": 17.0,
+      "avg_loss": 0.0,
+      "ev_per_trade": 17.0,
+      "half_kelly_reference_only": null,
+      "longest_losing_streak": 0,
+      "trust": "low (n < 100)"
+    }
+  }
+}

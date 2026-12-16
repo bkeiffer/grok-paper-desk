@@ -4,3 +4,4 @@
 2026-12-16 10:51:05 AZ [pm] AM finished (done); taking over
 2026-12-16 10:51:05 AZ [pm] paper runner started (pid 7182)
 2026-12-16 10:51:07 AZ [pm] HANDOFF gap: AM last loop 10:51:00 -> PM first loop 10:51:06 = 6s
+2026-12-16 14:05:09 AZ [pm] paper runner stopped: daily reports done
