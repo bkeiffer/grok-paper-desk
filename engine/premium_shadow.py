@@ -9,7 +9,7 @@ fills, marks and the kill-switch flatten are not built or tested. Turning these 
 
 Structure (never naked): short strike = the strike nearest 1.0 x expected move OTM (expected move = S x ATM IV x sqrt(T)),
 wing 1 strike further OTM. Credit = short bid - long ask (worst case). Max loss = (width - credit) x 100 + fees."""
-import os, json, math
+import os, json, math, time
 from common import P, ET, now_az, iso, jappend, jlines, load_limits
 import data, pretrade_checklist as PC
 
@@ -110,7 +110,7 @@ def _mark_pass(chains=None, log=print):
     if not os.path.exists(LOG): return
     recs = jlines(LOG)
     opens = [r for r in recs if r.get("kind") == "entry" and r.get("status") == "open"]
-    if not opens: return
+    if not opens or _over_budget() or data.hung_threads() > 0: return
     chains = dict(chains or {})
     for r in opens:
         sym = r["underlying"]
@@ -123,7 +123,14 @@ def _mark_pass(chains=None, log=print):
         for r in recs: f.write(json.dumps(r, default=str) + "\n")
     os.replace(tmp, LOG)
 
+BUDGET_S = 60          # wall-clock budget for one shadow pass; never lets shadow work stall the trading loop
+_T0 = {"t": 0.0}
+def _over_budget(): return time.time() - _T0["t"] > BUDGET_S
+
 def scan(log=print):
+    _T0["t"] = time.time()
+    if data.hung_threads() > 0:
+        log("PREMIUM-SHADOW skipped: %d timed-out data threads still stuck" % data.hung_threads()); return
     t = now_az(); t_et = t.astimezone(ET)
     slot = t.strftime("%Y-%m-%d %H:") + "%02d" % ((t.minute // EVERY_MIN) * EVERY_MIN)
     if _LAST["slot"] == slot:
@@ -134,6 +141,7 @@ def scan(log=print):
     today = t_et.date().isoformat()
     chains = {}
     for sym in SYMS:
+        if _over_budget(): log("PREMIUM-SHADOW: time budget %ds used; rest skipped this pass" % BUDGET_S); break
         try:
             df = data.bars(sym, "1m", "1d")
             if df.empty: log("PREMIUM-SHADOW %s: no bars" % sym); continue

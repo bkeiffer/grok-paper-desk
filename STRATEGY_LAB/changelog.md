@@ -42,3 +42,16 @@ Every activation, kill, promotion and scale-up, with the reason.
 - Crew skills desk-hard-rules-preflight and ticket-validation-and-expiry: sync step added.
 - Tests: 7 workflow runs succeeded (test, AM->PM handoff 6 s gap, rollback via control/OWNER=box, KILL set/cleared from the box and created by the cloud on branch ci-test with a scratch desk). selftest ALL PASS. Secret scan 0 findings.
 - Backups: engine_backup_2026-12-15/. pm-break-retest stays shadow. Limits unchanged.
+
+## 2026-12-15 22:15 AZ (audit copy) - universe widened, paper capital $2,000, options-income rules (Renn's instructions Dec 15, 9:49 PM and 9:50 PM AZ)
+- Universe: Renn (9:49 PM AZ) said he never set the "SPY only / no extra stocks" rule and ordered it removed. It came from a Dec 5 Chief of Staff handoff note (do not add the 100 Friday-only stocks, do not build the regime bot). New rule: SCOUT and ANALYST may scan and pitch any liquid US-listed ticker. Engine-tradable universe is SPY, QQQ and IWM 0DTE, same rules (Renn 9:50 PM AZ: "widen it and do qqq and iwm"). Any other ticker only after ANALYST, SKEPTIC and RISK vet it and Renn OKs adding it to base_universe.
+- limits.json: base_universe SPY 0DTE -> SPY, QQQ, IWM 0DTE; starting_equity 500 -> 2000; max_open_positions_rules -> 1 at any equity (was 2 at >= $1,000; Renn: keep 1 position). Added universe_rule, research_scan_universe, capital_note, premium_selling (shadow). $65 cap, $0.40-$0.65 band, -20%/+100%, 15-min time stop, flat 1:55 PM AZ unchanged. Daily hard max stays 5% = $100 at $2,000.
+- Ledger: owner-ordered paper capital reset $475.52 -> $2,000.00, logged in capital_adjustments (type capital_reset, realized_total_at_reset -24.48). Fills, closed trades and equity log history kept; equity_log row added.
+- engine/desk_checks/skeptic_audit.py: cash reconciliation accounts for a capital_reset, otherwise the reset would read as a cash mismatch and create a KILL.
+- engine/executor.py and PIPELINE/validate.py: IWM labelled "IWM 0DTE" like SPY/QQQ.
+- engine/runner.py: non-SPY signal keys get a -SYMBOL suffix; calls engine/premium_shadow.py each loop (errors ignored, 60 s budget, skipped if data threads are stuck); strategy_stats after daily reports.
+- New: DESK_RULES/options_income_rules.md (all guide rules), engine/pretrade_checklist.py (validator checklist on stage 4/5; rejects EV <= 0 when win_prob is on the ticket, planned max loss > daily max, naked spread legs), engine/premium_shadow.py (SHADOW SPY/QQQ/IWM 0DTE put/call credit spreads and iron condors; no orders), engine/strategy_stats.py.
+- Premium-selling paper fills NOT enabled: ledger is single-leg long-only (allowed_sides BUY, short_options false).
+- Docs/skills updated: PIPELINE/CONTRACT.md, PIPELINE/README.md, DESK_RULES/rules.md, DESK_RULES/watchlist.md (IWM added), desk-hard-rules-preflight, pitch-format, ticket-validation-and-expiry, limit-change-recommendation (skills + SKILL_DRAFTS), /workspace/shared/trading/status.md.
+- Tests: selftest ALL PASS; test_rebuild 58/58 (expectations updated for $2,000 and 3 underlyings); synthetic_flow_test 75/75; new engine/tests/test_dec15_changes.py 46/46.
+- Backups: engine_backup_2026-12-15b/. Paper only; live_trading_enabled false.

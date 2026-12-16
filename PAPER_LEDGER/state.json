@@ -1,12 +1,12 @@
 {
   "profile": "challenge_200",
-  "starting_equity": 500.0,
-  "cash": 475.52,
+  "starting_equity": 2000.0,
+  "cash": 2000.0,
   "positions": [],
   "realized_total": -24.48,
   "day": {
     "date": "2026-12-15",
-    "start_equity": 475.52,
+    "start_equity": 2000.0,
     "realized": 0.0,
     "trades": 0
   },
@@ -33,6 +33,17 @@
       "instructed_by": "Renn",
       "instruction": "Increase equity to $500.",
       "note": "Documented paper capital adjustment, not trading P&L. starting_equity/cash/day.start_equity set 200 -> 500; ledger had zero trades since start."
+    },
+    {
+      "time": "2026-12-15T22:30:00-07:00",
+      "type": "capital_reset",
+      "from_equity": 475.52,
+      "to_equity": 2000.0,
+      "amount": 1524.48,
+      "instructed_by": "Renn",
+      "instruction": "Set capital to $2k (Dec 15, 2026, 9:50 PM AZ).",
+      "note": "Owner-ordered paper capital reset, not trading P&L. cash/starting_equity/day.start_equity set to 2000; flat, no open positions. realized_total and all ledger history (fills, closed trades, equity log) kept.",
+      "realized_total_at_reset": -24.48
     }
   ]
 }
