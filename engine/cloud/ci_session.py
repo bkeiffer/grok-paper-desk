@@ -29,7 +29,8 @@ STOP_FILE = "/tmp/ci_runner_stop"
 HB = os.path.join(ROOT, "PERFORMANCE", "runner_heartbeat.json")
 # Files this job owns and pushes. Box-owned files (rules, active.json, tickets, control) are only ever pulled here.
 OWNED = ["PAPER_LEDGER", "PERFORMANCE", "SKIPPED_TRADES", "LOSS_REVIEWS", "DAILY_REPORTS", "STRATEGY_LAB/shadow_signals.jsonl",
-         "engine/logs", "APPROVED", "AUDIT_LOG", "STATE/actions", "KILL", "KILL_REASON.md", "PAUSE"]
+         "engine/logs", "APPROVED", "AUDIT_LOG", "STATE/actions", "KILL", "KILL_REASON.md", "PAUSE",
+         "STRATEGY_LAB/premium_shadow.jsonl", "PERFORMANCE/strategy_stats.md", "PERFORMANCE/strategy_stats.json"]
 T0 = time.time()
 
 def now(): return datetime.now(AZ)

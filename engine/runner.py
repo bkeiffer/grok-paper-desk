@@ -172,7 +172,7 @@ def try_entries(s):
                 filt = midday_filter(sym, prof)
                 if not filt: executor.log_skip("ENGINE", f"midday signal without RVOL/catalyst filter: {sg['reason']}", sg["strategy"]); continue
             elif w not in c.get("windows", []): log(f"signal {sg['strategy']}-{sg['dir']} ignored: window {w} not enabled for it"); continue
-            key = f"{sg['strategy']}-{sg['dir']}-{sg['time']:%Y%m%d%H%M}"
+            key = f"{sg['strategy']}-{sg['dir']}-{sg['time']:%Y%m%d%H%M}" + ("" if sym == "SPY" else f"-{sym}")   # SPY keys unchanged
             if key in done_get(): continue
             done_set(key)
             if c["status"] == "shadow":
@@ -246,10 +246,19 @@ def loop_once(t):
         _phase("manage"); s = executor.manage()
         _phase("tickets"); executor.process_tickets()
         _phase("entries"); s = ledger.load(); try_entries(s)
+        try:   # SHADOW premium selling (Dec 15, 2026): logs only, never orders; any error is logged and ignored
+            _phase("premium shadow", 240)
+            import premium_shadow; premium_shadow.scan(log)
+        except Exception as e:
+            log(f"premium shadow error (ignored): {type(e).__name__}: {e}")
     if t >= b[1] + timedelta(minutes=5) and f"daily-{key}" not in done_get():
         _phase("daily reports", 900)
         executor.manage(allow_closed=True)
         import reports; reports.scorecard(); reports.performance_report(); reports.status()
+        try:
+            import strategy_stats; strategy_stats.main()
+        except Exception as e:
+            log(f"strategy_stats error (ignored): {type(e).__name__}: {e}")
         done_set(f"daily-{key}"); audit("Daily scorecard, PERFORMANCE/report.md and status.json updated.", "ENGINE")
     nxt = d + timedelta(days=1)
     while not is_trading_day(nxt): nxt += timedelta(days=1)

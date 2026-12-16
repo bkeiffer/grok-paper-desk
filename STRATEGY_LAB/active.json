@@ -14,7 +14,9 @@
       "status": "shadow",
       "reason": "SHADOW since 2026-12-14 (Renn approved 'all of the above'): signals are detected and logged (runner log SHADOW lines + STRATEGY_LAB/shadow_signals.jsonl) but NO paper orders are placed. Why: trade 20261214-0001 bought 8 x $0.14 and stopped out in 28 s (-$24.48); ANALYST hunt 2026-12-14: far-OTM -0.76R vs near-the-money +0.07R, edge carried by 2 winners. The $0.40-$0.65 premium floor went live the same day. To restore: set status back to \"active\" (Renn decides; no code change, no restart needed; see engine/README.md). Previous: n=38, expectancy $+3.33/trade, avg +0.15R on 60d 5m base",
       "universe": [
-        "SPY 0DTE"
+        "SPY 0DTE",
+        "QQQ 0DTE",
+        "IWM 0DTE"
       ],
       "windows": [
         "first_hour"
@@ -62,5 +64,19 @@
       "previous_reason": "SMALL-N PROBATION (added 2026-12-07, Renn's call 'win big, win small, lose small'): MIDDAY-ONLY, combined key levels (prior day/week/month H/L + daily/weekly floor pivots) break & retest on 5m bars. Lab 60d 5m midday filtered: n=27, 30% win, +$3.61/trade, +0.42R; avg win +4.07R vs avg loss -1.11R; excl. top-2 winners +0.06R (outlier-driven). Breakout-failexit alternative was -0.28R midday. Weekly analyst re-score disables it if this midday expectancy goes <= 0."
     }
   },
-  "scale_ups": []
+  "scale_ups": [],
+  "premium_shadow": {
+    "status": "shadow",
+    "strategies": [
+      "put-credit-spread",
+      "call-credit-spread",
+      "iron-condor"
+    ],
+    "underlyings": [
+      "SPY",
+      "QQQ",
+      "IWM"
+    ],
+    "note": "Dec 15, 2026: logged by engine/premium_shadow.py, no paper fills (ledger is single-leg long-only)."
+  }
 }

@@ -35,7 +35,9 @@ SEED = PULL[:5] + ["PERFORMANCE/runner_heartbeat.json", "PERFORMANCE/status.json
 CONTROL = ["KILL", "KILL_REASON.md", "PAUSE", "engine/STOP"]
 ENGINE_CODE = ["engine/" + f for f in ("common.py", "data.py", "executor.py", "key_levels.py", "ledger.py", "limits.py", "reports.py",
                "runner.py", "sources.py", "strategies.py", "backtest.py", "rescore.py", "README.md", "requirements.txt")] + \
-              ["engine/cloud/ci_session.py", "engine/cloud/box_sync.py", "engine/cloud/owner.sh"]
+              ["engine/cloud/ci_session.py", "engine/cloud/box_sync.py", "engine/cloud/owner.sh",
+              "engine/premium_shadow.py", "engine/pretrade_checklist.py", "engine/strategy_stats.py",
+              "DESK_RULES/options_income_rules.md"]
 PUSH = ["DESK_RULES/limits.json", "DESK_RULES/catalyst_calendar.json", "STRATEGY_LAB/active.json", "STRATEGY_LAB/results.json",
         "STRATEGY_LAB/changelog.md"] + ENGINE_CODE
 

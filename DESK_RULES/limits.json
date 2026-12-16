@@ -8,8 +8,8 @@
   "active_profile": "challenge_200",
   "profiles": {
     "challenge_200": {
-      "description": "Grow paper equity to $10,000 with proper risk management. SPY 0DTE long calls/puts first. Approved by Branden Dec 4, 2026, 11:30 PM AZ. Tightened by Branden Dec 5, 2026, 12:43 AM AZ (via RISK): 5% risk per trade, -20% premium stop, 15-minute time stop, 10% daily loss stop. Changed by Renn Dec 8, 2026, 3:08 PM AZ: paper capital set to $500; the per-trade cap is replaced by a DAILY LOSS BUDGET of 5% of the day's starting equity ($25 at $500). A new trade's max risk must be <= the remaining budget = 5% of day-start equity - today's realized losses net of gains (never above 5%) - planned risk of any open position. max_risk_per_trade_pct 0.05 is kept as the single-trade ceiling (5% of day-start equity), so one trade may use the whole budget. daily_loss_stop_pct tightened 0.10 -> 0.05. Tighten again when the account scales to higher capital ranges. Renn Dec 8, 2026, 3:19 PM AZ: spend up to $65 per contract (ask <= $0.65) is approved; total loss stays capped by the 5% daily budget via the -20% stop.",
-      "starting_equity": 500.0,
+      "description": "Grow paper equity to $10,000 with proper risk management. SPY 0DTE long calls/puts first. Approved by Branden Dec 4, 2026, 11:30 PM AZ. Tightened by Branden Dec 5, 2026, 12:43 AM AZ (via RISK): 5% risk per trade, -20% premium stop, 15-minute time stop, 10% daily loss stop. Changed by Renn Dec 8, 2026, 3:08 PM AZ: paper capital set to $500; the per-trade cap is replaced by a DAILY LOSS BUDGET of 5% of the day's starting equity ($25 at $500). A new trade's max risk must be <= the remaining budget = 5% of day-start equity - today's realized losses net of gains (never above 5%) - planned risk of any open position. max_risk_per_trade_pct 0.05 is kept as the single-trade ceiling (5% of day-start equity), so one trade may use the whole budget. daily_loss_stop_pct tightened 0.10 -> 0.05. Tighten again when the account scales to higher capital ranges. Renn Dec 8, 2026, 3:19 PM AZ: spend up to $65 per contract (ask <= $0.65) is approved; total loss stays capped by the 5% daily budget via the -20% stop. Renn Dec 15, 2026, 9:50 PM AZ: paper capital $2,000; SPY/QQQ/IWM 0DTE tradable; 1 position at a time.",
+      "starting_equity": 2000.0,
       "goal_equity": 10000.0,
       "max_risk_per_trade_pct": 0.05,
       "max_risk_per_trade_usd": null,
@@ -19,19 +19,17 @@
       "daily_loss_stop_usd": null,
       "max_open_positions_rules": [
         {
-          "equity_below": 1000.0,
-          "max": 1
-        },
-        {
           "equity_below": null,
-          "max": 2
+          "max": 1
         }
       ],
       "allow_averaging_down": false,
       "bust_equity_usd": 20.0,
       "time_stop_minutes": 15,
       "base_universe": [
-        "SPY 0DTE"
+        "SPY 0DTE",
+        "QQQ 0DTE",
+        "IWM 0DTE"
       ],
       "scaling_milestones": [
         {
@@ -107,7 +105,37 @@
       "daily_loss_budget_rule": "remaining = daily_loss_stop_pct x day.start_equity + min(0, day.realized) - sum(risk_usd of open positions), floored at 0; also capped by max_risk_per_trade_pct x day.start_equity (single-trade ceiling). Engine: limits.remaining_daily_budget(), used by runner.try_entries/pick_contract and limits.check_entry.",
       "max_premium_per_contract_usd": 65.0,
       "min_premium_per_contract_usd": 40.0,
-      "min_premium_note": "Renn approved Dec 14, 2026 (TIGHTENS): option entries only with ask $0.40-$0.65 ($40-$65 per contract). If no strike in the band passes the spread/quote-age filters the signal is skipped and logged. engine/common.py also enforces a hard minimum of $40."
+      "min_premium_note": "Renn approved Dec 14, 2026 (TIGHTENS): option entries only with ask $0.40-$0.65 ($40-$65 per contract). If no strike in the band passes the spread/quote-age filters the signal is skipped and logged. engine/common.py also enforces a hard minimum of $40.",
+      "universe_rule": "Renn, Dec 15, 2026, 9:49-9:50 PM AZ: the 'SPY only / no extra stocks' restriction is removed (Renn never set it; it came from a Dec 5 Chief of Staff handoff note about not adding a 100-stock Friday-only list or building the regime bot). Engine-tradable now: SPY, QQQ, IWM 0DTE, same rules. SCOUT and ANALYST may scan and pitch any liquid US-listed ticker; the engine trades any other ticker only after ANALYST, SKEPTIC and RISK vet it and it is added to base_universe with Renn's OK. QQQ and IWM come first because they have daily 0DTE expiries.",
+      "research_scan_universe": [
+        "any liquid US-listed ticker",
+        "priority: SPY, QQQ, IWM (daily 0DTE)"
+      ],
+      "capital_note": "Renn, Dec 15, 2026, 9:50 PM AZ: paper capital set to $2,000 (owner-ordered capital reset). Daily hard max = 5% = $100 at $2,000. Max loss on any one trade <= the daily hard max. 1 position at a time at any equity. Long-option band $0.40-$0.65 and $65 per-contract cap unchanged: at $0.65 ask the -20% stop risks about $13 per contract, so up to 7 contracts fit in $100.",
+      "premium_selling": {
+        "mode": "shadow",
+        "structures": [
+          "put credit spread",
+          "call credit spread",
+          "iron condor"
+        ],
+        "underlyings": [
+          "SPY",
+          "QQQ",
+          "IWM"
+        ],
+        "dte": 0,
+        "take_profit_pct_of_max_profit": 50,
+        "stop_loss_x_credit": 2,
+        "never": [
+          "naked/uncovered short options",
+          "cash-secured puts",
+          "covered calls",
+          "wheel"
+        ],
+        "rolling": "no roll unless the new position passes every test",
+        "engine": "engine/premium_shadow.py logs hypothetical spreads only"
+      }
     },
     "desk_10k": {
       "description": "Original conservative desk profile, kept for later use.",

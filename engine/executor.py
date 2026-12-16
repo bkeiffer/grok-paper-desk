@@ -145,7 +145,7 @@ def _universe_label(t, today):
         d += timedelta(days=1)
         if is_trading_day(d): dte += 1
     tag = "0DTE" if dte == 0 else ("1-2 DTE" if dte <= 2 else f"{dte}DTE")
-    return f"{u} {tag}" if u in ("SPY", "QQQ") else f"single-name option ({u} {tag})"
+    return f"{u} {tag}" if u in ("SPY", "QQQ", "IWM") else f"single-name option ({u} {tag})"
 
 def underlying_price(sym):
     """Latest 1-minute-bar price of the underlying: {"price", "age_s", "source"} or None. (Tests replace this via price_fn.)"""
