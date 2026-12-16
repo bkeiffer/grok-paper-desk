@@ -33,3 +33,12 @@ Every activation, kill, promotion and scale-up, with the reason.
 - README hibernation note + session_keepalive.sh comment updated (comment only). Backups: engine_backup_2026-12-15/.
 - Created PRIVATE repo github.com/bkeiffer/desk-uptime-probe (read-only Yahoo probe workflow, no engine code, no ledger, no secrets): Yahoo works from GitHub Actions.
 - No limits, strategy statuses, KILL/PAUSE/STOP files or runner process touched.
+
+## 2026-12-15 18:15 AZ - paper runner moved to GitHub Actions, public repo bkeiffer/grok-paper-desk (Renn chose this; executor)
+- runner.py: version 2026-12-15-actions-owner. On the box it will not start, and exits, while engine/SESSION_OWNER=actions. Cloud stop file wakes the sleep early. The cloud runner skips the pre-open insider scan and the Friday re-score. No limits or strategy logic changed.
+- ensure_runner.sh: syncs with the cloud first (engine/cloud/box_sync.py). With owner=actions it never starts a box runner and stops one if it finds it.
+- New engine/cloud/ci_session.py (cloud job driver: AM/PM handoff, state commits every 5 min, control poll every 20 s), box_sync.py (box pull/push, KILL/PAUSE/STOP three-way merge), owner.sh (rollback), engine/requirements.txt.
+- engine/SESSION_OWNER=actions since 18:06 AZ. The box runner pid 223622 was stopped by ensure_runner.sh (no STOP file).
+- Crew skills desk-hard-rules-preflight and ticket-validation-and-expiry: sync step added.
+- Tests: 7 workflow runs succeeded (test, AM->PM handoff 6 s gap, rollback via control/OWNER=box, KILL set/cleared from the box and created by the cloud on branch ci-test with a scratch desk). selftest ALL PASS. Secret scan 0 findings.
+- Backups: engine_backup_2026-12-15/. pm-break-retest stays shadow. Limits unchanged.
