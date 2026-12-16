@@ -79,3 +79,9 @@ Every activation, kill, promotion and scale-up, with the reason.
 - Fix: commit() skips ignored, untracked paths and falls back to a per-path add. sync() still fetches/rebases/pushes when commit fails, and emits a ::warning:: annotation. git() calls get a 120 s timeout. box_sync PULL now includes STRATEGY_LAB/premium_shadow.jsonl and PERFORMANCE/strategy_stats.md/.json. Repo .gitignore whitelists STRATEGY_LAB/premium_shadow.jsonl.
 - Tests: tests/test_rebuild 58/58, test_dec15_changes 46/46, test_spreads 41/41, desk_checks/selftest ALL PASS. Cloud: role=test on ci-test (run 49822446609) pushed "test: state" every ~60 s, committed premium_shadow.jsonl, in-session heartbeat, ledger kill.active false.
 - The running AM job keeps the old code until a new run starts. No limits, universe, active.json, OWNER, KILL/PAUSE/STOP touched. Backup: engine_backup_2026-12-16/. Paper only; live_trading_enabled false.
+
+## 2026-12-16 ~3:05 PM AZ: Wednesday strategy hunt (ANALYST, scheduled) RESEARCH ONLY
+- pm-break-retest VIX > 17.85 lead NOT CONFIRMED: OOS after Dec 14 n=2, both stops (-1.09R each); SPY full n=18 +0.37R but excl top-2 -0.21R; QQQ -0.24R; IWM stress -0.43R. Stays SHADOW.
+- Re-tested this week's logged signals (orb, ema13-reversion, vwap-ema-trend, key-level-retest, pm-break-retest midday) on SPY/QQQ/IWM 5m + SPY 1m at $2,000 / $100 budget / $0.40-0.65 band: all rejected. Lead: IWM vwap-ema-trend first hour n=41 +0.21R, excl top-2 -0.03R, stress -0.12R.
+- New hypotheses nr-pdhl-break and lunch-range-break: REJECTED.
+- No pitches, no recommendations. Files: STRATEGY_LAB/hunt-2026-12-16.md, hunt-2026-12-16/, hunt-2026-12-16-desk-lead-message.md. No change to engine, limits.json, active.json, strategies.py or runner. Paper only.
