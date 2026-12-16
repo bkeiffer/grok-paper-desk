@@ -36,7 +36,7 @@ def now(): return datetime.now(AZ)
 def say(msg):
     line = f"{now():%Y-%m-%d %H:%M:%S} AZ [{ARGS.role}] {msg}"
     print(line, flush=True)
-    with open(os.path.join(ROOT, "engine", "logs", f"ci-{now():%Y-%m-%d}.log"), "a") as f: f.write(line + "\n")
+    with open(os.path.join(ROOT, "engine", "logs", f"ci-{now():%Y-%m-%d}-{ARGS.role}.log"), "a") as f: f.write(line + "\n")   # one file per role: no merge conflicts
 def git(*a, check=True):
     r = subprocess.run(["git", *a], cwd=ROOT, capture_output=True, text=True)
     if check and r.returncode: raise RuntimeError(f"git {' '.join(a)}: {r.stderr.strip()[:300]}")
@@ -111,6 +111,7 @@ def claim(role):
     say(f"claimed {role} for {TODAY} (run {RUN_ID})")
 
 RUNNER = None
+GAP_DONE = []
 def start_runner():
     global RUNNER
     if os.path.exists(STOP_FILE): os.remove(STOP_FILE)
@@ -121,11 +122,12 @@ def start_runner():
 def runner_alive(): return RUNNER is not None and RUNNER.poll() is None
 def stop_runner(why, wait_for_loop=False):
     if not runner_alive(): return
-    if wait_for_loop:   # stop right after a loop finished, so the next runner's first loop follows within seconds
-        for _ in range(70):
+    if wait_for_loop:   # stop right after the NEXT loop finishes, so the PM runner's first loop follows within ~10-20 s
+        first = (jrd("PERFORMANCE/runner_heartbeat.json") or {}).get("last_loop_started")
+        for _ in range(150):
             hb = jrd("PERFORMANCE/runner_heartbeat.json") or {}
-            if hb.get("phase") == "sleep" and hb.get("by") == "loop": break
-            time.sleep(1)
+            if hb.get("last_loop_started") != first and hb.get("phase") == "sleep": break
+            time.sleep(0.5)
     open(STOP_FILE, "w").write(why)
     for _ in range(90):
         if not runner_alive(): break
@@ -141,7 +143,8 @@ def control_check():
     return None
 
 def dispatch_pm():
-    r = subprocess.run(["gh", "workflow", "run", "paper-session.yml", "--ref", BRANCH, "-f", "role=pm"], cwd=ROOT, capture_output=True, text=True)
+    cmd = ["gh", "workflow", "run", "paper-session.yml", "--ref", BRANCH, "-f", "role=pm"] + (["-f", f"extra_args={ARGS.pm_args}"] if ARGS.pm_args else [])
+    r = subprocess.run(cmd, cwd=ROOT, capture_output=True, text=True)
     say("dispatched PM job" if r.returncode == 0 else f"PM dispatch failed: {r.stderr.strip()[:200]}")
 
 def at(hhmm): h, m = map(int, hhmm.split(":")); return datetime.combine(now().date(), dtime(h, m), AZ)
@@ -159,7 +162,7 @@ def run_session(role, end_fn):
             lease_set(role, "running")
             try: sync(f"{role}: state {now():%H:%M}", push_now=True); last_push = time.time()
             except Exception as e: say(f"sync failed: {e}")
-            if news: say("pulled box changes: " + ", ".join(n for n in ("KILL", "PAUSE", "engine/STOP", "control/OWNER") if os.path.exists(os.path.join(ROOT, n))) or "pulled box changes")
+            if news: say("pulled box changes; controls now present: " + (", ".join(n for n in ("KILL", "PAUSE", "engine/STOP") if os.path.exists(os.path.join(ROOT, n))) or "none") + f"; owner={(rd('control/OWNER', 'actions') or '').strip()}")
         why = control_check()
         if why: stop_runner(why); lease_set(role, "done-control", reason=why); push(f"{role}: stopped ({why})"); return why
         if not runner_alive():
@@ -200,10 +203,12 @@ def main():
     say("PM ready; waiting for the AM handoff")
     while True:
         guard_paper()
+        am = None
         try:
-            if remote_has_news(): git("rebase", "-q", "--autostash", "-X", "theirs", f"origin/{BRANCH}", check=False)
-        except Exception as e: say(f"fetch failed: {e}")
-        am = jrd(lease_path("am"))
+            git("fetch", "-q", "origin", BRANCH)
+            r = git("show", f"origin/{BRANCH}:{lease_path('am')}", check=False)   # read the AM lease straight from the remote
+            am = json.loads(r.stdout) if r.returncode == 0 and r.stdout.strip() else None
+        except Exception as e: say(f"fetch failed: {e}"); time.sleep(3); continue
         if am and str(am.get("status", "")).startswith("done"): say(f"AM finished ({am.get('status')}); taking over"); break
         if am and lease_age(am) > 12 * 60: say(f"AM lease stale ({lease_age(am):.0f}s); AM job presumed dead; taking over"); break
         if not am and now() >= at("07:15"): say("no AM job today; taking over now"); break
@@ -211,6 +216,10 @@ def main():
         why = control_check()
         if why: say(f"not running: {why}"); lease_set("pm", "done-control", reason=why); push("pm: not started"); return
         time.sleep(3)
+    # take over: bring in the AM job's final state. Local changes here are only the PM lease/log, so a hard reset is safe.
+    commit("pm: pre-takeover")
+    if git("rebase", "-q", "-X", "theirs", f"origin/{BRANCH}", check=False).returncode:
+        git("rebase", "--abort", check=False); git("reset", "-q", "--hard", f"origin/{BRANCH}"); say("rebase failed; reset to the remote state")
     am = jrd(lease_path("am")) or {}
     def pm_end():
         d = jrd("engine/logs/done.json") or {}
@@ -218,8 +227,17 @@ def main():
         if now() >= at(ARGS.end): return "PM end time"
         if time.time() >= hard_end: return "PM job time limit"
         return None
-    first = {}
-    why = run_session("pm", pm_end)
+    def gap_note():
+        try:
+            for _ in range(30):
+                hb = jrd("PERFORMANCE/runner_heartbeat.json") or {}
+                if hb.get("version") and hb.get("started", "") >= am_ready_ts and hb.get("last_loop_started"): break
+                time.sleep(1)
+            a = datetime.fromisoformat(am.get("last_loop_started")); b = datetime.fromisoformat(hb["last_loop_started"])
+            say(f"HANDOFF gap: AM last loop {a:%H:%M:%S} -> PM first loop {b:%H:%M:%S} = {(b - a).total_seconds():.0f}s")
+        except Exception as e: say(f"handoff gap not measurable: {e}")
+    am_ready_ts = now().isoformat(timespec="seconds")
+    why = run_session("pm", lambda: (gap_note() if not GAP_DONE.append(1) and len(GAP_DONE) == 1 else None) or pm_end())
     stop_runner(why); lease_set("pm", "done", reason=why, am_last_loop_started=am.get("last_loop_started")); push(f"pm: {why}")
     say(f"PM done: {why}")
 
@@ -259,6 +277,7 @@ if __name__ == "__main__":
     ap.add_argument("--role", choices=["am", "pm", "test"], required=True)
     ap.add_argument("--handoff", default="10:50"); ap.add_argument("--dispatch-at", default="10:15"); ap.add_argument("--end", default="14:40")
     ap.add_argument("--max-minutes", type=int, default=345); ap.add_argument("--test-minutes", type=float, default=6)
+    ap.add_argument("--pm-args", default="", help="tests only: extra args for the dispatched PM job")
     ap.add_argument("--force", action="store_true", help="run on a non-trading day (tests on a test branch only)")
     ARGS = ap.parse_args()
     BRANCH = os.environ.get("GITHUB_REF_NAME") or git("rev-parse", "--abbrev-ref", "HEAD").stdout.strip()

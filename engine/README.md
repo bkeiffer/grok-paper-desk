@@ -50,3 +50,27 @@ day on Dec 15 but its own 5-minute lines froze in lockstep with the runner (08:2
 07:30-08:20 AZ while the keep-awake routine's agent run was alive; after that run ended, 283 of 385 session minutes were frozen.
 Nothing on-box can fix this. The real fix is to run the paper runner off-box (see /workspace/desk-uptime-fix/).
 Check a session: venv python engine/desk_checks/session_gap_report.py YYYY-MM-DD 120  (PASS = no gap > 120 s, 07:30-13:55 AZ).
+
+## Dec 15, 2026 (evening): the paper runner now runs on GitHub Actions (public repo bkeiffer/grok-paper-desk)
+Renn chose a public repo for the full session (accepting the GitHub terms risk). Paper only: local_ledger broker, Yahoo data, no secrets
+(only the workflow's built-in GITHUB_TOKEN). The workflow's first step fails the job if limits.json is not paper / live_trading_enabled != false.
+- Jobs (.github/workflows/paper-session.yml, driver engine/cloud/ci_session.py), weekdays; NYSE holidays skipped via common.is_trading_day.
+  AM cron 06:43 AZ (backups 07:03, 07:19). The AM job dispatches the PM job from 10:15 AZ (backup crons 10:07, 10:31).
+  Handoff at 10:50 AZ, only once the PM job is installed and READY: the AM runner is stopped right after a loop (cloud stop file, ~1 s),
+  its final state is pushed, and the PM job (polling every 3 s) pulls it and starts its runner. Tested: 6 s gap. If no PM job shows up,
+  the AM job keeps running for up to 5 h 45 min. If the AM job dies (lease older than 12 min), the PM job takes over at once.
+  PM ends after the daily reports (~14:05 AZ; hard stop 14:40). Leases (STATE/actions/<role>-<date>.json) allow one run per role per day.
+  The cloud runner skips the pre-open SEC insider scan and the Friday engine re-score (those stay box/crew jobs).
+- State: the job commits PAPER_LEDGER, PERFORMANCE, SKIPPED_TRADES, LOSS_REVIEWS, DAILY_REPORTS scorecards, shadow_signals, runner/ci logs,
+  done.json, APPROVED/processed and cloud audit lines every 5 min and at handoff/end.
+- Box side: ensure_runner.sh first runs engine/cloud/box_sync.py (clone at /workspace/grok-paper-desk; safe when the box wakes late).
+  It pulls those files into this desk, merges control files both ways, and pushes rules, active.json, engine code and new APPROVED tickets.
+  While engine/SESSION_OWNER = actions, ensure_runner.sh never starts a box runner (it stops one), and runner.py exits at once on the box.
+- KILL / PAUSE / engine/STOP: three-way merge against the last sync (STATE/cloud_sync_state.json). A KILL made on the box reaches the
+  cloud on the next box sync (crew preflight / ensure_runner.sh); the cloud job pulls within 20 s, and the runner then flattens and blocks
+  entries. A KILL made by the cloud engine comes back to the box on the next sync. Deleting KILL on the box (Renn only) propagates too.
+  engine/STOP on the box ends the cloud job. Tested Dec 15 on branch ci-test with a scratch desk (real KILL/PAUSE/STOP never touched).
+- ROLLBACK to box-only (one line): /workspace/GROK_TRADING_DESK/engine/cloud/owner.sh box
+  (pushes control/OWNER=box, the cloud job stops within ~20 s, pulls its final state, disables the workflow, starts the box runner).
+  Back to cloud: engine/cloud/owner.sh actions.  Status: engine/cloud/owner.sh status.
+- Check a session: python3 engine/cloud/box_sync.py && <venv python> engine/desk_checks/session_gap_report.py YYYY-MM-DD 120
