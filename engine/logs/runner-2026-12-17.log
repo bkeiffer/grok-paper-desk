@@ -12,3 +12,21 @@
 2026-12-17 07:30:59 AZ PREMIUM-SHADOW IWM-put-credit-spread: credit 0.09 width 1.0 max loss $91.12 EV $-2.22 would_trade=False ['EV -2.22 <= 0'] (shadow, no order)
 2026-12-17 07:30:59 AZ PREMIUM-SHADOW IWM-call-credit-spread: credit 0.13 width 1.0 max loss $87.12 EV $-0.14 would_trade=False ['EV -0.14 <= 0'] (shadow, no order)
 2026-12-17 07:30:59 AZ PREMIUM-SHADOW IWM-iron-condor: credit 0.22 width 1.0 max loss $78.24 EV $-10.69 would_trade=False ['EV -10.69 <= 0'] (shadow, no order)
+2026-12-17 07:32:00 AZ entries check IWM 0DTE [first_hour]: 233 completed 1m bars, last 09:31 ET, age 0s, fresh signals 0
+2026-12-17 07:32:00 AZ entries check QQQ 0DTE [first_hour]: 328 completed 1m bars, last 09:31 ET, age 0s, fresh signals 0
+2026-12-17 07:32:00 AZ entries check SPY 0DTE [first_hour]: 327 completed 1m bars, last 09:31 ET, age 1s, fresh signals 0
+2026-12-17 07:33:00 AZ entries check IWM 0DTE [first_hour]: 234 completed 1m bars, last 09:32 ET, age 0s, fresh signals 1 pm-break-retest-C
+2026-12-17 07:33:00 AZ SHADOW pm-break-retest-C-202612170933-IWM: pm-break-retest-C spot 261.18 [first_hour] NO order placed (shadow mode); would have bought 9 x IWM261217C00262000 at ask $0.57
+2026-12-17 07:33:01 AZ entries check QQQ 0DTE [first_hour]: 329 completed 1m bars, last 09:32 ET, age 1s, fresh signals 1 pm-break-retest-C
+2026-12-17 07:33:01 AZ SHADOW pm-break-retest-C-202612170933-QQQ: pm-break-retest-C spot 652.15 [first_hour] NO order placed (shadow mode); would have bought 8 x QQQ261217C00659000 at ask $0.61
+2026-12-17 07:33:01 AZ entries check SPY 0DTE [first_hour]: 328 completed 1m bars, last 09:32 ET, age 1s, fresh signals 1 pm-break-retest-C
+2026-12-17 07:33:01 AZ SHADOW pm-break-retest-C-202612170933: pm-break-retest-C spot 706.44 [first_hour] NO order placed (shadow mode); would have bought 8 x SPY261217C00711000 at ask $0.60
+2026-12-17 07:34:00 AZ entries check IWM 0DTE [first_hour]: 235 completed 1m bars, last 09:33 ET, age 1s, fresh signals 1 pm-break-retest-C
+2026-12-17 07:34:01 AZ entries check QQQ 0DTE [first_hour]: 330 completed 1m bars, last 09:33 ET, age 1s, fresh signals 1 pm-break-retest-C
+2026-12-17 07:34:01 AZ entries check SPY 0DTE [first_hour]: 329 completed 1m bars, last 09:33 ET, age 1s, fresh signals 1 pm-break-retest-C
+2026-12-17 07:35:01 AZ entries check IWM 0DTE [first_hour]: 236 completed 1m bars, last 09:34 ET, age 1s, fresh signals 0
+2026-12-17 07:35:01 AZ entries check QQQ 0DTE [first_hour]: 331 completed 1m bars, last 09:34 ET, age 1s, fresh signals 0
+2026-12-17 07:35:01 AZ entries check SPY 0DTE [first_hour]: 330 completed 1m bars, last 09:34 ET, age 1s, fresh signals 0
+2026-12-17 07:36:00 AZ entries check IWM 0DTE [first_hour]: 237 completed 1m bars, last 09:35 ET, age 1s, fresh signals 0
+2026-12-17 07:36:00 AZ entries check QQQ 0DTE [first_hour]: 332 completed 1m bars, last 09:35 ET, age 1s, fresh signals 0
+2026-12-17 07:36:00 AZ entries check SPY 0DTE [first_hour]: 331 completed 1m bars, last 09:35 ET, age 1s, fresh signals 0
