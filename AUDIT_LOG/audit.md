@@ -44,3 +44,6 @@ EXECUTOR (paper engine): PAPER SPREAD OPEN 1 x IWM 2026-12-17 -263P/+262P (put-c
 
 ## 2026-12-17 11:02 MST / 13:02 ET
 EXECUTOR (paper engine): PAPER SPREAD CLOSE 1 x IWM 2026-12-17 -263P/+262P at cost 0.04 (shorts at ask, longs at bid; whole spread, no legging out). Reason: take profit: cost 0.04 <= 50% of credit 0.09. P&L USD +4.88 (0.05R of max loss USD 91.12). Position 20261217-0004.
+
+## 2026-12-17 11:15 MST / 13:15 ET
+EXECUTOR (paper engine): PAPER SPREAD OPEN 1 x SPY 2026-12-17 -714P/+713P (put-credit-spread) credit 0.17 (shorts at bid, longs at ask), width 1, max loss USD 83.12, max profit USD 16.88, breakevens [713.83], EV after costs USD 0.05. TP at cost 0.08, stop at cost 0.51, close by 1:50 PM AZ. Limits PASS. Position 20261217-0005.
