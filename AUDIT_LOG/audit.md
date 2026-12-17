@@ -29,3 +29,12 @@ EXECUTOR (paper engine): PAPER SPREAD OPEN 1 x QQQ 2026-12-17 -658P/+657P (put-c
 
 ## 2026-12-17 09:47 MST / 11:47 ET
 EXECUTOR (paper engine): PAPER SPREAD CLOSE 1 x QQQ 2026-12-17 -658P/+657P at cost 0.03 (shorts at ask, longs at bid; whole spread, no legging out). Reason: take profit: cost 0.03 <= 50% of credit 0.20. P&L USD +16.88 (0.21R of max loss USD 80.12). Position 20261217-0002.
+
+## 2026-12-17 10:51 MST / 12:51 ET
+ENGINE: Paper runner started (pid 6967, 2026-12-15-actions-owner).
+
+## 2026-12-17 10:51 MST / 12:51 ET
+EXECUTOR (paper engine): PAPER SPREAD OPEN 1 x IWM 2026-12-17 -263P/+262P (put-credit-spread) credit 0.09 (shorts at bid, longs at ask), width 1, max loss USD 91.12, max profit USD 8.88, breakevens [262.91], EV after costs USD 0.6. TP at cost 0.04, stop at cost 0.27, close by 1:50 PM AZ. Limits PASS. Position 20261217-0003.
+
+## 2026-12-17 10:56 MST / 12:56 ET
+EXECUTOR (paper engine): PAPER SPREAD CLOSE 1 x IWM 2026-12-17 -263P/+262P at cost 0.03 (shorts at ask, longs at bid; whole spread, no legging out). Reason: take profit: cost 0.03 <= 50% of credit 0.09. P&L USD +5.88 (0.06R of max loss USD 91.12). Position 20261217-0003.
