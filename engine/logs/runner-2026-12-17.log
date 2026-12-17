@@ -785,3 +785,19 @@
 2026-12-17 11:01:00 AZ entries check IWM 0DTE [midday]: 431 completed 1m bars, last 13:00 ET, age 1s, fresh signals 0
 2026-12-17 11:01:00 AZ entries check QQQ 0DTE [midday]: 537 completed 1m bars, last 13:00 ET, age 1s, fresh signals 0
 2026-12-17 11:01:00 AZ entries check SPY 0DTE [midday]: 521 completed 1m bars, last 13:00 ET, age 1s, fresh signals 0
+2026-12-17 11:02:00 AZ entries check IWM 0DTE [midday]: 432 completed 1m bars, last 13:01 ET, age 1s, fresh signals 0
+2026-12-17 11:02:01 AZ entries check QQQ 0DTE [midday]: 538 completed 1m bars, last 13:01 ET, age 1s, fresh signals 0
+2026-12-17 11:02:01 AZ entries check SPY 0DTE [midday]: 522 completed 1m bars, last 13:01 ET, age 1s, fresh signals 0
+2026-12-17 11:03:00 AZ entries check IWM 0DTE [midday]: 433 completed 1m bars, last 13:02 ET, age 1s, fresh signals 0
+2026-12-17 11:03:00 AZ entries check QQQ 0DTE [midday]: 539 completed 1m bars, last 13:02 ET, age 1s, fresh signals 0
+2026-12-17 11:03:01 AZ entries check SPY 0DTE [midday]: 523 completed 1m bars, last 13:02 ET, age 1s, fresh signals 0
+2026-12-17 11:04:00 AZ entries check IWM 0DTE [midday]: 434 completed 1m bars, last 13:03 ET, age 1s, fresh signals 0
+2026-12-17 11:04:00 AZ entries check QQQ 0DTE [midday]: 540 completed 1m bars, last 13:03 ET, age 1s, fresh signals 0
+2026-12-17 11:04:00 AZ entries check SPY 0DTE [midday]: 524 completed 1m bars, last 13:03 ET, age 1s, fresh signals 0
+2026-12-17 11:05:00 AZ entries check IWM 0DTE [midday]: 435 completed 1m bars, last 13:04 ET, age 0s, fresh signals 1 vwap-ema-trend-C
+2026-12-17 11:05:00 AZ entries check QQQ 0DTE [midday]: 541 completed 1m bars, last 13:04 ET, age 1s, fresh signals 0
+2026-12-17 11:05:00 AZ entries check SPY 0DTE [midday]: 525 completed 1m bars, last 13:04 ET, age 1s, fresh signals 0
+2026-12-17 11:05:02 AZ WARNING option chain SPY: Alpaca failed (ValueError); falling back to Yahoo Finance (option timestamps delayed ~15 min)
+2026-12-17 11:06:00 AZ entries check IWM 0DTE [midday]: 436 completed 1m bars, last 13:05 ET, age 0s, fresh signals 1 vwap-ema-trend-C
+2026-12-17 11:06:00 AZ entries check QQQ 0DTE [midday]: 542 completed 1m bars, last 13:05 ET, age 1s, fresh signals 1 vwap-ema-trend-C
+2026-12-17 11:06:00 AZ entries check SPY 0DTE [midday]: 526 completed 1m bars, last 13:05 ET, age 1s, fresh signals 1 vwap-ema-trend-C
