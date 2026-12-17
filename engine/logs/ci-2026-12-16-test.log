@@ -2,3 +2,4 @@
 2026-12-16 18:34:11 AZ [test] option chain source: Alpaca market data (indicative)
 2026-12-16 18:34:12 AZ [test] TEST data: SPY 1m bars 390, last 2026-12-16 15:59:00-05:00; expiries ['2026-12-17', '2026-12-18']; chain rows 370; chain source: Alpaca market data (data.alpaca.markets, indicative options feed / IEX stocks) (age = quote timestamp); chain quote age median 15553s, min 15552s
 2026-12-16 18:34:12 AZ [test] paper runner started (pid 2184)
+2026-12-16 18:37:13 AZ [test] paper runner stopped: test finished
