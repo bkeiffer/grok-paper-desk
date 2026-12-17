@@ -1364,3 +1364,4 @@
 2026-12-17 13:45:02 AZ PREMIUM-SHADOW IWM-iron-condor: credit 0.09 width 1.0 max loss $91.24 EV $-10.09 would_trade=False ['EV -10.09 <= 0'] (shadow, no order)
 2026-12-17 13:45:02 AZ SPREAD no entry: SPY-call-credit-spread: outside spread entry window 10:00-15:00 ET; short call inside the quarterly ETF ex-dividend window (early-assignment risk)
 2026-12-17 13:47:00 AZ WARNING option chain SPY: Alpaca failed (ValueError); falling back to Yahoo Finance (option timestamps delayed ~15 min)
+2026-12-17 14:05:18 AZ cloud stop file found (actions job handoff/end); exiting

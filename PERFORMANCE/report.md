@@ -1,10 +1,10 @@
 # Grok Trading Desk: $200 to $10k paper challenge, performance report
-Generated Wed Dec 16, 2026 02:05 PM AZ. Paper only; local ledger; real money disabled.
+Generated Thu Dec 17, 2026 02:05 PM AZ. Paper only; local ledger; real money disabled.
 
-**Equity $2,000.00** (start $2,000.00, return +0.0%). Goal $10,000: 20.0% of the way. Busted: no. Kill switch: off. Max drawdown (daily closes): 4.9%.
+**Equity $2,044.52** (start $2,000.00, return +2.2%). Goal $10,000: 20.4% of the way. Busted: no. Kill switch: off. Max drawdown (daily closes): 4.9%.
 
 ## Overall
-Trades 1, win rate 0%, avg win $0.00, avg loss $-24.48, expectancy $-24.48/trade, avg -1.00R, net P&L $-24.48.
+Trades 5, win rate 80%, avg win $11.13, avg loss $-24.48, expectancy $+4.01/trade, avg -0.10R, net P&L $+20.04.
 
 ## Equity curve (end of day)
 | Date | Equity |
@@ -18,15 +18,20 @@ Trades 1, win rate 0%, avg win $0.00, avg loss $-24.48, expectancy $-24.48/trade
 | 2026-12-14 | $475.52 |
 | 2026-12-15 | $2,000.00 |
 | 2026-12-16 | $2,000.00 |
+| 2026-12-17 | $2,044.52 |
 
 ## Per strategy
 | Strategy | Trades | Win rate | Avg R | Avg win | Avg loss | Expectancy | P&L |
 |---|---|---|---|---|---|---|---|
 | pm-break-retest | 1 | 0% | -1.00 | $0.00 | $-24.48 | $-24.48 | $-24.48 |
+| premium-credit-spreads | 4 | 100% | +0.13 | $11.13 | $0.00 | $+11.13 | $+44.52 |
 
 
 ## Midday trades by filter
-No midday trades yet.
+| Strategy | Trades | Win rate | Avg R | Avg win | Avg loss | Expectancy | P&L |
+|---|---|---|---|---|---|---|---|
+|  | 4 | 100% | +0.13 | $11.13 | $0.00 | $+11.13 | $+44.52 |
+
 
 ## Active strategies
 - orb-breakout: inactive (n=66, expectancy $-3.42/trade, avg -0.20R on 60d 5m base); windows []
@@ -42,14 +47,6 @@ No midday trades yet.
 - 2026-12-14T07:45 pm-break-retest SPY261214C00719000 $-24.48: premium stop 0.11 hit (bid 0.11)
 
 ## Changes made (STRATEGY_LAB/changelog.md, latest)
-
-## 2026-12-15 22:45 AZ: Expansion research, micro futures / FX / spot crypto (ANALYST; Renn via Trading Desk) RESEARCH ONLY
-- Backtested 9 markets with 2 pre-set intraday candidates each (ORB and MR fade) on free Yahoo bars. Primary: 1h, ~730 days. Recent check: 5m, ~60 days.
-- Markets: MES/MNQ/M2K/MGC via ES=F/NQ=F/RTY=F/GC=F at micro multipliers; EURUSD/USDJPY/GBPUSD in 1,000-unit lots; BTC/ETH spot, long only.
-- Sizing: $2,000, $100 per trade and per day, 1 position. A trade is skipped if one unit risks more than $100.
-- Costs: futures $1.25/side + 1 tick per side; FX 1.0–1.5 pip spread + 0.2–0.3 pip slippage per side; crypto 0.25% taker + half-spread per side. Stress test at 2× costs.
-- Result: no candidate passes (OOS EV > 0, beats random p95, positive without top 2, positive at 2× costs, n ≥ 30). No pitches written. Verdict: drop all three for now.
-- Leads to re-test only: EURUSD asia-range-london-break and M2K 5m rth-open-orb (small n).
 - Files: STRATEGY_LAB/expansion_research.md, STRATEGY_LAB/expansion-2026-12-15/ (lab.py, fetch.py, results.json, trades_*.csv, data/), STRATEGY_LAB/expansion-2026-12-15-desk-lead-message.md.
 - No change to engine, limits.json, universe, strategies.py, active.json or runner. No orders. Paper only.
 ## 2026-12-16 07:50 AZ: Cloud sync fix, engine/cloud/ci_session.py + box_sync.py + repo .gitignore (Trading Desk executor) ENGINE OPS
@@ -57,3 +54,11 @@ No midday trades yet.
 - Fix: commit() skips ignored, untracked paths and falls back to a per-path add. sync() still fetches/rebases/pushes when commit fails, and emits a ::warning:: annotation. git() calls get a 120 s timeout. box_sync PULL now includes STRATEGY_LAB/premium_shadow.jsonl and PERFORMANCE/strategy_stats.md/.json. Repo .gitignore whitelists STRATEGY_LAB/premium_shadow.jsonl.
 - Tests: tests/test_rebuild 58/58, test_dec15_changes 46/46, test_spreads 41/41, desk_checks/selftest ALL PASS. Cloud: role=test on ci-test (run 49822446609) pushed "test: state" every ~60 s, committed premium_shadow.jsonl, in-session heartbeat, ledger kill.active false.
 - The running AM job keeps the old code until a new run starts. No limits, universe, active.json, OWNER, KILL/PAUSE/STOP touched. Backup: engine_backup_2026-12-16/. Paper only; live_trading_enabled false.
+
+## 2026-12-16 ~3:05 PM AZ: Wednesday strategy hunt (ANALYST, scheduled) RESEARCH ONLY
+- pm-break-retest VIX > 17.85 lead NOT CONFIRMED: OOS after Dec 14 n=2, both stops (-1.09R each); SPY full n=18 +0.37R but excl top-2 -0.21R; QQQ -0.24R; IWM stress -0.43R. Stays SHADOW.
+- Re-tested this week's logged signals (orb, ema13-reversion, vwap-ema-trend, key-level-retest, pm-break-retest midday) on SPY/QQQ/IWM 5m + SPY 1m at $2,000 / $100 budget / $0.40-0.65 band: all rejected. Lead: IWM vwap-ema-trend first hour n=41 +0.21R, excl top-2 -0.03R, stress -0.12R.
+- New hypotheses nr-pdhl-break and lunch-range-break: REJECTED.
+- No pitches, no recommendations. Files: STRATEGY_LAB/hunt-2026-12-16.md, hunt-2026-12-16/, hunt-2026-12-16-desk-lead-message.md. No change to engine, limits.json, active.json, strategies.py or runner. Paper only.
+
+- 2026-12-16 ~6:15 PM AZ | Desk Lead | Alpaca paper-data feed wired for the GitHub Actions runner (Renn approved Option B: "Wire Alpaca paper feed into GitHub Actions"). engine/sources.py: alpaca_keys() reads ~/trading-desk/.env when it exists (box unchanged), otherwise ALPACA_API_KEY / ALPACA_SECRET_KEY / ALPACA_PAPER_TRADE from the environment; still refuses ALPACA_PAPER_TRADE=false; keys never logged. .github/workflows/paper-session.yml passes the two repo secrets plus ALPACA_PAPER_TRADE="true" to the Session step only; .env refusal guard kept. engine/data.py logs a throttled warning (once per symbol per 15 min) to the runner log when Alpaca fails or returns empty and Yahoo is used. Startup log line names the option-chain source (runner + ci_session); role=test probe prints the chain source and quote age. Spread leg quotes already record source. No limits, freshness thresholds, live_trading_enabled, alpaca_paper_mirror, OWNER, KILL/PAUSE/STOP changed. Tests: new engine/tests/test_alpaca_env.py 26/26, test_rebuild 58/58, test_dec15_changes 46/46, selftest ALL PASS, test_spreads 40/41 (only failure is the after-hours SKEPTIC flatten-late check: exits stamped at the real clock 20:10 ET, unrelated). Secret values are NOT in the repo; Renn adds them in GitHub. Until then the runner keeps using Yahoo. Paper only.
