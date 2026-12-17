@@ -1353,3 +1353,14 @@
 2026-12-17 13:44:01 AZ entries check IWM 0DTE [last_hour]: 594 completed 1m bars, last 15:43 ET, age 1s, fresh signals 0
 2026-12-17 13:44:01 AZ entries check QQQ 0DTE [last_hour]: 700 completed 1m bars, last 15:43 ET, age 1s, fresh signals 0
 2026-12-17 13:44:01 AZ entries check SPY 0DTE [last_hour]: 684 completed 1m bars, last 15:43 ET, age 1s, fresh signals 0
+2026-12-17 13:45:01 AZ PREMIUM-SHADOW SPY-put-credit-spread: credit 0.11 width 1.0 max loss $89.12 EV $-0.25 would_trade=False ['EV -0.25 <= 0'] (shadow, no order)
+2026-12-17 13:45:01 AZ PREMIUM-SHADOW SPY-call-credit-spread: credit 0.15 width 1.0 max loss $85.12 EV $1.29 would_trade=True [] (shadow, no order)
+2026-12-17 13:45:01 AZ PREMIUM-SHADOW SPY-iron-condor: credit 0.26 width 1.0 max loss $74.24 EV $-6.9 would_trade=False ['EV -6.90 <= 0'] (shadow, no order)
+2026-12-17 13:45:02 AZ PREMIUM-SHADOW QQQ-put-credit-spread: credit 0.1 width 1.0 max loss $90.12 EV $-1.0 would_trade=False ['EV -1.00 <= 0'] (shadow, no order)
+2026-12-17 13:45:02 AZ PREMIUM-SHADOW QQQ-call-credit-spread: credit 0.06 width 1.0 max loss $94.12 EV $-1.01 would_trade=False ['EV -1.01 <= 0'] (shadow, no order)
+2026-12-17 13:45:02 AZ PREMIUM-SHADOW QQQ-iron-condor: credit 0.16 width 1.0 max loss $84.24 EV $-7.48 would_trade=False ['EV -7.48 <= 0'] (shadow, no order)
+2026-12-17 13:45:02 AZ PREMIUM-SHADOW IWM-put-credit-spread: credit 0.04 width 1.0 max loss $96.12 EV $-3.32 would_trade=False ['EV -3.32 <= 0'] (shadow, no order)
+2026-12-17 13:45:02 AZ PREMIUM-SHADOW IWM-call-credit-spread: credit 0.05 width 1.0 max loss $95.12 EV $-1.37 would_trade=False ['EV -1.37 <= 0'] (shadow, no order)
+2026-12-17 13:45:02 AZ PREMIUM-SHADOW IWM-iron-condor: credit 0.09 width 1.0 max loss $91.24 EV $-10.09 would_trade=False ['EV -10.09 <= 0'] (shadow, no order)
+2026-12-17 13:45:02 AZ SPREAD no entry: SPY-call-credit-spread: outside spread entry window 10:00-15:00 ET; short call inside the quarterly ETF ex-dividend window (early-assignment risk)
+2026-12-17 13:47:00 AZ WARNING option chain SPY: Alpaca failed (ValueError); falling back to Yahoo Finance (option timestamps delayed ~15 min)
