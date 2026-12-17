@@ -275,6 +275,10 @@ def loop(max_loops=None, sleep=None):
     if owner_blocks():
         log("SESSION_OWNER=actions: the GitHub Actions runner owns the session; box runner not starting (rollback: engine/cloud/owner.sh box)"); return
     log(f"runner start (pid {os.getpid()}, version {VERSION}, host {HOST}){'; recreated folders: ' + ', '.join(made) if made else ''}")
+    try:
+        import sources; log(f"option chain source: {sources.option_source_label()}")
+    except Exception as e:
+        log(f"option chain source: unknown ({type(e).__name__})")
     audit("Paper runner started (pid %d, %s)." % (os.getpid(), VERSION), "ENGINE")
     if max_loops is None: threading.Thread(target=watchdog, daemon=True, name="watchdog").start()
     while max_loops is None or ST["loop"] < max_loops:

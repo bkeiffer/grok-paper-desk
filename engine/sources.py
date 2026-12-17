@@ -1,13 +1,14 @@
 """Pluggable data sources and (optional) paper broker.
  - YahooSource (default, no keys): yfinance 1m bars + option chains. Option age = contract's last trade time.
- - AlpacaSource (used automatically when ALPACA_API_KEY/ALPACA_SECRET_KEY are filled in ~/trading-desk/.env):
+ - AlpacaSource (used automatically when ALPACA_API_KEY/ALPACA_SECRET_KEY are filled in ~/trading-desk/.env, or, when that
+   file does not exist, set in the environment, e.g. GitHub Actions secrets):
    read-only market data from data.alpaca.markets (option snapshots with real quote timestamps, 'indicative' feed on the
    free plan; IEX stock bars). Falls back to Yahoo on any error.
  - AlpacaPaperBroker: order mirroring to https://paper-api.alpaca.markets ONLY (hard-coded, any other host refused).
    OFF by default (limits.json alpaca_paper_mirror=false); the local ledger stays the book of record.
  - Webull: Branden's Webull accounts are all REAL money; Webull is used only through the chat connector for read-only
    quote checks. This box code never talks to Webull, and no place_* order tool is ever called.
-Keys are read from the .env file and never printed or logged."""
+Keys are read from the .env file or the environment and never printed or logged."""
 import os, re, json, urllib.request, urllib.parse
 from datetime import datetime, timezone, timedelta
 import pandas as pd
@@ -26,9 +27,20 @@ def _env():
     return d
 
 def alpaca_keys():
-    e = _env(); k, s = e.get("ALPACA_API_KEY", ""), e.get("ALPACA_SECRET_KEY", "")
-    if e.get("ALPACA_PAPER_TRADE", "true").lower() == "false": return None  # refuse anything not flagged paper
+    """(key, secret) for Alpaca PAPER market data, or None. Reads ~/trading-desk/.env when that file exists (box); otherwise falls back to the
+    process environment (GitHub Actions secrets ALPACA_API_KEY / ALPACA_SECRET_KEY, Dec 16, 2026). Returns None unless flagged paper.
+    Keys are never printed or logged."""
+    if os.path.exists(ENV):
+        e = _env()
+    else:
+        e = {n: os.environ.get(n, "").strip() for n in ("ALPACA_API_KEY", "ALPACA_SECRET_KEY", "ALPACA_PAPER_TRADE")}
+    k, s = e.get("ALPACA_API_KEY", ""), e.get("ALPACA_SECRET_KEY", "")
+    if str(e.get("ALPACA_PAPER_TRADE") or "true").strip().lower() == "false": return None  # refuse anything not flagged paper
     return (k, s) if k and s else None
+
+def option_source_label():
+    """Which option-chain feed is configured (for one startup log line). Never includes key values."""
+    return "Alpaca market data (indicative)" if alpaca_keys() else "Yahoo Finance (no Alpaca keys configured)"
 
 def _get(url, keys):
     req = urllib.request.Request(url, headers={"APCA-API-KEY-ID": keys[0], "APCA-API-SECRET-KEY": keys[1]})

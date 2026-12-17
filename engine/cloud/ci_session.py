@@ -196,6 +196,10 @@ def run_session(role, end_fn):
 def main():
     guard_paper()
     say(f"start: role {ARGS.role}, branch {BRANCH}, run {RUN_ID}, trading day {is_trading_day(now().date())}")
+    try:
+        import sources; say(f"option chain source: {sources.option_source_label()}")
+    except Exception as e:
+        say(f"option chain source: unknown ({type(e).__name__})")
     if ARGS.role != "test" and not is_trading_day(now().date()) and not ARGS.force: say("not a trading day (weekend/NYSE holiday); exiting"); return
     why = control_check()
     if why and ARGS.role != "test": say(f"not running: {why}"); return
@@ -263,7 +267,10 @@ def test():
     import data
     t = data.bars("SPY", "1m", "1d", False); ex = data.expirations("SPY")
     ch = data.chain("SPY", ex[0]) if ex else None
-    say(f"TEST data: SPY 1m bars {len(t)}, last {t.index[-1] if len(t) else None}; expiries {list(ex)[:2]}; chain rows {0 if ch is None else len(ch)}")
+    srcs = sorted(set(map(str, ch["source"]))) if ch is not None and len(ch) and "source" in ch.columns else []
+    ages = ch["age_s"].astype(float) if ch is not None and len(ch) and "age_s" in ch.columns else None
+    say(f"TEST data: SPY 1m bars {len(t)}, last {t.index[-1] if len(t) else None}; expiries {list(ex)[:2]}; chain rows {0 if ch is None else len(ch)}"
+        + (f"; chain source: {', '.join(srcs) or 'none'}; chain quote age median {ages.median():.0f}s, min {ages.min():.0f}s" if ages is not None and len(ages) else ""))
     lease_set("test", "running"); start_runner(); push("test: runner started")
     end = time.time() + ARGS.test_minutes * 60; seen = set()
     while time.time() < end:

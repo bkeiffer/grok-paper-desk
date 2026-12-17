@@ -1,5 +1,7 @@
-# PAPER ONLY. Runs the paper engine for the US session (Arizona time, UTC-7 all year). No secrets: only the built-in GITHUB_TOKEN
+# PAPER ONLY. Runs the paper engine for the US session (Arizona time, UTC-7 all year). Uses the built-in GITHUB_TOKEN
 # (commit state back, dispatch the PM job). Two jobs because a hosted job is capped at 6 h; see engine/cloud/ci_session.py.
+# Optional: paper-only Alpaca market-data secrets ALPACA_API_KEY / ALPACA_SECRET_KEY (read-only option quotes, indicative feed).
+# The local_ledger stays the book of record; no broker orders are sent, never real orders. Without the secrets the engine uses Yahoo.
 name: paper-session
 on:
   schedule:
@@ -46,4 +48,8 @@ jobs:
         with: { python-version: "3.12", cache: pip, cache-dependency-path: engine/requirements.txt }
       - run: pip install -q -r engine/requirements.txt
       - name: Session (${{ env.ROLE }})
+        env:
+          ALPACA_API_KEY: ${{ secrets.ALPACA_API_KEY }}
+          ALPACA_SECRET_KEY: ${{ secrets.ALPACA_SECRET_KEY }}
+          ALPACA_PAPER_TRADE: "true"
         run: python engine/cloud/ci_session.py --role "$ROLE" --test-minutes "${{ github.event.inputs.test_minutes || '6' }}" ${{ github.event.inputs.extra_args }}

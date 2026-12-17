@@ -93,16 +93,37 @@ def expirations(sym):
     """Listed option expiries (YYYY-MM-DD), under the hard timeout. Raises DataTimeout/Exception on failure."""
     return list(timed(lambda: yf.Ticker(sym).options, what=f"yfinance {sym} expirations"))
 
+FALLBACK_WARN_EVERY_S = 900   # at most one Yahoo-fallback warning per symbol per 15 min
+_FALLBACK_WARNED = {}
+
+def _fallback_warning(sym, why):
+    """Log (runner log + stderr) that the Alpaca option chain failed and Yahoo (delayed option timestamps) is used instead.
+    Throttled per symbol. Logs only the symbol and the error type/HTTP status, never keys or URLs."""
+    now = time.time()
+    if now - _FALLBACK_WARNED.get(sym, 0) < FALLBACK_WARN_EVERY_S: return
+    _FALLBACK_WARNED[sym] = now
+    t = now_az()
+    msg = f"WARNING option chain {sym}: Alpaca failed ({why}); falling back to Yahoo Finance (option timestamps delayed ~15 min)"
+    logging.getLogger("engine.data").warning(msg)
+    try:
+        d = P("engine", "logs"); os.makedirs(d, exist_ok=True)
+        with open(os.path.join(d, f"runner-{t:%Y-%m-%d}.log"), "a") as f: f.write(f"{t:%Y-%m-%d %H:%M:%S} AZ {msg}\n")
+    except Exception:
+        pass
+
 def chain(sym, expiry):
     """Option chain with bid/ask and age. Alpaca (real quote timestamps) when PAPER keys exist, else Yahoo."""
     import sources
     src = sources.option_source()
     if src:
+        why = None
         try:
             df = timed(src.chain, sym, expiry, timeout=45, what=f"Alpaca {sym} {expiry} chain")
             if df is not None and len(df): return df
+            why = "empty chain"
         except Exception as e:
-            pass  # fall back to Yahoo below; the source column records which feed priced the fill
+            why = type(e).__name__ + (f" HTTP {e.code}" if getattr(e, "code", None) else "")
+        _fallback_warning(sym, why)  # fall back to Yahoo below; the source column records which feed priced the fill
     try: return chain_yahoo(sym, expiry)
     except Exception: return None
 
