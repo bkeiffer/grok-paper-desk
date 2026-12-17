@@ -1,2 +1,14 @@
 2026-12-17 07:00:56 AZ runner start (pid 2213, version 2026-12-15-actions-owner, host actions)
 2026-12-17 07:00:56 AZ option chain source: Alpaca market data (indicative)
+2026-12-17 07:30:57 AZ entries check IWM 0DTE [first_hour]: 231 completed 1m bars, last 09:29 ET, age 57s, fresh signals 0
+2026-12-17 07:30:57 AZ entries check QQQ 0DTE [first_hour]: 326 completed 1m bars, last 09:29 ET, age 58s, fresh signals 0
+2026-12-17 07:30:57 AZ entries check SPY 0DTE [first_hour]: 325 completed 1m bars, last 09:29 ET, age 58s, fresh signals 0
+2026-12-17 07:30:58 AZ PREMIUM-SHADOW SPY-put-credit-spread: credit 0.02 width 1.0 max loss $98.12 EV $-3.97 would_trade=False ['EV -3.97 <= 0'] (shadow, no order)
+2026-12-17 07:30:58 AZ PREMIUM-SHADOW SPY-call-credit-spread: credit 0.15 width 1.0 max loss $85.12 EV $-2.22 would_trade=False ['EV -2.22 <= 0'] (shadow, no order)
+2026-12-17 07:30:58 AZ PREMIUM-SHADOW SPY-iron-condor: credit 0.17 width 1.0 max loss $83.24 EV $-13.45 would_trade=False ['EV -13.45 <= 0'] (shadow, no order)
+2026-12-17 07:30:59 AZ PREMIUM-SHADOW QQQ-put-credit-spread: credit 0.17 width 1.0 max loss $83.12 EV $-3.29 would_trade=False ['EV -3.29 <= 0'] (shadow, no order)
+2026-12-17 07:30:59 AZ PREMIUM-SHADOW QQQ-call-credit-spread: credit 0.12 width 1.0 max loss $88.12 EV $-2.04 would_trade=False ['EV -2.04 <= 0'] (shadow, no order)
+2026-12-17 07:30:59 AZ PREMIUM-SHADOW QQQ-iron-condor: credit 0.29 width 1.0 max loss $71.24 EV $-17.01 would_trade=False ['EV -17.01 <= 0'] (shadow, no order)
+2026-12-17 07:30:59 AZ PREMIUM-SHADOW IWM-put-credit-spread: credit 0.09 width 1.0 max loss $91.12 EV $-2.22 would_trade=False ['EV -2.22 <= 0'] (shadow, no order)
+2026-12-17 07:30:59 AZ PREMIUM-SHADOW IWM-call-credit-spread: credit 0.13 width 1.0 max loss $87.12 EV $-0.14 would_trade=False ['EV -0.14 <= 0'] (shadow, no order)
+2026-12-17 07:30:59 AZ PREMIUM-SHADOW IWM-iron-condor: credit 0.22 width 1.0 max loss $78.24 EV $-10.69 would_trade=False ['EV -10.69 <= 0'] (shadow, no order)
