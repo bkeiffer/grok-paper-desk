@@ -1334,3 +1334,5 @@
 2026-12-16 13:45:01 AZ PREMIUM-SHADOW IWM-call-credit-spread: credit 0.38 width 1.0 max loss $62.12 EV $-2.97 would_trade=False ['EV -2.97 <= 0'] (shadow, no order)
 2026-12-16 13:45:01 AZ SPREAD no entry: QQQ-iron-condor: outside spread entry window 10:00-15:00 ET; a leg quote is 905s old (> 900s) | SPY-call-credit-spread: outside spread entry window 10:00-15:00 ET; a leg quote is 903s old (> 900s) | QQQ-call-credit-spread: outside spread entry window 10:00-15:00 ET; a leg quote is 903s old (> 900s) | QQQ-put-credit-spread: outside spread entry window 10:00-15:00 ET; a leg quote is 905s old (> 900s) | SPY-iron-condor: outside spread entry window 10:00-15:00 ET; a leg quote is 908s old (> 900s); short P 697.0 sits inside 90% of the expected move (0.10 < 0.31)
 2026-12-16 14:05:08 AZ cloud stop file found (actions job handoff/end); exiting
+2026-12-16 18:34:12 AZ runner start (pid 2184, version 2026-12-15-actions-owner, host actions)
+2026-12-16 18:34:12 AZ option chain source: Alpaca market data (indicative)
