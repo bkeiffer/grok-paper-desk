@@ -1,15 +1,15 @@
 {
-  "by": "loop",
+  "by": "watchdog",
   "pid": 2409,
-  "time": "2026-12-18T10:35:02-07:00",
+  "time": "2026-12-18T10:40:14-07:00",
   "in_session": true,
   "version": "2026-12-15-actions-owner",
   "started": "2026-12-18T07:01:59-07:00",
-  "loop": 214,
+  "loop": 219,
   "phase": "sleep",
-  "last_loop_started": "2026-12-18T10:35:00-07:00",
+  "last_loop_started": "2026-12-18T10:40:00-07:00",
   "last_loop_seconds": 1.9,
   "last_loop_ok": true,
-  "gap_before_last_loop_s": 60.0,
+  "gap_before_last_loop_s": 60.2,
   "hung_data_threads": 0
 }
