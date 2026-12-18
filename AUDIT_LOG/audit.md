@@ -77,3 +77,6 @@ EXECUTOR (paper engine): PAPER SPREAD OPEN 1 x SPY 2026-12-18 -724P/+723P (put-c
 
 ## 2026-12-18 12:36 MST / 14:36 ET
 EXECUTOR (paper engine): PAPER SPREAD CLOSE 1 x SPY 2026-12-18 -724P/+723P at cost 0.05 (shorts at ask, longs at bid; whole spread, no legging out). Reason: take profit: cost 0.05 <= 50% of credit 0.13. P&L USD +7.88 (0.09R of max loss USD 87.12). Position 20261218-0008.
+
+## 2026-12-18 14:05 MST / 16:05 ET
+ENGINE: Daily scorecard, PERFORMANCE/report.md and status.json updated.
