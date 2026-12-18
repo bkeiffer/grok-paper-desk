@@ -161,3 +161,27 @@
 2026-12-18 08:13:00 AZ entries check IWM 0DTE [first_hour]: 217 completed 1m bars, last 10:12 ET, age 1s, fresh signals 0
 2026-12-18 08:13:00 AZ entries check QQQ 0DTE [first_hour]: 342 completed 1m bars, last 10:12 ET, age 1s, fresh signals 0
 2026-12-18 08:13:00 AZ entries check SPY 0DTE [first_hour]: 329 completed 1m bars, last 10:12 ET, age 1s, fresh signals 0
+2026-12-18 08:14:00 AZ entries check IWM 0DTE [first_hour]: 218 completed 1m bars, last 10:13 ET, age 1s, fresh signals 0
+2026-12-18 08:14:00 AZ entries check QQQ 0DTE [first_hour]: 343 completed 1m bars, last 10:13 ET, age 1s, fresh signals 0
+2026-12-18 08:14:00 AZ entries check SPY 0DTE [first_hour]: 330 completed 1m bars, last 10:13 ET, age 1s, fresh signals 0
+2026-12-18 08:15:00 AZ entries check IWM 0DTE [first_hour]: 219 completed 1m bars, last 10:14 ET, age 0s, fresh signals 0
+2026-12-18 08:15:00 AZ entries check QQQ 0DTE [first_hour]: 344 completed 1m bars, last 10:14 ET, age 0s, fresh signals 0
+2026-12-18 08:15:00 AZ entries check SPY 0DTE [first_hour]: 331 completed 1m bars, last 10:14 ET, age 1s, fresh signals 0
+2026-12-18 08:15:01 AZ PREMIUM-SHADOW SPY-put-credit-spread: credit 0.1 width 1.0 max loss $90.12 EV $-0.54 would_trade=False ['EV -0.54 <= 0'] (shadow, no order)
+2026-12-18 08:15:01 AZ PREMIUM-SHADOW SPY-call-credit-spread: credit 0.07 width 1.0 max loss $93.12 EV $-1.35 would_trade=False ['EV -1.35 <= 0'] (shadow, no order)
+2026-12-18 08:15:01 AZ PREMIUM-SHADOW SPY-iron-condor: credit 0.17 width 1.0 max loss $83.24 EV $-8.19 would_trade=False ['EV -8.19 <= 0'] (shadow, no order)
+2026-12-18 08:15:02 AZ PREMIUM-SHADOW QQQ-put-credit-spread: credit 0.13 width 1.0 max loss $87.12 EV $-0.98 would_trade=False ['EV -0.98 <= 0'] (shadow, no order)
+2026-12-18 08:15:02 AZ PREMIUM-SHADOW QQQ-call-credit-spread: credit 0.16 width 1.0 max loss $84.12 EV $-2.2 would_trade=False ['EV -2.20 <= 0'] (shadow, no order)
+2026-12-18 08:15:02 AZ PREMIUM-SHADOW QQQ-iron-condor: credit 0.29 width 1.0 max loss $71.24 EV $-15.54 would_trade=False ['EV -15.54 <= 0'] (shadow, no order)
+2026-12-18 08:15:02 AZ PREMIUM-SHADOW IWM-put-credit-spread: credit 0.12 width 1.0 max loss $88.12 EV $-1.94 would_trade=False ['EV -1.94 <= 0'] (shadow, no order)
+2026-12-18 08:15:02 AZ PREMIUM-SHADOW IWM-call-credit-spread: credit 0.16 width 1.0 max loss $84.12 EV $-1.84 would_trade=False ['EV -1.84 <= 0'] (shadow, no order)
+2026-12-18 08:15:02 AZ PREMIUM-SHADOW IWM-iron-condor: credit 0.28 width 1.0 max loss $72.24 EV $-17.33 would_trade=False ['EV -17.33 <= 0'] (shadow, no order)
+2026-12-18 08:16:00 AZ entries check IWM 0DTE [first_hour]: 220 completed 1m bars, last 10:15 ET, age 1s, fresh signals 0
+2026-12-18 08:16:00 AZ entries check QQQ 0DTE [first_hour]: 345 completed 1m bars, last 10:15 ET, age 1s, fresh signals 0
+2026-12-18 08:16:00 AZ entries check SPY 0DTE [first_hour]: 332 completed 1m bars, last 10:15 ET, age 1s, fresh signals 0
+2026-12-18 08:17:00 AZ entries check IWM 0DTE [first_hour]: 221 completed 1m bars, last 10:16 ET, age 1s, fresh signals 0
+2026-12-18 08:17:01 AZ entries check QQQ 0DTE [first_hour]: 346 completed 1m bars, last 10:16 ET, age 1s, fresh signals 0
+2026-12-18 08:17:01 AZ entries check SPY 0DTE [first_hour]: 333 completed 1m bars, last 10:16 ET, age 1s, fresh signals 0
+2026-12-18 08:18:00 AZ entries check IWM 0DTE [first_hour]: 222 completed 1m bars, last 10:17 ET, age 1s, fresh signals 0
+2026-12-18 08:18:00 AZ entries check QQQ 0DTE [first_hour]: 347 completed 1m bars, last 10:17 ET, age 1s, fresh signals 0
+2026-12-18 08:18:01 AZ entries check SPY 0DTE [first_hour]: 334 completed 1m bars, last 10:17 ET, age 1s, fresh signals 0
