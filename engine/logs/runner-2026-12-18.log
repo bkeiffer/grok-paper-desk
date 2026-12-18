@@ -185,3 +185,19 @@
 2026-12-18 08:18:00 AZ entries check IWM 0DTE [first_hour]: 222 completed 1m bars, last 10:17 ET, age 1s, fresh signals 0
 2026-12-18 08:18:00 AZ entries check QQQ 0DTE [first_hour]: 347 completed 1m bars, last 10:17 ET, age 1s, fresh signals 0
 2026-12-18 08:18:01 AZ entries check SPY 0DTE [first_hour]: 334 completed 1m bars, last 10:17 ET, age 1s, fresh signals 0
+2026-12-18 08:19:00 AZ entries check IWM 0DTE [first_hour]: 223 completed 1m bars, last 10:18 ET, age 0s, fresh signals 0
+2026-12-18 08:19:00 AZ entries check QQQ 0DTE [first_hour]: 348 completed 1m bars, last 10:18 ET, age 0s, fresh signals 0
+2026-12-18 08:19:00 AZ entries check SPY 0DTE [first_hour]: 335 completed 1m bars, last 10:18 ET, age 1s, fresh signals 0
+2026-12-18 08:20:00 AZ entries check IWM 0DTE [first_hour]: 224 completed 1m bars, last 10:19 ET, age 1s, fresh signals 0
+2026-12-18 08:20:00 AZ entries check QQQ 0DTE [first_hour]: 349 completed 1m bars, last 10:19 ET, age 1s, fresh signals 0
+2026-12-18 08:20:00 AZ entries check SPY 0DTE [first_hour]: 336 completed 1m bars, last 10:19 ET, age 1s, fresh signals 0
+2026-12-18 08:21:00 AZ entries check IWM 0DTE [first_hour]: 225 completed 1m bars, last 10:20 ET, age 0s, fresh signals 0
+2026-12-18 08:21:00 AZ entries check QQQ 0DTE [first_hour]: 350 completed 1m bars, last 10:20 ET, age 0s, fresh signals 0
+2026-12-18 08:21:00 AZ entries check SPY 0DTE [first_hour]: 337 completed 1m bars, last 10:20 ET, age 0s, fresh signals 0
+2026-12-18 08:22:00 AZ entries check IWM 0DTE [first_hour]: 226 completed 1m bars, last 10:21 ET, age 1s, fresh signals 1 vwap-ema-trend-C
+2026-12-18 08:22:00 AZ entries check QQQ 0DTE [first_hour]: 351 completed 1m bars, last 10:21 ET, age 1s, fresh signals 1 ema13-reversion-P
+2026-12-18 08:22:00 AZ entries check SPY 0DTE [first_hour]: 338 completed 1m bars, last 10:21 ET, age 1s, fresh signals 1 ema13-reversion-P
+2026-12-18 08:23:00 AZ entries check IWM 0DTE [first_hour]: 226 completed 1m bars, last 10:21 ET, age 60s, fresh signals 0
+2026-12-18 08:23:00 AZ entries check QQQ 0DTE [first_hour]: 352 completed 1m bars, last 10:22 ET, age 0s, fresh signals 1 ema13-reversion-P
+2026-12-18 08:23:00 AZ entries check SPY 0DTE [first_hour]: 339 completed 1m bars, last 10:22 ET, age 0s, fresh signals 1 ema13-reversion-P
+2026-12-18 08:23:01 AZ WARNING option chain SPY: Alpaca failed (ValueError); falling back to Yahoo Finance (option timestamps delayed ~15 min)
