@@ -59,3 +59,6 @@ ENGINE: Paper runner started (pid 2409, 2026-12-15-actions-owner).
 
 ## 2026-12-18 10:00 MST / 12:00 ET
 EXECUTOR (paper engine): PAPER SPREAD OPEN 1 x SPY 2026-12-18 -724P/+723P (put-credit-spread) credit 0.19 (shorts at bid, longs at ask), width 1, max loss USD 81.12, max profit USD 18.88, breakevens [723.81], EV after costs USD 0.59. TP at cost 0.09, stop at cost 0.57, close by 1:50 PM AZ. Limits PASS. Position 20261218-0006.
+
+## 2026-12-18 10:11 MST / 12:11 ET
+EXECUTOR (paper engine): PAPER SPREAD CLOSE 1 x SPY 2026-12-18 -724P/+723P at cost 0.07 (shorts at ask, longs at bid; whole spread, no legging out). Reason: take profit: cost 0.07 <= 50% of credit 0.19. P&L USD +11.88 (0.15R of max loss USD 81.12). Position 20261218-0006.

@@ -582,3 +582,26 @@
 2026-12-18 10:10:01 AZ entries check IWM 0DTE [midday]: 334 completed 1m bars, last 12:09 ET, age 2s, fresh signals 0
 2026-12-18 10:10:01 AZ entries check QQQ 0DTE [midday]: 459 completed 1m bars, last 12:09 ET, age 2s, fresh signals 0
 2026-12-18 10:10:01 AZ entries check SPY 0DTE [midday]: 446 completed 1m bars, last 12:09 ET, age 2s, fresh signals 0
+2026-12-18 10:11:00 AZ entries check IWM 0DTE [midday]: 335 completed 1m bars, last 12:10 ET, age 1s, fresh signals 0
+2026-12-18 10:11:00 AZ entries check QQQ 0DTE [midday]: 460 completed 1m bars, last 12:10 ET, age 1s, fresh signals 0
+2026-12-18 10:11:00 AZ entries check SPY 0DTE [midday]: 447 completed 1m bars, last 12:10 ET, age 1s, fresh signals 0
+2026-12-18 10:12:00 AZ entries check IWM 0DTE [midday]: 336 completed 1m bars, last 12:11 ET, age 0s, fresh signals 0
+2026-12-18 10:12:00 AZ entries check QQQ 0DTE [midday]: 461 completed 1m bars, last 12:11 ET, age 0s, fresh signals 0
+2026-12-18 10:12:00 AZ entries check SPY 0DTE [midday]: 448 completed 1m bars, last 12:11 ET, age 1s, fresh signals 0
+2026-12-18 10:13:00 AZ entries check IWM 0DTE [midday]: 337 completed 1m bars, last 12:12 ET, age 1s, fresh signals 0
+2026-12-18 10:13:01 AZ entries check QQQ 0DTE [midday]: 462 completed 1m bars, last 12:12 ET, age 1s, fresh signals 0
+2026-12-18 10:13:01 AZ entries check SPY 0DTE [midday]: 449 completed 1m bars, last 12:12 ET, age 1s, fresh signals 0
+2026-12-18 10:14:00 AZ entries check IWM 0DTE [midday]: 338 completed 1m bars, last 12:13 ET, age 1s, fresh signals 0
+2026-12-18 10:14:00 AZ entries check QQQ 0DTE [midday]: 463 completed 1m bars, last 12:13 ET, age 1s, fresh signals 0
+2026-12-18 10:14:00 AZ entries check SPY 0DTE [midday]: 450 completed 1m bars, last 12:13 ET, age 1s, fresh signals 0
+2026-12-18 10:15:01 AZ entries check IWM 0DTE [midday]: 339 completed 1m bars, last 12:14 ET, age 1s, fresh signals 0
+2026-12-18 10:15:01 AZ entries check QQQ 0DTE [midday]: 464 completed 1m bars, last 12:14 ET, age 1s, fresh signals 0
+2026-12-18 10:15:01 AZ entries check SPY 0DTE [midday]: 451 completed 1m bars, last 12:14 ET, age 1s, fresh signals 0
+2026-12-18 10:15:01 AZ PREMIUM-SHADOW SPY-call-credit-spread: credit 0.16 width 1.0 max loss $84.12 EV $0.12 would_trade=True [] (shadow, no order)
+2026-12-18 10:15:02 AZ PREMIUM-SHADOW QQQ-put-credit-spread: credit 0.09 width 1.0 max loss $91.12 EV $-0.81 would_trade=False ['EV -0.81 <= 0'] (shadow, no order)
+2026-12-18 10:15:02 AZ PREMIUM-SHADOW QQQ-call-credit-spread: credit 0.17 width 1.0 max loss $83.12 EV $-0.29 would_trade=False ['EV -0.29 <= 0'] (shadow, no order)
+2026-12-18 10:15:02 AZ PREMIUM-SHADOW QQQ-iron-condor: credit 0.26 width 1.0 max loss $74.24 EV $-10.67 would_trade=False ['EV -10.67 <= 0'] (shadow, no order)
+2026-12-18 10:15:03 AZ PREMIUM-SHADOW IWM-put-credit-spread: credit 0.13 width 1.0 max loss $87.12 EV $-1.76 would_trade=False ['EV -1.76 <= 0'] (shadow, no order)
+2026-12-18 10:15:03 AZ PREMIUM-SHADOW IWM-call-credit-spread: credit 0.05 width 1.0 max loss $95.12 EV $-1.92 would_trade=False ['EV -1.92 <= 0'] (shadow, no order)
+2026-12-18 10:15:03 AZ PREMIUM-SHADOW IWM-iron-condor: credit 0.18 width 1.0 max loss $82.24 EV $-12.02 would_trade=False ['EV -12.02 <= 0'] (shadow, no order)
+2026-12-18 10:15:03 AZ SPREAD no entry: SPY-call-credit-spread: short call inside the quarterly ETF ex-dividend window (early-assignment risk)
