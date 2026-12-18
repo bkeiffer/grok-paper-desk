@@ -551,3 +551,19 @@
 2026-12-18 10:00:02 AZ PREMIUM-SHADOW QQQ-iron-condor: credit 0.13 width 1.0 max loss $87.24 EV $-6.71 would_trade=False ['EV -6.71 <= 0'] (shadow, no order)
 2026-12-18 10:00:02 AZ PREMIUM-SHADOW IWM-call-credit-spread: credit 0.02 width 1.0 max loss $98.12 EV $-2.2 would_trade=False ['EV -2.20 <= 0'] (shadow, no order)
 2026-12-18 10:00:02 AZ SPREAD PAPER FILL 20261218-0006: 1 x SPY 2026-12-18 -724P/+723P credit 0.19, max loss USD 81.12
+2026-12-18 10:01:01 AZ entries check IWM 0DTE [midday]: 325 completed 1m bars, last 12:00 ET, age 1s, fresh signals 0
+2026-12-18 10:01:01 AZ entries check QQQ 0DTE [midday]: 450 completed 1m bars, last 12:00 ET, age 2s, fresh signals 0
+2026-12-18 10:01:01 AZ entries check SPY 0DTE [midday]: 437 completed 1m bars, last 12:00 ET, age 2s, fresh signals 0
+2026-12-18 10:02:01 AZ entries check IWM 0DTE [midday]: 326 completed 1m bars, last 12:01 ET, age 1s, fresh signals 0
+2026-12-18 10:02:01 AZ entries check QQQ 0DTE [midday]: 451 completed 1m bars, last 12:01 ET, age 1s, fresh signals 0
+2026-12-18 10:02:01 AZ entries check SPY 0DTE [midday]: 438 completed 1m bars, last 12:01 ET, age 1s, fresh signals 0
+2026-12-18 10:03:01 AZ entries check IWM 0DTE [midday]: 327 completed 1m bars, last 12:02 ET, age 1s, fresh signals 0
+2026-12-18 10:03:01 AZ entries check QQQ 0DTE [midday]: 452 completed 1m bars, last 12:02 ET, age 2s, fresh signals 0
+2026-12-18 10:03:01 AZ entries check SPY 0DTE [midday]: 439 completed 1m bars, last 12:02 ET, age 2s, fresh signals 0
+2026-12-18 10:03:02 AZ WARNING option chain QQQ: Alpaca failed (ValueError); falling back to Yahoo Finance (option timestamps delayed ~15 min)
+2026-12-18 10:04:01 AZ entries check IWM 0DTE [midday]: 328 completed 1m bars, last 12:03 ET, age 1s, fresh signals 0
+2026-12-18 10:04:01 AZ entries check QQQ 0DTE [midday]: 453 completed 1m bars, last 12:03 ET, age 1s, fresh signals 0
+2026-12-18 10:04:01 AZ entries check SPY 0DTE [midday]: 440 completed 1m bars, last 12:03 ET, age 1s, fresh signals 0
+2026-12-18 10:05:01 AZ entries check IWM 0DTE [midday]: 329 completed 1m bars, last 12:04 ET, age 1s, fresh signals 0
+2026-12-18 10:05:01 AZ entries check QQQ 0DTE [midday]: 454 completed 1m bars, last 12:04 ET, age 1s, fresh signals 0
+2026-12-18 10:05:01 AZ entries check SPY 0DTE [midday]: 441 completed 1m bars, last 12:04 ET, age 2s, fresh signals 0
