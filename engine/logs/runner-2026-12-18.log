@@ -1280,3 +1280,19 @@
 2026-12-18 13:23:00 AZ entries check IWM 0DTE [last_hour]: 527 completed 1m bars, last 15:22 ET, age 0s, fresh signals 1 vwap-ema-trend-P
 2026-12-18 13:23:00 AZ entries check QQQ 0DTE [last_hour]: 652 completed 1m bars, last 15:22 ET, age 1s, fresh signals 0
 2026-12-18 13:23:00 AZ entries check SPY 0DTE [last_hour]: 639 completed 1m bars, last 15:22 ET, age 1s, fresh signals 0
+2026-12-18 13:24:00 AZ entries check IWM 0DTE [last_hour]: 528 completed 1m bars, last 15:23 ET, age 0s, fresh signals 0
+2026-12-18 13:24:00 AZ entries check QQQ 0DTE [last_hour]: 653 completed 1m bars, last 15:23 ET, age 1s, fresh signals 0
+2026-12-18 13:24:00 AZ entries check SPY 0DTE [last_hour]: 640 completed 1m bars, last 15:23 ET, age 1s, fresh signals 0
+2026-12-18 13:24:01 AZ WARNING option chain IWM: Alpaca failed (ValueError); falling back to Yahoo Finance (option timestamps delayed ~15 min)
+2026-12-18 13:25:01 AZ entries check IWM 0DTE [last_hour]: 529 completed 1m bars, last 15:24 ET, age 1s, fresh signals 0
+2026-12-18 13:25:01 AZ entries check QQQ 0DTE [last_hour]: 654 completed 1m bars, last 15:24 ET, age 1s, fresh signals 0
+2026-12-18 13:25:01 AZ entries check SPY 0DTE [last_hour]: 641 completed 1m bars, last 15:24 ET, age 1s, fresh signals 0
+2026-12-18 13:26:01 AZ entries check IWM 0DTE [last_hour]: 530 completed 1m bars, last 15:25 ET, age 1s, fresh signals 0
+2026-12-18 13:26:01 AZ entries check QQQ 0DTE [last_hour]: 655 completed 1m bars, last 15:25 ET, age 1s, fresh signals 0
+2026-12-18 13:26:01 AZ entries check SPY 0DTE [last_hour]: 642 completed 1m bars, last 15:25 ET, age 1s, fresh signals 0
+2026-12-18 13:27:00 AZ entries check IWM 0DTE [last_hour]: 531 completed 1m bars, last 15:26 ET, age 0s, fresh signals 0
+2026-12-18 13:27:00 AZ entries check QQQ 0DTE [last_hour]: 656 completed 1m bars, last 15:26 ET, age 0s, fresh signals 0
+2026-12-18 13:27:00 AZ entries check SPY 0DTE [last_hour]: 643 completed 1m bars, last 15:26 ET, age 1s, fresh signals 0
+2026-12-18 13:28:00 AZ entries check IWM 0DTE [last_hour]: 532 completed 1m bars, last 15:27 ET, age 0s, fresh signals 0
+2026-12-18 13:28:00 AZ entries check QQQ 0DTE [last_hour]: 657 completed 1m bars, last 15:27 ET, age 1s, fresh signals 0
+2026-12-18 13:28:00 AZ entries check SPY 0DTE [last_hour]: 644 completed 1m bars, last 15:27 ET, age 1s, fresh signals 0
