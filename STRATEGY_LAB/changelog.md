@@ -98,3 +98,9 @@ Every activation, kill, promotion and scale-up, with the reason.
   - H2 ib-break-rvol (midday 10:30-14:30 ET, IB break + RVOL >= 1.5x): PROMISING LEAD across all 3 symbols (SPY n=12 +0.593R, QQQ n=8 +0.565R, IWM n=7 +0.411R; pooled n=27 +0.537R, ex2 +0.170R, stress +0.259R, stress ex2 -0.110R); small-n per symbol and correlated wins on Nov 5 / Dec 9 — not pitched yet, pre-register for post-Dec 18 OOS.
   - H3 last-hour-hod-break (15:00-15:40 ET): REJECTED (SPY 0/3 -1.086R, QQQ 1/7 -0.925R, IWM n=0). Random last_hour control is -0.80R to -0.84R (-1.04R stress).
 - No pitches, no recommendations. Files: STRATEGY_LAB/hunt-2026-12-19.md, hunt-2026-12-19/, hunt-2026-12-19-desk-lead-message.md. No change to engine, limits.json, active.json, strategies.py or runner. Paper only.
+## 2026-12-19 09:49 AZ: Weekly desk process review + reliability fixes (DESK LEAD)
+- Fixed engine/sources.py (_parse_iso_utc): Alpaca option-chain quotes with 1-5 fractional second digits previously threw ValueError and fell back to 15-min-delayed Yahoo Finance (19x on Dec 17, 24x on Dec 18).
+- Fixed engine/desk_checks/analyst_rescore.py: now includes PAPER_LEDGER/spread_trades.jsonl in live_rows so premium-credit-spreads (currently n=7, +$10.31/trade) is monitored by the 20-trade live-loss safety net.
+- Fixed engine/runner.py: logs a 1/min post-entry monitor line during the final 15 min of session (13:45-14:00 AZ) so session_gap_report.py stops false-positive FAILs on flat books while keeping the 120s freeze check active.
+- Fixed engine/desk_checks/selftest.py: cleared copied spread_trades.jsonl/spread_fills.jsonl in synthetic Ledger.write(), aligned 3-loss streak fixture to the 5% daily stop, and added a live-losing-spreads disable test (ALL PASS).
+- Backups in engine_backup_2026-12-19/. No change to limits.json, active.json, universe, capital, or strategy statuses. Paper only.

@@ -251,6 +251,8 @@ def loop_once(t):
             import premium_shadow; premium_shadow.scan(log)
         except Exception as e:
             log(f"premium shadow error (ignored): {type(e).__name__}: {e}")
+        if t >= b[1] - timedelta(minutes=15):
+            log("post-entry monitor: loop ok (entries closed, waiting for session end)")
     if t >= b[1] + timedelta(minutes=5) and f"daily-{key}" not in done_get():
         _phase("daily reports", 900)
         executor.manage(allow_closed=True)

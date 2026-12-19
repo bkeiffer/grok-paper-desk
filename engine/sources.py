@@ -48,6 +48,13 @@ def _get(url, keys):
 
 OCC = re.compile(r"^([A-Z]+)(\d{6})([CP])(\d{8})$")
 
+def _parse_iso_utc(ts):
+    s = str(ts).strip()
+    if s.endswith("Z"): s = s[:-1] + "+00:00"
+    m = re.match(r"^(\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2})\.(\d+)([+-]\d{2}:\d{2})$", s)
+    if m: s = f"{m.group(1)}.{m.group(2)[:6]}{m.group(3)}"
+    return datetime.fromisoformat(s)
+
 class AlpacaSource:
     name = "Alpaca market data (data.alpaca.markets, indicative options feed / IEX stocks)"
     def __init__(self, keys): self.keys = keys
@@ -58,8 +65,8 @@ class AlpacaSource:
             j = _get(url, self.keys)
             for osym, snap in (j.get("snapshots") or {}).items():
                 m = OCC.match(osym); q = snap.get("latestQuote") or {}; tr = snap.get("latestTrade") or {}
-                if not m or not q: continue
-                qt = datetime.fromisoformat(q["t"].replace("Z", "+00:00")[:26] + "+00:00") if "." in q["t"] else datetime.fromisoformat(q["t"].replace("Z", "+00:00"))
+                if not m or not q or not q.get("t"): continue
+                qt = _parse_iso_utc(q["t"])
                 rows.append({"contractSymbol": osym, "strike": int(m.group(4)) / 1000, "right": m.group(3), "bid": q.get("bp", 0), "ask": q.get("ap", 0),
                              "lastPrice": tr.get("p", 0), "lastTradeDate": qt, "age_s": (fetched - qt.astimezone(AZ)).total_seconds(), "fetched_at": fetched,
                              "source": self.name + " (age = quote timestamp)"})
