@@ -1,0 +1,96 @@
+{
+  "contract_version": "1.0",
+  "id": "20261216-0650-AMD-gap-pmh-break",
+  "stage": "6_done",
+  "status": "REJECTED",
+  "test": false,
+  "created_at": "2026-12-16T06:50:19-07:00",
+  "updated_at": "2026-12-16T07:10:00-07:00",
+  "updated_by": "ANALYST",
+  "ticker": "AMD",
+  "underlying": "AMD",
+  "asset_type": "option",
+  "direction": "call",
+  "setup": "gap-pmh-break",
+  "kind": "trade",
+  "horizon": "intraday",
+  "timeframe": "1m",
+  "holding_period": "same day",
+  "expires_at": "2026-12-16T08:50:19-07:00",
+  "entry_trigger": {
+    "type": "price_above",
+    "level": 448.87,
+    "symbol": "AMD"
+  },
+  "invalidation": "AMD 1m bar falls back below the premarket low 424.90 (gap fill toward prior close 415.59), or fails back under prior-day high 426.25",
+  "signal": "AMD premarket gap +6.6% (Yahoo 1m 443.00 vs prior close 415.59), above prior-day high 426.25; premarket high 448.87 / low 424.90; AlgoX call wall 450.00 just above PMH, gamma flip 427.74, positive regime. Premarket volume not available from Yahoo (0 reported).",
+  "evidence": [
+    {
+      "claim": "Yahoo AMD 1m last 443.00 at 06:49:49 AZ; prior regular close 415.59 (+6.62%); prior-day high 426.25 / low 403.69; premarket high 448.87, low 424.90; last 8 min 442.3-443.2",
+      "source": "Yahoo Finance 1m bars",
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/AMD",
+      "timestamp": "2026-12-16T13:49:49+00:00"
+    },
+    {
+      "claim": "AlgoX AMD spot 444.10, +6.63%, gamma flip 427.74, call wall 450.00, put wall 415.00, max pain 420.00, regime positive, netGEX +49.0M; ~15 min delayed, context only",
+      "source": "AlgoX Flow",
+      "url": "https://algoxflow.com/v1/gamma/AMD",
+      "timestamp": "2026-12-16T13:48:47+00:00"
+    },
+    {
+      "claim": "Opposing: desk_scan flag AMD NO FLAG; spot ~1.3% below PMH 448.87 and call wall 450.00; premarket volume unavailable so unusual volume not confirmed; catalyst not identified by SCOUT",
+      "source": "SCOUT desk_scan.py",
+      "url": "/workspace/GROK_TRADING_DESK/OPTIONS_SCANS/2026-12-16T0648MST.md",
+      "timestamp": "2026-12-16T06:48:00-07:00"
+    }
+  ],
+  "sources": [
+    {
+      "name": "Yahoo Finance 1m bars (AMD)",
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/AMD",
+      "as_of": "2026-12-16T13:49:49+00:00"
+    },
+    {
+      "name": "AlgoX Flow (AMD)",
+      "url": "https://algoxflow.com/v1/gamma/AMD",
+      "as_of": "2026-12-16T13:48:47+00:00"
+    },
+    {
+      "name": "SCOUT desk_scan.py",
+      "url": "/workspace/GROK_TRADING_DESK/OPTIONS_SCANS/2026-12-16T0648MST.md",
+      "as_of": "2026-12-16T06:48:00-07:00"
+    },
+    {
+      "name": "Yahoo Finance 1m bars (AMD) re-fetch by ANALYST",
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/AMD",
+      "as_of": "2026-12-16T14:07:39+00:00"
+    }
+  ],
+  "data_freshness": {
+    "source": "Yahoo Finance 1m bars (AMD) re-fetch",
+    "as_of": "2026-12-16T14:07:39+00:00",
+    "age_seconds": 141,
+    "stale": false
+  },
+  "route": "WATCH",
+  "universe": "AMD option (expiry unknown)",
+  "route_reason": "outside universe (single-name option; engine universe is SPY/QQQ/IWM 0DTE): WATCH only, never ticketable.",
+  "history": [
+    {
+      "time": "2026-12-16T06:50:19-07:00",
+      "by": "SCOUT",
+      "stage": "1_candidates",
+      "status": "NEW",
+      "note": "Premarket scan 06:48 AZ. Paper only; no thesis, size or approval."
+    },
+    {
+      "time": "2026-12-16T07:10:00-07:00",
+      "by": "ANALYST",
+      "stage": "6_done",
+      "status": "REJECTED",
+      "note": "Weak: PMH 448.87 not broken (444.65 at 07:07 AZ); 450 call wall right above in positive gamma = resistance; NO FLAG; no lab evidence (n=0); WATCH; DEX/option quote missing."
+    }
+  ],
+  "outcome": "REJECTED",
+  "outcome_detail": "ANALYST: weak idea. Re-fetched Yahoo 1m at 07:07:39 AZ (fresh): AMD 444.65, still below the PMH trigger 448.87 (-0.94%) and call wall 450.00 (+1.2%). Gamma (AlgoX): regime positive, gamma flip 427.74 (-3.8% vs spot), put wall 415.00 (-6.7%), max pain 420.00 (pulls the opposite way). Positive gamma and a 450 call wall just above the PMH argue for pinning or resistance, not a breakout. Catalyst not identified. Invalidation per levels: rejected at 448.87/450, or a 1m bar back under PML 424.90 / PDH 426.25. Not engine-tradable (single-name option, expiry unknown; engine universe SPY/QQQ/IWM 0DTE), so route WATCH, never ticketable. No STRATEGY_LAB evidence for this setup on single names (n=0). Closest lab results are SPY-only: gap-fade REJECTED (n=12, -1.08R), pm-break-fail REJECTED (n=12, -0.31R), and pm-break-retest is SHADOW (ntm n=32 +0.07R, excl top-2 -0.25R, outlier-carried) (hunt-log.md, hunt-2026-12-14.md). Desk scan NO FLAG. Premarket volume shows 0 on Yahoo, so unusual volume can't be confirmed. DEX and unusual OI/volume weren't queried (missing). No option contract, quote or spread (missing). AlgoX levels as_of ~06:48-06:49 AZ, about 21 min old and ~15 min delayed: context only. Not worth a SKEPTIC pass."
+}

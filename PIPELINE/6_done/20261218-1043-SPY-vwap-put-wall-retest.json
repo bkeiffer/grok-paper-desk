@@ -1,0 +1,135 @@
+{
+  "contract_version": "1.0",
+  "id": "20261218-1043-SPY-vwap-put-wall-retest",
+  "stage": "6_done",
+  "status": "REJECTED",
+  "test": false,
+  "created_at": "2026-12-18T10:43:53-07:00",
+  "updated_at": "2026-12-18T11:01:47-07:00",
+  "updated_by": "ANALYST",
+  "ticker": "SPY",
+  "underlying": "SPY",
+  "asset_type": "option",
+  "direction": "call",
+  "setup": "vwap-put-wall-retest",
+  "kind": "trade",
+  "horizon": "intraday",
+  "timeframe": "2m",
+  "holding_period": "<= 15 min",
+  "expires_at": "2026-12-18T12:43:53-07:00",
+  "entry_trigger": {
+    "type": "price_above",
+    "level": 727,
+    "symbol": "SPY"
+  },
+  "invalidation": "SPY 2m close below VWAP 724.25 or failure to hold ZeroGEX put wall 725.00",
+  "signal": "SPY +1.3% day (last 726.09, HOD 728.45, RVOL ~1.33x with 45.25M vs 61.58M 20d avg); broke PMH 716.04 and PDH 719.24 earlier, pulled back from HOD 728.45 toward ZeroGEX put wall 725.00 and VWAP 724.25 while 2m 13 EMA (727) remains above 48 EMA (726.4). ZeroGEX positive gamma (+$3.90B), flip 713.49, put wall 725.00, call wall 730.00 (as_of 10:22 AZ, fresh within 35m allowance). VIX 17.88 (-12.3% vs prior close, falling over 30m; stance unclear).",
+  "evidence": [
+    {
+      "claim": "Yahoo SPY 2m last 726.09 (+1.3% vs prior close 716.8), HOD 728.45, LOD 714.69, VWAP 724.25, 2m 13 EMA 727, 48 EMA 726.4, regular volume 45.25M (~1.33x midday RVOL vs 61.58M 20d avg)",
+      "source": "Yahoo Finance 2m bars (SPY)",
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/SPY",
+      "timestamp": "2026-12-18T10:43:50-07:00"
+    },
+    {
+      "claim": "ZeroGEX SPY ref spot 728.19, gamma flip 713.49, call wall 730.00, put wall 725.00, net GEX +$3.90B (positive gamma regime); as_of 10:22 AM AZ, delayed ~15m context only (fresh within 35m allowance)",
+      "source": "ZeroGEX (SPY)",
+      "url": "https://zerogex.io/gex-levels",
+      "timestamp": "2026-12-18T10:22:00-07:00"
+    },
+    {
+      "claim": "Opposing: AlgoX Flow SPY is STALE (as_of 08:48 AM AZ, 112m old, refresh budget exhausted); desk_scan flagged NO FLAG (options stale, PMH break failed earlier); call wall 730.00 is only ~0.38% above trigger (wall-proximity/pin risk on monthly OpEx Friday); VIX stance unclear (17.88 < 30); no scheduled macro catalyst today",
+      "source": "SCOUT desk_scan.py",
+      "url": "/workspace/GROK_TRADING_DESK/OPTIONS_SCANS/2026-12-18T1040MST.md",
+      "timestamp": "2026-12-18T10:40:13-07:00"
+    },
+    {
+      "claim": "Fresh Yahoo SPY 2m check: last 725.745 (+1.25%), HOD 728.45, VWAP 724.28, 2m 13 EMA 726.07 CROSSED BELOW 48 EMA 726.24, regVol 46.46M. Midday filter fails (RVOL ~1.33x < 1.5x, no Dec 18 catalyst, no X_SCANS within 60m).",
+      "source": "Yahoo Finance 2m bars (SPY) + DESK_RULES/limits.json",
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/SPY?interval=2m&range=1d",
+      "timestamp": "2026-12-18T10:59:13-07:00"
+    }
+  ],
+  "sources": [
+    {
+      "name": "Yahoo Finance 2m bars (SPY)",
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/SPY",
+      "as_of": "2026-12-18T10:43:50-07:00"
+    },
+    {
+      "name": "ZeroGEX (SPY)",
+      "url": "https://zerogex.io/gex-levels",
+      "as_of": "2026-12-18T10:22:00-07:00"
+    },
+    {
+      "name": "Yahoo Finance 2m bars (SPY, ANALYST refresh)",
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/SPY?interval=2m&range=1d",
+      "as_of": "2026-12-18T10:59:13-07:00"
+    },
+    {
+      "name": "Yahoo Finance 0DTE option chain (SPY, ~15m delayed)",
+      "as_of": "2026-12-18T10:44:43-07:00"
+    }
+  ],
+  "data_freshness": {
+    "source": "Yahoo Finance 2m bars (SPY)",
+    "as_of": "2026-12-18T10:59:13-07:00",
+    "age_seconds": 1,
+    "stale": false
+  },
+  "route": "TICKET",
+  "universe": "SPY 0DTE",
+  "history": [
+    {
+      "time": "2026-12-18T10:43:53-07:00",
+      "by": "SCOUT",
+      "stage": "1_candidates",
+      "status": "NEW",
+      "note": "Midday scan: SPY pullback toward ZeroGEX 725 put wall / VWAP with positive GEX and 1.33x RVOL; AlgoX stale, ZeroGEX fresh context"
+    },
+    {
+      "time": "2026-12-18T11:01:47-07:00",
+      "by": "ANALYST",
+      "stage": "6_done",
+      "status": "REJECTED",
+      "note": "Rejected weak midday SPY 0DTE call: fails midday_filter (RVOL < 1.5x, no catalyst), negative lab expectancy (-0.47R/-0.55R), 2m 13 EMA crossed below 48 EMA, options/gamma feeds stale."
+    }
+  ],
+  "outcome": "REJECTED",
+  "outcome_detail": "Weak midday SPY 0DTE call setup rejected by ANALYST: (1) fails limits.json midday_filter (RVOL ~1.33x < 1.5x, no scheduled catalyst in catalyst_calendar.json, no X_SCANS within 60m); (2) both closest STRATEGY_LAB midday SPY strategies are KILLED/REJECTED (key-level-retest midday n=60 -0.47R; vwap-ema-trend midday n=113 -0.55R); (3) 2m 13 EMA (726.07) crossed below 48 EMA (726.24) as of 10:59 AM AZ (spot 725.75); (4) AlgoX SPY stale (>2h) and ZeroGEX (as_of 10:22 AM AZ) now >35m old; (5) 730 call wall pin risk on monthly OpEx Friday and Target 1 (HOD 728.45) sits just outside remaining 0DTE ATM straddle (±$2.57).",
+  "strategy_tag": "vwap-put-wall-retest",
+  "regime": "Positive gamma (+$3.90B per ZeroGEX 10:22 AM AZ, now >35m old) monthly OpEx Friday midday tape; SPY +1.25% (725.75), VIX 18.27 (-10.35%, stance unclear), intraday 2m momentum rolling over (13 EMA 726.07 < 48 EMA 726.24).",
+  "thesis": "SPY gained +1.25% on the session (spot 725.75, HOD 728.45) and pulled back toward the ZeroGEX 725.00 put wall and VWAP 724.28 within a positive-gamma regime (+$3.90B, flip 713.49). A reclaim above 727.00 could bounce back toward HOD 728.45 / call wall 730.00.",
+  "counter_thesis": "Disqualifying opposing evidence: (1) Fails limits.json midday_filter (10:30-15:00 ET window requires SPY 5m RVOL >= 1.5x or scheduled/breaking catalyst; RVOL is ~1.33x, no Dec 18 catalyst, latest X_SCANS is Dec 4); (2) Direct STRATEGY_LAB evidence is negative — key-level-retest midday KILLED (n=60, -0.47R, excl top-2 -0.65R, OOS -0.27R) and vwap-ema-trend midday REJECTED (n=113, -0.55R), both rejected again Dec 16; (3) Momentum rolled bearish since SCOUT scan: 2m 13 EMA (726.07) crossed below 48 EMA (726.24) at spot 725.75; (4) Options/gamma freshness degraded: AlgoX SPY stale (as_of 08:48 AM AZ, >2h old), ZeroGEX as_of 10:22 AM AZ now >35m old; (5) Call wall 730.00 on monthly OpEx Friday caps upside and Target 1 (HOD 728.45, +$2.77 from 725.68) sits just outside the remaining 0DTE ATM straddle (±$2.57 / ±0.35%).",
+  "proposed_stop": 724.28,
+  "proposed_target": 728.45,
+  "lab_evidence": {
+    "has_direct_lab_backtest": true,
+    "summary": "Negative in STRATEGY_LAB: key-level-retest midday KILLED (n=60, -0.47R, excl top-2 -0.65R, OOS -0.27R); vwap-ema-trend midday REJECTED (n=113, -0.55R); both re-tested Dec 16 and rejected again.",
+    "sources": [
+      "STRATEGY_LAB/active.json",
+      "STRATEGY_LAB/hunt-log.md"
+    ]
+  },
+  "options_gamma_context": {
+    "gamma_regime": "positive (+$3.90B per ZeroGEX as_of 10:22 AM AZ, now >35m old; AlgoX stale as_of 08:48 AM AZ)",
+    "gamma_flip_vs_spot": "713.49 (-$12.26 / -1.69% below spot 725.75)",
+    "call_wall_distance": "730.00 (+$4.25 / +0.59% above spot; +$3.00 / +0.41% above 727 trigger)",
+    "put_wall_distance": "725.00 (-$0.75 / -0.10% below spot)",
+    "dex_or_unusual_oi": "DEX missing (not queried). Yahoo 0DTE SPY261218C00728000 (728C): bid 0.58/ask 0.59 (1.69% spread), vol 463,936, OI 17,619 (~15m delayed as_of 10:44 AM AZ).",
+    "gamma_invalidation": "Break below 725.00 put wall / VWAP 724.28 invalidates support; 730.00 call wall pins/caps upside."
+  },
+  "fair_value_card": {
+    "flag": "NO FLAG (REJECTED at ANALYST -> 6_done)",
+    "spot_price": 725.75,
+    "expected_move_today": "±$2.57 (±0.35%, Yahoo 0DTE 726 ATM straddle, ~15m delayed)",
+    "fair_value_reference": "VWAP 724.28, ZeroGEX gamma flip 713.49, prior close 716.80",
+    "distance_spot_vs_fair_value": "+$1.47 (+0.20%) above VWAP",
+    "target_1": "728.45 (HOD)",
+    "target_2": "730.00 (ZeroGEX call wall)",
+    "invalidation": "725.00 (ZeroGEX put wall) / 724.28 (VWAP)",
+    "option_reference": "SPY261218C00728000 bid 0.58 / ask 0.59 (1.69% spread, fits $0.40-$0.65 band; -20% stop = $0.47, ~$12.06 risk/contract), ~15m delayed",
+    "inside_expected_move": "From spot 725.68 to HOD 728.45 (+$2.77): no (exceeds ±$2.57 straddle)",
+    "missing_data": "Fresh AlgoX gamma/DEX (stale >2h); fresh ZeroGEX (now >35m old); fresh X_SCANS breaking news check"
+  }
+}

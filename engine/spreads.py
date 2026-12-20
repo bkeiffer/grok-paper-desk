@@ -14,7 +14,7 @@ Guards: defined risk only (every short leg covered by a further-OTM long of the 
 short-options switch in limits.json stays false), max loss <= per-trade max ($100) and <= remaining daily budget, 1 position total,
 options-income checklist (EV > 0 after costs and bid-ask, short strikes at/outside the expected move, ETF only = no earnings,
 no short calls in the quarterly ETF ex-dividend window), no rolling, whole-spread exits only.
-Exits: take profit when cost <= 50% of credit; stop when loss reaches 2x credit (cost >= 3x credit); close everything by 15:50 ET
+Exits: take profit when cost <= 50% of credit on 2 CONSECUTIVE valid marks (tp_confirm_hits, Dec 20, 2026); stop when loss reaches 2x credit (cost >= 3x credit); close everything by 15:50 ET
 (1:50 PM AZ, before the 1:55 PM AZ flatten); kill switch closes it. Early assignment is recorded as a risk note only."""
 import os, json, math
 from datetime import datetime, timedelta, date
@@ -29,6 +29,7 @@ ETFS = ("SPY", "QQQ", "IWM")
 ENTRY_START_ET, ENTRY_END_ET = "10:00", "15:00"
 EXIT_BEFORE_FLATTEN_MIN = 5
 MAX_LEG_QUOTE_AGE_S = 900
+TP_CONFIRM_MARKS = 2   # take profit needs 2 consecutive valid marks (Renn approved Dec 20, 2026); stop and 1:50 PM AZ flatten stay immediate
 EM_MIN_FRACTION = 0.9
 MAX_QTY = 10
 CHAIN_FN = None      # tests inject a fake chain function; None = data.chain
@@ -203,6 +204,7 @@ def open_spread(s, rec, legs, qty, chk, test=False):
          "qty": qty, "credit": credit, "width": width, "max_loss_usd": chk["max_loss_usd"], "risk_usd": chk["max_loss_usd"],
          "max_profit_usd": round((credit * 100 - 2 * fee * n) * qty, 2), "breakevens": breakevens(legs, credit),
          "tp_cost": math.floor(credit * 50 + 1e-9) / 100, "stop_cost": round(min(3.0 * credit, width), 2),
+         "tp_confirm_hits": 0,
          "entry_time": iso(), "entry_close_cost": cc, "last_close_cost": cc, "last_mark_time": iso(), "fees_paid": fees,
          "equity_at_entry": round(ledger.equity(s), 2), "limits_check": chk["status"], "checklist": chk["checklist"]["items"],
          "expected_move": rec.get("expected_move"), "spot_at_entry": rec.get("spot"), "expected_move_note": chk["expected_move_note"],
@@ -275,8 +277,20 @@ def manage(s, t_et=None, allow_closed=False):
             if late:
                 use = cost if cost is not None else p["last_close_cost"]
                 out.append(close_spread(s, p, use, "spread end-of-day close (flat by 1:55 PM AZ)" + ("" if cost is not None else "; no live quote, closed at last mark"), lq)); continue
-            if cost is None: continue
-            if cost <= p["tp_cost"] + 1e-9: out.append(close_spread(s, p, cost, f"take profit: cost {cost:.2f} <= 50% of credit {p['credit']:.2f}", lq)); continue
+            if cost is None:
+                # bad / stale / crossed / inverted / missing quote: not a valid mark, so it breaks the TP confirmation streak (reset to 0)
+                if int(p.get("tp_confirm_hits") or 0):
+                    audit(f"SPREAD TP confirm reset to 0 for {p['id']}: mark skipped (no valid quote); needs 2 consecutive valid marks")
+                p["tp_confirm_hits"] = 0; continue
+            if cost >= p["stop_cost"] - 1e-9:   # stop is IMMEDIATE on 1 valid mark (checked before TP)
+                out.append(close_spread(s, p, cost, f"stop: loss reached 2x credit (cost {cost:.2f} >= {p['stop_cost']:.2f})", lq)); continue
+            if cost <= p["tp_cost"] + 1e-9:
+                hits = int(p.get("tp_confirm_hits") or 0) + 1; p["tp_confirm_hits"] = hits
+                if hits < TP_CONFIRM_MARKS:
+                    audit(f"SPREAD TP confirm {hits}/{TP_CONFIRM_MARKS} {p['id']} {p['symbol']}: cost {cost:.2f} <= 50% of credit {p['credit']:.2f}; not closed yet, needs {TP_CONFIRM_MARKS} consecutive valid marks")
+                    continue
+                out.append(close_spread(s, p, cost, f"take profit: cost {cost:.2f} <= 50% of credit {p['credit']:.2f} (confirmed on {hits} consecutive valid marks)", lq)); continue
+            p["tp_confirm_hits"] = 0   # valid mark above TP: streak broken
             if cost >= p["stop_cost"] - 1e-9: out.append(close_spread(s, p, cost, f"stop: loss reached 2x credit (cost {cost:.2f} >= {p['stop_cost']:.2f})", lq)); continue
             sp = _spot(p["underlying"])
             if sp is not None and not p.get("assignment_flag"):

@@ -1,0 +1,96 @@
+{
+  "contract_version": "1.0",
+  "id": "20261216-0650-INTC-gap-pdh-break",
+  "stage": "6_done",
+  "status": "REJECTED",
+  "test": false,
+  "created_at": "2026-12-16T06:50:19-07:00",
+  "updated_at": "2026-12-16T07:10:00-07:00",
+  "updated_by": "ANALYST",
+  "ticker": "INTC",
+  "underlying": "INTC",
+  "asset_type": "option",
+  "direction": "call",
+  "setup": "gap-pdh-break",
+  "kind": "trade",
+  "horizon": "intraday",
+  "timeframe": "1m",
+  "holding_period": "same day",
+  "expires_at": "2026-12-16T08:50:19-07:00",
+  "entry_trigger": {
+    "type": "price_above",
+    "level": 53.74,
+    "symbol": "INTC"
+  },
+  "invalidation": "INTC 1m bar falls back below prior-day high 53.50, or loses the premarket low 52.36",
+  "signal": "INTC premarket gap +4.4% (Yahoo 1m 53.58 vs prior close 51.31), just above prior-day high 53.50 and just under premarket high 53.74; premarket low 52.36; AlgoX call wall 55.00, put wall 52.50, max pain 55.00. Scan signal: negative regime label with +4.50% move.",
+  "evidence": [
+    {
+      "claim": "Yahoo INTC 1m last 53.58 at 06:49:50 AZ; prior regular close 51.31 (+4.37%); prior-day high 53.50; premarket high 53.74, low 52.36",
+      "source": "Yahoo Finance 1m bars",
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/INTC",
+      "timestamp": "2026-12-16T13:49:50+00:00"
+    },
+    {
+      "claim": "AlgoX INTC spot 53.68, +4.50%, gamma flip missing, call wall 55.00, put wall 52.50, max pain 55.00, regime negative, netGEX -2.0M; ~15 min delayed, context only",
+      "source": "AlgoX Flow",
+      "url": "https://algoxflow.com/v1/gamma/INTC",
+      "timestamp": "2026-12-16T13:48:57+00:00"
+    },
+    {
+      "claim": "Opposing: desk_scan flag INTC NO FLAG; AlgoX regime label negative; price pinned 53.49-53.60 just under PMH; premarket volume unavailable; INTC not on Q4 Mon/Wed 0DTE list",
+      "source": "SCOUT desk_scan.py",
+      "url": "/workspace/GROK_TRADING_DESK/OPTIONS_SCANS/2026-12-16T0648MST.md",
+      "timestamp": "2026-12-16T06:48:00-07:00"
+    }
+  ],
+  "sources": [
+    {
+      "name": "Yahoo Finance 1m bars (INTC)",
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/INTC",
+      "as_of": "2026-12-16T13:49:50+00:00"
+    },
+    {
+      "name": "AlgoX Flow (INTC)",
+      "url": "https://algoxflow.com/v1/gamma/INTC",
+      "as_of": "2026-12-16T13:48:57+00:00"
+    },
+    {
+      "name": "SCOUT desk_scan.py",
+      "url": "/workspace/GROK_TRADING_DESK/OPTIONS_SCANS/2026-12-16T0648MST.md",
+      "as_of": "2026-12-16T06:48:00-07:00"
+    },
+    {
+      "name": "Yahoo Finance 1m bars (INTC) re-fetch by ANALYST",
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/INTC",
+      "as_of": "2026-12-16T14:07:40+00:00"
+    }
+  ],
+  "data_freshness": {
+    "source": "Yahoo Finance 1m bars (INTC) re-fetch",
+    "as_of": "2026-12-16T14:07:40+00:00",
+    "age_seconds": 140,
+    "stale": false
+  },
+  "route": "WATCH",
+  "universe": "INTC option (expiry unknown)",
+  "route_reason": "outside universe (single-name option; engine universe is SPY/QQQ/IWM 0DTE): WATCH only, never ticketable.",
+  "history": [
+    {
+      "time": "2026-12-16T06:50:19-07:00",
+      "by": "SCOUT",
+      "stage": "1_candidates",
+      "status": "NEW",
+      "note": "Premarket scan 06:48 AZ. Paper only; no thesis, size or approval."
+    },
+    {
+      "time": "2026-12-16T07:10:00-07:00",
+      "by": "ANALYST",
+      "stage": "6_done",
+      "status": "REJECTED",
+      "note": "Weak: trigger 53.74 already tagged (PMH 53.84) with no follow-through (53.65 at 07:07 AZ); gamma flip missing; NO FLAG; no lab evidence (n=0); WATCH; DEX/option quote missing."
+    }
+  ],
+  "outcome": "REJECTED",
+  "outcome_detail": "ANALYST: weak idea. Re-fetched Yahoo 1m at 07:07:40 AZ (fresh): INTC 53.65. Premarket high has moved up to 53.84, so the 53.74 trigger was already tagged without follow-through (spot back under it). PDH 53.50 is +0.3% below spot. Gamma (AlgoX): regime label negative, gamma flip MISSING, call wall 55.00 (+2.5%), put wall 52.50 (-2.1%), max pain 55.00, net GEX -2.0M (tiny). Negative gamma could amplify either way, and without a flip level the regime can't be anchored. INTC isn't on the Q4 Mon/Wed 0DTE list, so expiry/liquidity is unknown. Invalidation per levels: a 1m bar back under 53.50, or a break of PML 52.36. Not engine-tradable (single-name option, expiry unknown; engine universe SPY/QQQ/IWM 0DTE), so route WATCH, never ticketable. No STRATEGY_LAB evidence for this setup on single names (n=0). Closest lab results are SPY-only: gap-fade REJECTED (n=12, -1.08R), pm-break-fail REJECTED (n=12, -0.31R), and pm-break-retest is SHADOW (ntm n=32 +0.07R, excl top-2 -0.25R, outlier-carried) (hunt-log.md, hunt-2026-12-14.md). Desk scan NO FLAG. Premarket volume shows 0 on Yahoo, so unusual volume can't be confirmed. DEX and unusual OI/volume weren't queried (missing). No option contract, quote or spread (missing). AlgoX levels as_of ~06:48-06:49 AZ, about 21 min old and ~15 min delayed: context only. Not worth a SKEPTIC pass."
+}

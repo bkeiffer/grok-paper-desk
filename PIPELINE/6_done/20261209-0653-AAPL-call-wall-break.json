@@ -1,0 +1,100 @@
+{
+  "contract_version": "1.0",
+  "id": "20261209-0653-AAPL-call-wall-break",
+  "stage": "6_done",
+  "status": "REJECTED",
+  "test": false,
+  "created_at": "2026-12-09T06:53:00-07:00",
+  "updated_at": "2026-12-09T07:12:00-07:00",
+  "updated_by": "ANALYST",
+  "ticker": "AAPL",
+  "underlying": "AAPL",
+  "asset_type": "option",
+  "direction": "call",
+  "setup": "call-wall-break",
+  "kind": "trade",
+  "horizon": "intraday",
+  "timeframe": "2m",
+  "holding_period": "same day",
+  "expires_at": "2026-12-09T08:53:00-07:00",
+  "entry_trigger": {
+    "type": "price_above",
+    "level": 355.0,
+    "symbol": "AAPL"
+  },
+  "invalidation": "AAPL 2m bar closes below put wall 350.00",
+  "evidence": [
+    {
+      "claim": "Pinned between put wall 350.00 and call wall 355.00; max pain 350.00; gamma flip 357.39 above spot 353.04",
+      "source": "AlgoX Flow",
+      "url": "https://algoxflow.com/v1/gamma/AAPL",
+      "timestamp": "2026-12-09T13:43:27+00:00"
+    },
+    {
+      "claim": "Premarket high 353.48 / low 351.85; last 2m close 353.15; 13 EMA 353.18 not rising",
+      "source": "Yahoo 2m bars",
+      "timestamp": "2026-12-09T06:53:00-07:00"
+    },
+    {
+      "claim": "Opposing: 13 EMA not rising, spot below flip, max pain at put wall; scan flag NO FLAG",
+      "source": "desk_scan.py",
+      "timestamp": "2026-12-09T06:53:00-07:00"
+    },
+    {
+      "claim": "Scheduled catalyst: FOMC decision 14:00 ET (12:00 PM AZ) today, CPI 08:30 ET tomorrow; expect pre-FOMC chop",
+      "source": "DESK_RULES/catalyst_calendar.json",
+      "timestamp": "2026-12-09T06:53:00-07:00"
+    },
+    {
+      "claim": "ANALYST re-fetch: last AAPL 2m price 353.06 (premarket)",
+      "source": "Yahoo Finance 2m bars",
+      "timestamp": "2026-12-09T07:08:08-07:00"
+    }
+  ],
+  "sources": [
+    {
+      "name": "AlgoX Flow",
+      "url": "https://algoxflow.com/v1/gamma/AAPL",
+      "as_of": "2026-12-09T13:43:27+00:00"
+    },
+    {
+      "name": "Yahoo Finance 2m bars",
+      "as_of": "2026-12-09T06:53:00-07:00"
+    },
+    {
+      "name": "SCOUT desk_scan.py",
+      "url": "/workspace/GROK_TRADING_DESK/OPTIONS_SCANS/2026-12-09T0651MST.md",
+      "as_of": "2026-12-09T06:51:00-07:00"
+    },
+    {
+      "name": "Yahoo Finance 2m bars (ANALYST re-fetch)",
+      "as_of": "2026-12-09T07:08:08-07:00"
+    }
+  ],
+  "data_freshness": {
+    "source": "Yahoo Finance 2m bars (ANALYST re-fetch); AlgoX options context ~15 min delayed, from today's session",
+    "as_of": "2026-12-09T07:08:08-07:00",
+    "age_seconds": 240,
+    "stale": false
+  },
+  "route": "WATCH",
+  "universe": "single-name option",
+  "history": [
+    {
+      "time": "2026-12-09T06:53:00-07:00",
+      "by": "SCOUT",
+      "stage": "1_candidates",
+      "status": "NEW",
+      "note": "Premarket scan: within 1% of call wall 355.00; scan flag NO FLAG. Outside SPY 0DTE universe -> WATCH. Options data age 9 min."
+    },
+    {
+      "time": "2026-12-09T07:12:00-07:00",
+      "by": "ANALYST",
+      "stage": "6_done",
+      "status": "REJECTED",
+      "note": "Weak: pinned below call wall, spot below flip, EMA flat, max pain at put wall, FOMC day, no lab evidence."
+    }
+  ],
+  "outcome": "REJECTED",
+  "outcome_detail": "ANALYST: weak idea. AAPL 353.06 is pinned between put wall 350.00 (-0.87%) and call wall 355.00 (+0.55%) in a negative-gamma regime per AlgoX with gamma flip 357.39 (+1.23%) above spot, max pain at the put wall (350.00), 13 EMA 353.18 not rising, scan NO FLAG, FOMC today. No lab evidence for call-wall-break; outside SPY 0DTE universe (WATCH). DEX/unusual OI missing. Not worth a SKEPTIC pass."
+}

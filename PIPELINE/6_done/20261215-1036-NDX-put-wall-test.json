@@ -1,0 +1,113 @@
+{
+  "contract_version": "1.0",
+  "id": "20261215-1036-NDX-put-wall-test",
+  "stage": "6_done",
+  "status": "REJECTED",
+  "test": false,
+  "created_at": "2026-12-15T10:36:50-07:00",
+  "updated_at": "2026-12-15T10:58:30-07:00",
+  "updated_by": "ANALYST",
+  "ticker": "NDX",
+  "underlying": "NDX",
+  "asset_type": "option",
+  "direction": "put",
+  "setup": "put-wall-test",
+  "kind": "trade",
+  "horizon": "intraday",
+  "timeframe": "2m",
+  "holding_period": "same day",
+  "expires_at": "2026-12-15T12:36:50-07:00",
+  "entry_trigger": {
+    "type": "price_below",
+    "level": 25900,
+    "symbol": "NDX"
+  },
+  "invalidation": "NDX 2m bar closes back above the 26000 ZeroGEX put wall, or holds the 25903 day low and reclaims 26000",
+  "signal": "NDX 25963.14 trading just below ZeroGEX put wall 26000 (day low 25903.22, high 26236.65) in negative gamma (spot below flip 27428, net GEX -$985.2M); SPX 6933.51 at day low 6931.59 (-0.7% vs prev close); VIX 25.14 rising",
+  "evidence": [
+    {
+      "claim": "Yahoo ^NDX 2m last 25963.14, day low 25903.22, prev close 25951.63; oscillating 25957-25989 around the 26000 wall",
+      "source": "Yahoo Finance 2m bars",
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/%5ENDX",
+      "timestamp": "2026-12-15T17:36:27.000Z"
+    },
+    {
+      "claim": "ZeroGEX NDX put wall 26000, call wall 26600, gamma flip 27428, net GEX -$985.2M (negative regime); delayed ~15 min, context only",
+      "source": "ZeroGEX",
+      "url": "https://zerogex.io/gex-levels",
+      "timestamp": "2026-12-15T17:18:00+00:00"
+    },
+    {
+      "claim": "Yahoo ^GSPC 6933.51 near day low 6931.59, high 7025.14, prev close 6984.58: index-wide weakness",
+      "source": "Yahoo Finance 2m bars",
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/%5EGSPC",
+      "timestamp": "2026-12-15T17:36:29.000Z"
+    },
+    {
+      "claim": "VIX 25.14 vs prior close 24.58 (+2.3%), 30-min trend rising, day high 25.57; stance unclear",
+      "source": "Yahoo ^VIX 2m via desk_scan.py",
+      "timestamp": "2026-12-15T10:22:00-07:00"
+    },
+    {
+      "claim": "Opposing: desk_scan flag NO FLAG (no NDX price bars in scan); NDX is still above prev close 25951.63; a put wall is often support; yesterday's SPX put-wall-test and Dec 10/14 put-wall-break ideas were rejected by ANALYST (STRATEGY_LAB n=0); AlgoX budget exhausted so SPY/QQQ options levels stale; SPX options data missing",
+      "source": "SCOUT desk_scan.py",
+      "url": "/workspace/GROK_TRADING_DESK/OPTIONS_SCANS/2026-12-15T1035MST.md",
+      "timestamp": "2026-12-15T10:35:00-07:00"
+    },
+    {
+      "claim": "ANALYST re-fetch: Yahoo ^NDX 2m last 25943.92 at 10:57:50 AZ; day low 25903.22 held (trigger 25900 not hit); high 26236.65; prev close 25951.63 (spot ~-0.03%, flat). Last 15 min chopping 25942-25983 under the 26000 put wall.",
+      "source": "Yahoo Finance 2m bars",
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/%5ENDX",
+      "timestamp": "2026-12-15T17:57:50.000Z"
+    }
+  ],
+  "sources": [
+    {
+      "name": "Yahoo Finance 2m bars (^NDX, ^GSPC)",
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/%5ENDX",
+      "as_of": "2026-12-15T17:36:27.000Z"
+    },
+    {
+      "name": "ZeroGEX",
+      "url": "https://zerogex.io/gex-levels",
+      "as_of": "2026-12-15T17:18:00+00:00"
+    },
+    {
+      "name": "SCOUT desk_scan.py",
+      "url": "/workspace/GROK_TRADING_DESK/OPTIONS_SCANS/2026-12-15T1035MST.md",
+      "as_of": "2026-12-15T10:35:00-07:00"
+    },
+    {
+      "name": "Yahoo Finance 2m bars (^NDX) ANALYST re-fetch",
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/%5ENDX",
+      "as_of": "2026-12-15T17:57:50.000Z"
+    }
+  ],
+  "data_freshness": {
+    "source": "Yahoo Finance 2m bars (^NDX) ANALYST re-fetch",
+    "as_of": "2026-12-15T17:57:50.000Z",
+    "age_seconds": 40,
+    "stale": false
+  },
+  "route": "WATCH",
+  "universe": "NDX option (expiry unknown)",
+  "history": [
+    {
+      "time": "2026-12-15T10:36:50-07:00",
+      "by": "SCOUT",
+      "stage": "1_candidates",
+      "status": "NEW",
+      "note": "Midday scan: NDX below ZeroGEX put wall 26000; WATCH, outside universe (SPY 0DTE only). Ledger kill.active this session: no tickets regardless."
+    },
+    {
+      "time": "2026-12-15T10:58:30-07:00",
+      "by": "ANALYST",
+      "stage": "6_done",
+      "status": "REJECTED",
+      "note": "Weak: trigger 25900 not hit, 25903 low holding, NDX flat; put wall usually support; no lab evidence (n=0); scan NO FLAG; out of universe (WATCH); DEX/option quote missing; ZeroGEX ~40 min old."
+    }
+  ],
+  "route_reason": "Outside SPY 0DTE universe (NDX index option, expiry unknown): WATCH only, never ticketable.",
+  "outcome": "REJECTED",
+  "outcome_detail": "ANALYST: weak idea. Re-fetched Yahoo ^NDX 2m at 10:57:50 AZ (fresh): NDX 25943.92, trigger 25900 not hit, day low 25903.22 holding, flat vs prev close 25951.63, chopping 25942-25983 just under the 26000 wall. Gamma (ZeroGEX as_of 10:18 AZ, ~40 min old, delayed, context only): regime NEGATIVE (net GEX -$985.2M); gamma flip 27428 = +5.7% above spot; call wall 26600 = +2.5% above; put wall 26000 = +0.2% above spot (price is already below it). DEX and unusual OI/volume: missing. VWAP, expected move, option contract/expiry/quote: missing. Thesis would be: negative gamma below the put wall amplifies a break of the 25903 low toward lower levels (put). Counter: a put wall is usually support; the day low has held twice-tested and NDX is flat on the day; desk scan NO FLAG (no NDX bars in scan); no STRATEGY_LAB evidence for put-wall-test/break (n=0, nothing in results/hunt reports); Dec 10, Dec 14 (QQQ, SPX) put-wall ideas all rejected; VIX 25.14 rising supports the put side but is undirected. Invalidation per levels: 2m close back above 26000, or 25903 holds and 26000 is reclaimed. Outside SPY 0DTE universe (route WATCH) and ledger kill.active for this session, so never ticketable today anyway. Not worth carrying to SKEPTIC."
+}

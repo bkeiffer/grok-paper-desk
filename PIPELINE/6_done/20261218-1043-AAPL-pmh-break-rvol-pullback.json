@@ -1,0 +1,179 @@
+{
+  "contract_version": "1.0",
+  "id": "20261218-1043-AAPL-pmh-break-rvol-pullback",
+  "stage": "6_done",
+  "status": "REJECTED",
+  "test": false,
+  "created_at": "2026-12-18T10:43:53-07:00",
+  "updated_at": "2026-12-18T11:10:00-07:00",
+  "updated_by": "SKEPTIC",
+  "ticker": "AAPL",
+  "underlying": "AAPL",
+  "asset_type": "option",
+  "direction": "call",
+  "setup": "pmh-break-rvol-pullback",
+  "kind": "trade",
+  "horizon": "intraday",
+  "timeframe": "2m",
+  "holding_period": "same day",
+  "expires_at": "2026-12-18T12:43:53-07:00",
+  "entry_trigger": {
+    "type": "price_above",
+    "level": 338.6,
+    "symbol": "AAPL"
+  },
+  "invalidation": "AAPL 2m close below VWAP 334.17 or back below premarket high 332.97",
+  "signal": "AAPL +2.49% day (last 336.91, HOD 338.6) on unusual volume: 40.2M shares by midday (~1.67x midday RVOL, ~92% of 43.71M 20d full-day avg). Broke PMH 332.97 (break+retest held per desk_scan) and PDH 329.90, holding above VWAP 333.97 with 2m 13 EMA (337.43) > 48 EMA (337.11). Route WATCH: outside universe (single name).",
+  "evidence": [
+    {
+      "claim": "Yahoo AAPL 2m last 336.91 (+2.49% vs prior close 328.73), HOD 338.6, LOD 326.33, VWAP 333.97, 2m 13 EMA 337.43, 48 EMA 337.11, regular volume 40.2M (~1.67x midday RVOL vs 43.71M 20d avg)",
+      "source": "Yahoo Finance 2m bars (AAPL)",
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/AAPL",
+      "timestamp": "2026-12-18T10:43:51-07:00"
+    },
+    {
+      "claim": "Opposing: AlgoX Flow AAPL options data is STALE (as_of 08:44 AM AZ, 116m old, refresh budget exhausted), so current gamma walls/flip are unavailable; desk_scan flagged NO FLAG (options stale, checks conflict); outside universe (single name -> WATCH only); no scheduled catalyst today",
+      "source": "SCOUT desk_scan.py",
+      "url": "/workspace/GROK_TRADING_DESK/OPTIONS_SCANS/2026-12-18T1040MST.md",
+      "timestamp": "2026-12-18T10:40:13-07:00"
+    },
+    {
+      "claim": "Fresh Yahoo AAPL 2m check: last 337.24 (+2.59%), HOD 338.6, VWAP 334.17, 2m 13 EMA 337.26 > 48 EMA 337.13, regVol 43.01M (~98.4% of 43.71M 20d avg by midday)",
+      "source": "Yahoo Finance 2m bars (AAPL)",
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/AAPL?interval=2m&range=1d",
+      "timestamp": "2026-12-18T10:59:13-07:00"
+    },
+    {
+      "claim": "Opposing: Yahoo 0DTE AAPL chain (~15m delayed, as_of 10:45 AM AZ) shows ATM 337.5 straddle $2.17 (±0.64%) and NO call in $0.40-$0.65 ask band (337.5C 0.87/0.89; 340C 0.22/0.23, OI 19,237). No AAPL lab backtest; SPY midday breakout/trend lab strategies negative (-0.47R to -0.55R).",
+      "source": "Yahoo Finance 0DTE option chain (AAPL) + STRATEGY_LAB/active.json",
+      "timestamp": "2026-12-18T10:45:10-07:00"
+    },
+    {
+      "claim": "SKEPTIC live check (11:08:44 AZ): AAPL 2m last 337.20 (+2.58%), HOD 338.60, VWAP 334.20, 2m 13 EMA 337.24 vs 48 EMA 337.14 (converging), regVol 43.39M vs 20d avg 44.19M on Quad Witching Friday. Last 10 2m bars (10:50-11:08 AZ) stalled in 336.89-337.57 range with fading bar volume (72k-82k).",
+      "source": "Yahoo Finance 2m bars (AAPL, yfinance)",
+      "timestamp": "2026-12-18T11:08:00-07:00"
+    },
+    {
+      "claim": "SKEPTIC 0DTE chain check (Yahoo ~15m delayed, lastTradeDate 10:53:15-10:53:38 AZ): AAPL261218C00337500 bid 0.88/ask 0.90 (exceeds $0.65/contract cap); AAPL261218C00340000 decayed from 0.22/0.23 to 0.20/0.22 (9.09% spread vs -20% stop; OI 19,237). 340P OI 18,367 (37,604 combined OI at 340.00 OpEx pin). ATM 337.5 straddle $2.17 (0.90C + 1.27P).",
+      "source": "Yahoo Finance 0DTE option chain (AAPL, yfinance)",
+      "timestamp": "2026-12-18T10:53:38-07:00"
+    }
+  ],
+  "sources": [
+    {
+      "name": "Yahoo Finance 2m bars (AAPL)",
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/AAPL",
+      "as_of": "2026-12-18T10:43:51-07:00"
+    },
+    {
+      "name": "Yahoo Finance 2m bars (AAPL, ANALYST refresh)",
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/AAPL?interval=2m&range=1d",
+      "as_of": "2026-12-18T10:59:13-07:00"
+    },
+    {
+      "name": "Yahoo Finance 0DTE option chain (AAPL, ~15m delayed)",
+      "as_of": "2026-12-18T10:45:10-07:00"
+    },
+    {
+      "name": "STRATEGY_LAB/active.json & hunt-log.md",
+      "as_of": "2026-12-16T00:00:00-07:00"
+    },
+    {
+      "name": "Yahoo Finance 2m bars + 0DTE option chain (AAPL, SKEPTIC live check)",
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/AAPL?interval=2m&range=1d",
+      "as_of": "2026-12-18T11:08:00-07:00"
+    }
+  ],
+  "data_freshness": {
+    "source": "Yahoo 2m spot fresh (11:08 AZ, 44s old), but AlgoX gamma STALE (08:44 AZ, >2h24m, refresh exhausted) & Yahoo 0DTE option quotes ~15m delayed (10:53 AZ)",
+    "as_of": "2026-12-18T10:53:38-07:00",
+    "age_seconds": 982,
+    "stale": true
+  },
+  "route": "WATCH",
+  "universe": "single-name option",
+  "history": [
+    {
+      "time": "2026-12-18T10:43:53-07:00",
+      "by": "SCOUT",
+      "stage": "1_candidates",
+      "status": "NEW",
+      "note": "Midday scan: AAPL unusual volume (~1.67x RVOL) + PMH break/retest held; WATCH only (outside universe); AlgoX options stale"
+    },
+    {
+      "time": "2026-12-18T11:01:47-07:00",
+      "by": "ANALYST",
+      "stage": "2_analyzed",
+      "status": "ANALYZED",
+      "note": "Analyzed WATCH setup: strong RVOL (~98% full-day avg by midday) + trend above PMH/VWAP; flagged missing AlgoX gamma, no AAPL lab evidence, no 0DTE call in $0.40-$0.65 band. Passed to SKEPTIC."
+    },
+    {
+      "time": "2026-12-18T11:10:00-07:00",
+      "by": "SKEPTIC",
+      "stage": "6_done",
+      "status": "REJECTED",
+      "note": "REJECTED: stale AlgoX gamma & ~15m delayed options; no 0DTE contract in $0.40-$0.65 band (337.5C $0.90 > cap, 340C 9.09% spread); Quad Witching volume artifact & 340 OI pin (37.6k); stalling below 338.60 HOD; n=0 AAPL lab edge with negative SPY midday analogs."
+    }
+  ],
+  "strategy_tag": "pmh-break-rvol-pullback",
+  "regime": "Intraday trend-up / high-RVOL relative strength on AAPL (+2.59%, 43.01M vol = 98.4% of 20d full-day avg by midday) within a positive-gamma SPY (+1.25%, VIX 18.27, -10.35%) monthly OpEx Friday midday tape; AAPL-specific gamma regime missing (AlgoX stale).",
+  "thesis": "AAPL is showing clean relative-strength trend continuation on unusual volume (43.01M shares by 10:59 AM AZ vs 43.71M 20d full-day avg, ~1.67x+ midday RVOL). Price broke PMH 332.97 (break+retest held) and PDH 329.90, holds +2.59% at 337.24 well above VWAP 334.17 with 2m 13 EMA (337.26) > 48 EMA (337.13), and is coiling ~0.4% under HOD 338.60. A break above 338.60 targets 340.00 (psychological round number / high-OI 340C strike, 19,237 OI) and 341.00. Route WATCH only (single-name option, outside SPY/QQQ/IWM 0DTE engine universe).",
+  "counter_thesis": "Significant opposing evidence: (1) AlgoX Flow AAPL options/gamma data is STALE (as_of 08:44 AM AZ, >2h old, refresh budget exhausted), so AAPL gamma regime, gamma flip, call/put walls, and DEX are MISSING; (2) No STRATEGY_LAB backtest exists for AAPL single-name intraday options, and the closest SPY midday breakout/trend analogs in lab had negative expectancy (key-level-retest midday KILLED: n=60, -0.47R, excl top-2 -0.65R, OOS -0.27R; vwap-ema-trend midday REJECTED: n=113, -0.55R); (3) No scheduled macro/company catalyst today and no fresh X news scan (latest X_SCANS/ is Dec 4); (4) Outside engine-tradable universe (single-name -> WATCH only, never ticketed); (5) AAPL 0DTE $2.50 strike spacing leaves NO contract in the desk's $0.40-$0.65 ask band (337.5C ask $0.89 > $0.65 cap; 340C ask $0.23 < $0.40 floor; Yahoo option quotes ~15m delayed); (6) Move from current spot 337.24 to 340.00 (+$2.76 / +0.82%) exceeds the remaining 0DTE ATM straddle (±$2.17 / ±0.64%), though from the 338.60 trigger to 340.00 (+$1.40 / +0.41%) fits inside it.",
+  "proposed_stop": 334.17,
+  "proposed_target": 340,
+  "lab_evidence": {
+    "has_direct_lab_backtest": false,
+    "summary": "None for AAPL single-name intraday options. Closest SPY midday lab analogs are negative: key-level-retest midday KILLED (n=60, -0.47R, excl top-2 -0.65R, OOS -0.27R), vwap-ema-trend midday REJECTED (n=113, -0.55R), pm-break-retest first-hour SPY 5m SHADOW (n=32, -0.02R).",
+    "sources": [
+      "STRATEGY_LAB/active.json",
+      "STRATEGY_LAB/hunt-log.md"
+    ]
+  },
+  "options_gamma_context": {
+    "gamma_regime": "missing (AlgoX stale as_of 08:44 AM AZ, refresh budget exhausted)",
+    "gamma_flip_vs_spot": "missing",
+    "call_wall_distance": "missing",
+    "put_wall_distance": "missing",
+    "dex_or_unusual_oi": "Yahoo 0DTE chain (~15m delayed, as_of 10:45 AM AZ): 337.5C vol 78,893 / OI 4,304 (bid 0.87 / ask 0.89); 340C vol 80,932 / OI 19,237 (bid 0.22 / ask 0.23). Heavy 340C OI may act as overhead resistance/pin on monthly OpEx Friday.",
+    "gamma_invalidation": "Cannot verify gamma levels due to stale AlgoX feed; rejection at 340C heavy OI wall or loss of VWAP 334.17 invalidates."
+  },
+  "fair_value_card": {
+    "flag": "NO FLAG (WATCH only; options/gamma stale, outside universe)",
+    "spot_price": 337.24,
+    "expected_move_today": "±$2.17 (±0.64%, Yahoo 0DTE 337.5 ATM straddle, ~15m delayed)",
+    "fair_value_reference": "VWAP 334.17, prior close 328.73 (gamma flip & max pain missing)",
+    "distance_spot_vs_fair_value": "+$3.07 (+0.92%) above VWAP",
+    "target_1": "340.00 (round / high-OI 340C strike; gamma call wall missing)",
+    "target_2": "341.00 (extension; UNVERIFIED level)",
+    "invalidation": "334.17 (VWAP) / 332.97 (PMH)",
+    "option_reference": "No 0DTE call in $0.40-$0.65 band: AAPL261218C00337500 bid 0.87/ask 0.89 (2.25% spread); AAPL261218C00340000 bid 0.22/ask 0.23 (4.35% spread), ~15m delayed",
+    "inside_expected_move": "From 338.60 trigger to 340.00 (+$1.40): yes; from current spot 337.24 to 340.00 (+$2.76): no",
+    "missing_data": "AlgoX gamma regime, gamma flip, call/put walls, DEX, max pain; AAPL STRATEGY_LAB backtest; fresh X_SCANS news check"
+  },
+  "skeptic": "REJECTED",
+  "skeptic_reasons": [
+    "Stale/missing critical options & gamma data: AlgoX Flow AAPL gamma is STALE (as_of 08:44 AM AZ, >2h24m old, refresh budget exhausted), leaving gamma regime, flip, call/put walls, DEX, and max pain missing; Yahoo 0DTE option quotes are ~15m delayed (lastTradeDate 10:53:15-10:53:38 AZ, ~982s old), failing the 5m intraday / 120s engine freshness rules; X_SCANS is 14 days stale (Dec 4).",
+    "No tradable 0DTE contract within desk limits & hostile spread/theta vs -20% stop: $2.50 strike spacing leaves zero contract in the $0.40-$0.65 band. 337.5C ask $0.90 breaches the $0.65/contract hard cap by 38%; 340C already decayed from 0.22/0.23 to 0.20/0.22 on flat spot (~9% theta loss in ~8m) with a $0.02 (9.09%) spread consuming nearly half of the -20% premium stop before exit slippage.",
+    "Quadruple Witching / Monthly OpEx volume artifact & 340.00 OI pin: Dec 18, 2026 is quarterly Quad Witching Friday, which routinely inflates share volume vs 20d normal-day avg — treating 43.39M midday volume as organic institutional breakout demand without controlling for OpEx rebalancing is unverified. Moreover, 340.00 carries 37,604 combined OI (19,237 calls + 18,367 puts), creating a textbook OpEx pin/resistance wall rather than a clean breakout magnet.",
+    "Contradiction & circular OI reasoning: thesis targets 340.00 using heavy 340C OI (19,237) as a magnet while options_gamma_context and gamma_invalidation warn that heavy 340C OI acts as overhead resistance/pin and invalidates on rejection; target_2 (341.00) is explicitly UNVERIFIED.",
+    "Stalling momentum & extended move vs expected move: AAPL is already +2.58% (+$8.47 from prior close 328.73, +$12.27 from LOD 326.33) with no catalyst. Live 2m bars (10:50-11:08 AZ) stalled in 336.89-337.57 (last 337.20, still $1.40 below 338.60 HOD trigger) with fading volume (72k-82k/bar) and 13/48 EMA converging ($0.10 apart). Current spot to 340.00 (+$2.80 / +0.83%) exceeds the remaining 0DTE ATM straddle ($2.17 / ±0.64%).",
+    "Zero lab/backtest edge & negative analogs: no AAPL single-name intraday option backtest (n=0). Every closest SPY midday breakout/trend analog in STRATEGY_LAB had negative expectancy and was KILLED/REJECTED (key-level-retest midday n=60 -0.47R, excl top-2 -0.65R, OOS -0.27R; vwap-ema-trend midday n=113 -0.55R; pm-break-retest first-hour SPY 5m SHADOW n=32 -0.02R, excl top-2 -0.25R). Also outside SPY/QQQ/IWM engine universe (WATCH only)."
+  ],
+  "skeptic_checks": {
+    "stale_data": "FAIL - Yahoo 2m spot fresh (11:08 AZ, 44s old), but AlgoX gamma >2h24m STALE (refresh exhausted), Yahoo 0DTE chain ~15m delayed (10:53 AZ), X_SCANS 14d stale",
+    "liquidity": "FAIL for desk cap - high volume on 337.5C/340C, but $2.50 strike spacing leaves zero 0DTE call in $0.40-$0.65 cap/band (337.5C $0.90 > $0.65 cap; 340C $0.22)",
+    "spread": "FAIL on 340C - bid 0.20 / ask 0.22 ($0.02 = 9.09% of ask), widened from 4.35% at 10:45 AZ",
+    "slippage": "FAIL vs -20% stop - 9.09% entry spread + exit slippage + ~9% theta decay in 8m makes -20% stop ($0.044) an instant stop-out on normal 2m noise",
+    "crowded": "HIGH - +2.58% midday chaser on Quad Witching Friday with 81.7k 340C volume and 37.6k combined 340.00 OI pin",
+    "manipulation": "No evidence of manipulation; Quad Witching / OpEx pinning mechanics create structural resistance at 340.00",
+    "circular_evidence": "FAIL - 340C OI (19,237) cited as upside target in thesis while simultaneously flagged as overhead pin/resistance in options_gamma_context",
+    "contradictions": "FAIL - thesis cites breakout magnet at 340 vs gamma_invalidation warning of 340C OI wall rejection; target_2 (341.00) unverified",
+    "entry_trigger_reachable": "WEAK - last 337.20 stalled in 336.89-337.57 over 10 bars with fading volume, still $1.40 (+0.42%) below 338.60 HOD trigger",
+    "priced_in": "HIGH - already +2.58% (+$8.47) with no scheduled or breaking company/macro catalyst; Quad Witching volume artifact",
+    "event_in_window": "Quarterly Quadruple Witching / Monthly OpEx Friday (pinning and rebalancing flows); no scheduled macro release on catalyst_calendar.json",
+    "unsourced_numbers": "target_2 (341.00) explicitly unverified; RVOL (~1.67x) unadjusted for Quad Witching Friday volume inflation",
+    "lab_evidence": "FAIL - n=0 for AAPL single-name intraday options; closest SPY midday analogs all negative (-0.47R to -0.55R, KILLED/REJECTED)"
+  },
+  "outcome": "REJECTED",
+  "outcome_detail": "SKEPTIC REJECTED 11:10 AZ: stale/missing AlgoX gamma (>2h24m, refresh exhausted) & ~15m delayed 0DTE quotes; no contract in $0.40-$0.65 cap/band (337.5C $0.90 > $0.65 cap; 340C 0.20/0.22 has 9.09% spread + rapid theta decay vs -20% stop); Quad Witching Friday volume artifact + 37.6k combined OI pin at 340.00; stalling below 338.60 trigger; n=0 AAPL lab evidence with negative SPY midday analogs (-0.47R to -0.55R)."
+}

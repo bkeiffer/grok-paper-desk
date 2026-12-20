@@ -1,0 +1,124 @@
+{
+  "contract_version": "1.0",
+  "id": "20261217-1037-SPY-pmh-break-call-wall-test",
+  "stage": "6_done",
+  "status": "REJECTED",
+  "test": false,
+  "created_at": "2026-12-17T10:37:45-07:00",
+  "updated_at": "2026-12-17T10:59:06-07:00",
+  "updated_by": "ANALYST",
+  "ticker": "SPY",
+  "underlying": "SPY",
+  "asset_type": "option",
+  "direction": "call",
+  "setup": "pmh-break-call-wall-test",
+  "kind": "trade",
+  "horizon": "intraday",
+  "timeframe": "2m",
+  "holding_period": "<= 15 min",
+  "expires_at": "2026-12-17T12:37:45-07:00",
+  "entry_trigger": {
+    "type": "price_above",
+    "level": 716,
+    "symbol": "SPY"
+  },
+  "invalidation": "SPY 2m close back below VWAP 714.06; idea dead below premarket high 705.73 (desk_scan invalidation)",
+  "signal": "SPY +2.7% day: premarket high 705.73 break held (desk_scan BUY CALL flag); 13 EMA 715.68 rising over 48 EMA 714.72, above VWAP 714.06; spot testing AlgoX call wall 716.00 (last 2m close 716.09), next level put wall 718.00 (target 1). Positive gamma regime, flip 703.92. VIX 20.87, -12% vs prior close but rising over 30 min (stance unclear).",
+  "evidence": [
+    {
+      "claim": "Yahoo SPY 2m last close 716.09 at 10:38 AZ; levels computed from 2m bars (see signal)",
+      "source": "Yahoo Finance 2m bars (SPY)",
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/SPY",
+      "timestamp": "2026-12-17T10:38:00-07:00"
+    },
+    {
+      "claim": "AlgoX SPY spot 715.26, call wall 716.00, put wall 718.00, flip 703.92, max pain 696.00, regime positive, netGEX +1777M; ~15 min delayed, context only",
+      "source": "AlgoX Flow (SPY)",
+      "url": "https://algoxflow.com/v1/gamma/SPY",
+      "timestamp": "2026-12-17T10:30:05-07:00"
+    },
+    {
+      "claim": "Opposing: room to target 1 (718.00) only ~0.27% from 716.09; price sits at the call wall (possible pin/resistance); spot 715.26 below 13 EMA 715.68 at AlgoX as_of; VIX stance unclear; max pain 696 far below",
+      "source": "SCOUT desk_scan.py",
+      "url": "/workspace/GROK_TRADING_DESK/OPTIONS_SCANS/2026-12-17T1036MST.md",
+      "timestamp": "2026-12-17T10:36:09-07:00"
+    },
+    {
+      "claim": "Re-fetch 10:58 AZ: SPY 716.61 (HOD 716.88, prior close 696.15, +2.9%); computed from today's 2m bars: VWAP 714.08, 13 EMA 716.41 (rising from 716.14 ten min earlier), 48 EMA 715.41.",
+      "source": "Yahoo Finance 2m bars (SPY) re-fetch",
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/SPY",
+      "timestamp": "2026-12-17T10:58:05-07:00"
+    },
+    {
+      "claim": "AlgoX re-fetch 10:58 AZ (context only, may be delayed): spot 716.27, regime positive, net GEX +1503M, gamma flip 706.83, call wall 716.00, put wall 718.00, max pain 696.00, 0DTE expected move +/-4.09 pts (0.6%, ATM IV 15).",
+      "source": "AlgoX Flow (SPY) re-fetch",
+      "url": "https://algoxflow.com/v1/gamma/SPY",
+      "timestamp": "2026-12-17T10:58:08-07:00"
+    }
+  ],
+  "sources": [
+    {
+      "name": "Yahoo Finance 2m bars (SPY)",
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/SPY",
+      "as_of": "2026-12-17T10:38:00-07:00"
+    },
+    {
+      "name": "AlgoX Flow (SPY)",
+      "url": "https://algoxflow.com/v1/gamma/SPY",
+      "as_of": "2026-12-17T10:30:05-07:00"
+    },
+    {
+      "name": "SCOUT desk_scan.py",
+      "url": "/workspace/GROK_TRADING_DESK/OPTIONS_SCANS/2026-12-17T1036MST.md",
+      "as_of": "2026-12-17T10:36:09-07:00"
+    },
+    {
+      "name": "Yahoo Finance 2m bars (SPY) re-fetch",
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/SPY",
+      "as_of": "2026-12-17T10:58:05-07:00"
+    },
+    {
+      "name": "AlgoX Flow (SPY) re-fetch",
+      "url": "https://algoxflow.com/v1/gamma/SPY",
+      "as_of": "2026-12-17T10:58:08-07:00"
+    },
+    {
+      "name": "STRATEGY_LAB/hunt-log.md",
+      "as_of": "2026-12-17T10:59:06-07:00"
+    }
+  ],
+  "data_freshness": {
+    "source": "Yahoo Finance 2m bars (SPY) re-fetch",
+    "as_of": "2026-12-17T10:58:05-07:00",
+    "age_seconds": 62,
+    "stale": false,
+    "note": "SCOUT data (10:38 AZ) was ~20 min old at analysis, re-fetched once; AlgoX options data is context only."
+  },
+  "route": "TICKET",
+  "universe": "SPY 0DTE",
+  "route_reason": "SPY 0DTE is in the engine universe; ticketable only after ANALYST/SKEPTIC/RISK.",
+  "history": [
+    {
+      "time": "2026-12-17T10:37:45-07:00",
+      "by": "SCOUT",
+      "stage": "1_candidates",
+      "status": "NEW",
+      "note": "Midday scan 10:30 AZ (desk_scan 10:36). Paper only; no thesis, size or approval."
+    },
+    {
+      "time": "2026-12-17T10:59:06-07:00",
+      "by": "ANALYST",
+      "stage": "6_done",
+      "status": "REJECTED",
+      "note": "Weak idea moved to 6_done instead of 2_analyzed; see outcome_detail. Paper only; no approval, size or execution."
+    }
+  ],
+  "thesis": "SPY is in a strong trend day (+2.9%), above VWAP 714.08 with a rising 13 EMA over the 48 EMA, and the 716.00 call-wall trigger has already printed (716.61 at 10:58 AZ, HOD 716.88). A hold above the call wall could squeeze toward the 718 put wall.",
+  "counter_thesis": "(1) The trigger already fired: spot 716.61 >= 716.00 before ANALYST ran, so any stage-5 ticket ~11:35 AZ would fill immediately at whatever price then (a chase, not a break). (2) Positive gamma with net GEX +1503M at the call wall favours pinning/mean reversion, not breakout. (3) Room to the only sourced target (put wall 718) is ~1.4 pts (+0.2%), while invalidation at VWAP 714.08 is ~2.5 pts away: under 1:1 on the underlying. (4) SPY has already moved ~20 pts vs prior close, ~5x today's AlgoX 0DTE expected move (4.09 pts), so it is overextended. (5) The 'pmh-break' label is stale: the premarket high 705.73 broke hours ago, ~11 pts below spot. (6) No lab evidence; related midday breakout setups are all negative. (7) No 0DTE option quote available (Yahoo options endpoint returned 401), so the $65 spend cap and spread are unverified. (8) VIX stance unclear per SCOUT.",
+  "regime": "Trend-up day (+2.9%), spot above VWAP and far above gamma flip 706.83; positive gamma regime (net GEX +1503M) = dealer pinning near the 716 call wall; VIX 20.87 per SCOUT (UNVERIFIED this run).",
+  "gamma_levels": "Gamma regime POSITIVE (net GEX +1503M). Gamma flip 706.83 = -1.4% vs spot 716.61. Call wall 716.00 = -0.09% (at spot, just tested). Put wall 718.00 = +0.19%. Max pain 696.00 = -2.9%. DEX and unusual OI/volume: missing (not queried). Invalidation by levels: 2m close back below the 716 call wall = failed break; below VWAP 714.08 = idea dead; below flip 706.83 = regime flips negative.",
+  "strategy_tag": "call-wall-break (midday)",
+  "lab_evidence": "No STRATEGY_LAB evidence for a midday call-wall break (n=0; no backtest exists). Closest lab results are all negative midday: orb-breakout midday n=21 -0.07R, vwap-ema-trend midday n=113 -0.55R, key-level-retest midday n=60 -0.47R (KILLED Dec 14); pm-break-retest is a first-hour setup only, SHADOW, SPY 5m -0.02R n=32 (STRATEGY_LAB/hunt-log.md).",
+  "outcome": "REJECTED",
+  "outcome_detail": "ANALYST: weak idea, not worth a SKEPTIC pass. Trigger 716 already fired before analysis (chase), positive gamma +1503M pins price at the 716 call wall, only ~1.4 pts to the 718 put wall vs ~2.5 pts to VWAP invalidation (<1:1), move already ~5x today's 0DTE expected move, PMH 705.73 broke hours ago, and no lab evidence (related midday breakouts all negative). Option quote missing."
+}

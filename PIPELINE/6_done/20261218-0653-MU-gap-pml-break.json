@@ -1,0 +1,129 @@
+{
+  "contract_version": "1.0",
+  "id": "20261218-0653-MU-gap-pml-break",
+  "stage": "6_done",
+  "status": "REJECTED",
+  "test": false,
+  "created_at": "2026-12-18T06:53:48-07:00",
+  "updated_at": "2026-12-18T07:12:00-07:00",
+  "updated_by": "ANALYST",
+  "ticker": "MU",
+  "underlying": "MU",
+  "asset_type": "option",
+  "direction": "put",
+  "setup": "gap-pml-break",
+  "kind": "trade",
+  "horizon": "intraday",
+  "timeframe": "1m",
+  "holding_period": "same day",
+  "expires_at": "2026-12-18T08:53:48-07:00",
+  "entry_trigger": {
+    "type": "price_below",
+    "level": 798.8,
+    "symbol": "MU"
+  },
+  "invalidation": "MU 1m bar reclaims back above prior-day low 811.67 (gap partly filled), or breaks the premarket low and then closes back above it",
+  "signal": "MU premarket gap -7.07% (Yahoo 1m 799.00 vs prior close 859.81), trading below prior-day low 811.67; premarket high 819.00 / low 798.80; broke the earlier premarket low 800.66 at 06:53 AZ and is pressing the new low. AlgoX negative regime, gamma flip 849.64 well above spot, put wall 790.00, call wall 850.00, max pain 775.00. Premarket volume not available from Yahoo (0 reported). Route WATCH: outside universe (single name).",
+  "evidence": [
+    {
+      "claim": "Yahoo MU 1m last 799.00 at 06:54 AZ; prior regular close (daily bar Dec 17) 859.81 (-7.07%); prior-day high 877.00 / low 811.67; premarket high 819.00 (05:25 AZ); earlier premarket low 800.66 (06:49 AZ) broken on the 06:53 AZ bar (low 798.80); slid from ~814 at 05:35 AZ",
+      "source": "Yahoo Finance 1m bars (MU)",
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/MU",
+      "timestamp": "2026-12-18T06:54:24-07:00"
+    },
+    {
+      "claim": "AlgoX MU spot 805.72, -6.33%, gamma flip 849.64, call wall 850.00, put wall 790.00, max pain 775.00, regime negative, netGEX +63.0M; as_of 06:51 AZ, delayed, context only",
+      "source": "AlgoX Flow",
+      "url": "https://algoxflow.com/v1/gamma/MU",
+      "timestamp": "2026-12-18T13:51:22.861Z"
+    },
+    {
+      "claim": "Opposing: desk_scan flag MU NO FLAG (no opening-range break+retest; premarket range not complete); spot just above put wall 790 but not within 0.5%; premarket volume unavailable so unusual volume not confirmed; no scheduled catalyst on the desk calendar for Dec 18; no X_SCANS today",
+      "source": "SCOUT desk_scan.py",
+      "url": "/workspace/GROK_TRADING_DESK/OPTIONS_SCANS/2026-12-18T0651MST.md",
+      "timestamp": "2026-12-18T06:51:19-07:00"
+    },
+    {
+      "claim": "ANALYST re-fetch Yahoo MU 1m at 07:10:46 AZ: last 803.15 (+0.54% above SCOUT trigger 798.80). Trigger broke and failed twice: 06:54 AZ broke 798.80 (L=798.42, C=798.64) then 06:55 AZ closed back above at 799.25 (rally to 803.52); 07:01 AZ broke again (L=796.55, C=796.83) and 07:02 AZ hit new PML 796.50 then closed back above 798.80 at 799.41 (rally to 803.93). Meets SCOUT's own invalidation ('breaks the premarket low and then closes back above it').",
+      "source": "Yahoo Finance 1m bars (MU)",
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/MU?interval=1m&range=1d&includePrePost=true",
+      "timestamp": "2026-12-18T07:10:46-07:00"
+    },
+    {
+      "claim": "AlgoX MU (as_of 06:51:22 AZ, ~20 min old, ~15 min delayed, context only): regime label 'negative' conflicts with netGEX +63.0M (regime UNVERIFIED); gamma flip 849.64 (+5.8% above 803.15 spot), call wall 850.00 (+5.8%), put wall 790.00 (-1.64%), max pain 775.00 (-3.5%), 0DTE expected move +/-4.9% (+/-$39.87, ATM IV 134%). Gap from prior close 859.81 to 803.15 (-$56.66 / -6.59%) already exceeds 1.4x today's expected move before the open.",
+      "source": "AlgoX Flow",
+      "url": "https://algoxflow.com/v1/gamma/MU",
+      "timestamp": "2026-12-18T13:51:22.861Z"
+    }
+  ],
+  "sources": [
+    {
+      "name": "Yahoo Finance 1m bars (MU)",
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/MU",
+      "as_of": "2026-12-18T06:53:47-07:00"
+    },
+    {
+      "name": "Yahoo Finance daily bars (MU, prior close)",
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/MU?interval=1d",
+      "as_of": "2026-12-17T14:00:00-07:00"
+    },
+    {
+      "name": "AlgoX Flow (MU)",
+      "url": "https://algoxflow.com/v1/gamma/MU",
+      "as_of": "2026-12-18T13:51:22.861Z"
+    },
+    {
+      "name": "SCOUT desk_scan.py",
+      "url": "/workspace/GROK_TRADING_DESK/OPTIONS_SCANS/2026-12-18T0651MST.md",
+      "as_of": "2026-12-18T06:51:19-07:00"
+    },
+    {
+      "name": "Yahoo Finance 1m bars (MU, ANALYST re-fetch)",
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/MU?interval=1m&range=1d&includePrePost=true",
+      "as_of": "2026-12-18T07:10:46-07:00"
+    },
+    {
+      "name": "Yahoo Finance 1m bars (SPY, ANALYST regime check)",
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/SPY?interval=1m&range=1d&includePrePost=true",
+      "as_of": "2026-12-18T07:10:43-07:00"
+    },
+    {
+      "name": "Yahoo Finance daily bars (^VIX)",
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/%5EVIX?interval=1d&range=5d",
+      "as_of": "2026-12-18T07:10:46-07:00"
+    }
+  ],
+  "data_freshness": {
+    "source": "Yahoo Finance 1m bars (MU)",
+    "as_of": "2026-12-18T07:10:46-07:00",
+    "age_seconds": 74,
+    "stale": false
+  },
+  "route": "WATCH",
+  "universe": "single-name option",
+  "history": [
+    {
+      "time": "2026-12-18T06:53:48-07:00",
+      "by": "SCOUT",
+      "stage": "1_candidates",
+      "status": "NEW",
+      "note": "Premarket scan: gap -6.99% below prior-day low 811.67, pressing premarket low 799.69; trigger price_below 799.69; outside universe (single name) so WATCH; desk_scan flag NO FLAG"
+    },
+    {
+      "time": "2026-12-18T06:54:26-07:00",
+      "by": "SCOUT",
+      "stage": "1_candidates",
+      "status": "NEW",
+      "note": "Trigger level updated to the current premarket low 798.80 (set on the 06:53 AZ bar) because the first level 799.69 was already traded through; last 799.00 is still above 798.80"
+    },
+    {
+      "time": "2026-12-18T07:12:00-07:00",
+      "by": "ANALYST",
+      "stage": "6_done",
+      "status": "REJECTED",
+      "note": "Weak/invalidated: broke 798.80 trigger twice (to 798.42 at 06:54 AZ and new PML 796.50 at 07:02 AZ) and closed back above both times (last 803.15 at 07:10 AZ), hitting SCOUT's invalidation; gap (-6.59%) already ~1.4x 0DTE expected move (+/-4.9%); AlgoX regime/netGEX sign conflict (UNVERIFIED); NO FLAG; no lab evidence (n=0); WATCH only; DEX/option quote/catalyst missing."
+    }
+  ],
+  "outcome": "REJECTED",
+  "outcome_detail": "ANALYST: weak/invalidated idea, not worth a SKEPTIC pass. Re-fetched Yahoo MU 1m at 07:10:46 AZ (fresh, 74s old): last 803.15, back above SCOUT's 798.80 PML trigger after TWO failed breakdowns (06:54 AZ L=798.42/C=798.64 -> 06:55 AZ C=799.25; 07:01-07:02 AZ new PML 796.50 -> C=799.41, rally to 803.93). This directly triggers SCOUT's own invalidation ('breaks the premarket low and then closes back above it'). Gamma (AlgoX, as_of 06:51:22 AZ, ~20 min old and ~15 min delayed, context only): regime label 'negative' conflicts with netGEX +63.0M (regime UNVERIFIED); gamma flip 849.64 (+5.8% vs 803.15), call wall 850.00 (+5.8%), put wall 790.00 (-1.64% / -$13.15), max pain 775.00 (-3.5%), 0DTE expected move +/-4.9% (+/-$39.87, ATM IV 134%). Gap from prior close 859.81 (-$56.66 / -6.59%) is already ~1.4x today's expected move before the open, leaving limited room to the 790 put wall vs bounce risk back toward PDL 811.67. Market regime: SPY 715.26 (-0.54%, inside PM range 713.31-716.04; AlgoX SPY stale 46 min), VIX 20.66 (+1.4%, stance unclear). Desk scan NO FLAG. Missing data: premarket volume (0 on Yahoo, unusual volume unconfirmed), DEX and unusual OI/volume (missing), option contract/bid/ask/spread (missing; ~$803 stock at 134% IV also likely far above $65/contract cap), catalyst (none on desk calendar for Dec 18; no X_SCANS today). Not engine-tradable (single-name option; engine universe SPY/QQQ/IWM 0DTE), so route WATCH, never ticketable. No STRATEGY_LAB evidence for gap-pml-break on single names (n=0); closest SPY/QQQ/IWM lab results: gap-fade REJECTED (n=12, -1.08R), pm-break-fail REJECTED (n=12, -0.31R), pm-break-retest SHADOW (outlier-carried, -0.02R n=32 / excl top-2 -0.25R) (STRATEGY_LAB/hunt-log.md). Paper only; no approval, size or execution."
+}

@@ -80,3 +80,13 @@ EXECUTOR (paper engine): PAPER SPREAD CLOSE 1 x SPY 2026-12-18 -724P/+723P at co
 
 ## 2026-12-18 14:05 MST / 16:05 ET
 ENGINE: Daily scorecard, PERFORMANCE/report.md and status.json updated.
+
+## 2026-12-20 ~2:45 PM AZ / 4:45 PM ET
+Trading Desk (TDL safeguards, Renn approved all 4 on Dec 20, 2026): backup at engine_backup_2026-12-20_safeguards/. Strategy status, limits, capital and universe UNCHANGED (premium-credit-spreads active, pm-break-retest shadow, $2,000, 5% = $100 daily hard max, 1 position, SPY/QQQ/IWM 0DTE). Paper only.
+- engine/spreads.py manage(): 2-tick take-profit confirmation. TP (cost <= tp_cost) closes only on the 2nd CONSECUTIVE valid mark; counter `tp_confirm_hits` stored on the position (initialized 0 at open), so it persists in state.json across saves and the AM->PM handoff. 1st TP mark logs "SPREAD TP confirm 1/2 ..." and does not close. A valid mark above TP resets it to 0. A skipped mark (missing/stale/crossed/inverted quote, or mark error) resets it to 0 (safest: a bad quote breaks the streak). The 2x-credit stop and the 1:50 PM AZ / past-expiry / allow_closed flatten stay IMMEDIATE on 1 valid mark (stop is now checked before TP; they cannot both be true).
+- engine/premium_shadow.py mark(): same 2-tick TP confirmation for shadow records (missing chain or bad quote resets to 0; stop and 1:55 PM AZ close immediate).
+- engine/tests/*.py: REAL resolves GROK_TEST_SOURCE_ROOT, else /workspace/GROK_TRADING_DESK, else the repo checkout, so tests run on the box and in GitHub Actions. test_spreads.py +21 checks for the 2-tick rule; existing 1-mark TP expectations updated to 2 marks.
+- engine/desk_checks/selftest.py: portable source root and python path (falls back to sys.executable off the box).
+- New DESK_RULES/graduation_gate.md (Paper-to-Live Graduation Gate, 5 gates); referenced from DESK_RULES/rules.md and /workspace/shared/trading/status.md.
+- Repo bkeiffer/grok-paper-desk: new .github/workflows/ci-tests.yml (push to main on engine/**, DESK_RULES/**, STRATEGY_LAB active/results, PIPELINE/**, tools/**, the workflow itself; Sunday 6:00 PM AZ schedule; manual). Runs the 4 suites + selftest offline, read-only. .gitignore now allows the test files, desk_checks scripts, PIPELINE/validate.py + 6_done samples, tools/log_skip.py, DESK_RULES/graduation_gate.md.
+- Tests: test_alpaca_env 26/26, test_rebuild 58/58, test_dec15_changes 47/47, test_spreads 69/69, selftest ALL PASS.

@@ -1,0 +1,60 @@
+# PAPER ONLY. Offline engine test suite for the paper desk (adopted Dec 20, 2026, Renn approved CI auto-tests).
+# Runs the 4 engine test suites in throwaway temp desks, plus desk_checks/selftest.py. No secrets, no network market data,
+# no broker, never places orders. Read-only: contents: read, and it never commits.
+# Triggers: pushes to main that touch code/rules/tests (NOT the 5-minute ledger/heartbeat commits from paper-session.yml),
+# every Sunday 6:00 PM AZ (Mon 01:00 UTC), and manual runs.
+name: ci-tests
+on:
+  push:
+    branches: [main]
+    paths:
+      - "engine/**"
+      - "DESK_RULES/**"
+      - "STRATEGY_LAB/active.json"
+      - "STRATEGY_LAB/results.json"
+      - "PIPELINE/**"
+      - "tools/**"
+      - ".github/workflows/ci-tests.yml"
+  schedule:
+    - cron: "0 1 * * 1"   # Sunday 6:00 PM AZ (UTC-7 all year)
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: ci-tests-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      TZ: America/Phoenix
+      PYTHONUNBUFFERED: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - name: Paper-only guard (fails if live trading is ever enabled)
+        run: |
+          python3 - <<'PY'
+          import json, sys
+          L = json.load(open("DESK_RULES/limits.json"))
+          if L.get("mode") != "paper" or L.get("live_trading_enabled") is not False or L.get("broker") != "local_ledger":
+              sys.exit("REFUSED: limits.json is not paper / local_ledger, or live_trading_enabled is not false")
+          print("paper guard OK: mode=paper, broker=local_ledger, live_trading_enabled=false")
+          PY
+          if ls -a | grep -qiE '^\.env'; then echo "REFUSED: an .env file is present"; exit 1; fi
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12", cache: pip, cache-dependency-path: engine/requirements.txt }
+      - run: pip install -q -r engine/requirements.txt
+      - name: Engine test suites (temp desks, offline)
+        run: |
+          set -o pipefail
+          export GROK_TEST_SOURCE_ROOT="$GITHUB_WORKSPACE"
+          mk() { T=$(mktemp -d); for d in DESK_RULES STRATEGY_LAB tools PIPELINE APPROVED; do [ -e "$d" ] && cp -r "$d" "$T/"; done
+                 mkdir -p "$T"/AUDIT_LOG "$T"/PERFORMANCE "$T"/PAPER_LEDGER "$T"/LOSS_REVIEWS "$T"/SKIPPED_TRADES; echo "$T"; }
+          fail=0
+          for t in test_alpaca_env test_dec15_changes test_spreads; do
+            T=$(mk); echo "=== $t"; python "engine/tests/$t.py" "$T" || fail=1; rm -rf "$T"
+          done
+          echo "=== test_rebuild"; python engine/tests/test_rebuild.py || fail=1
+          echo "=== selftest"; python engine/desk_checks/selftest.py || fail=1
+          exit $fail

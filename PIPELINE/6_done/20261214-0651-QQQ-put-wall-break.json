@@ -1,0 +1,98 @@
+{
+  "contract_version": "1.0",
+  "id": "20261214-0651-QQQ-put-wall-break",
+  "stage": "6_done",
+  "status": "REJECTED",
+  "test": false,
+  "created_at": "2026-12-14T06:51:00-07:00",
+  "updated_at": "2026-12-14T07:15:00-07:00",
+  "updated_by": "ANALYST",
+  "ticker": "QQQ",
+  "underlying": "QQQ",
+  "asset_type": "option",
+  "direction": "put",
+  "setup": "put-wall-break",
+  "kind": "trade",
+  "horizon": "intraday",
+  "timeframe": "2m",
+  "holding_period": "same day",
+  "expires_at": "2026-12-14T08:51:00-07:00",
+  "entry_trigger": {
+    "type": "price_below",
+    "level": 635,
+    "symbol": "QQQ"
+  },
+  "invalidation": "QQQ reclaims premarket high 644.30, or breaks 635.00 and closes back above it",
+  "signal": "within 1% of put wall 635.00 (AlgoX spot 640.00)",
+  "evidence": [
+    {
+      "claim": "Put wall 635.00, call wall 650.00, max pain 644.00, gamma flip missing; AlgoX spot 640.00 within 1% of put wall",
+      "source": "AlgoX Flow",
+      "url": "https://algoxflow.com/v1/gamma/QQQ",
+      "timestamp": "2026-12-14T13:37:17+00:00"
+    },
+    {
+      "claim": "Yahoo 2m last close 642.58; premarket high 644.30 / low 638.76; 13 EMA 641.70 above 48 EMA 641.26 (rising); VWAP missing",
+      "source": "Yahoo Finance 2m bars",
+      "timestamp": "2026-12-14T06:53:00-07:00"
+    },
+    {
+      "claim": "Opposing: desk_scan flag NO FLAG; put wall is support, not an automatic put; 13 EMA rising above 48 EMA; Yahoo last 642.58 is ~1.2% above the wall; max pain 644.00 above spot",
+      "source": "SCOUT desk_scan.py",
+      "url": "/workspace/GROK_TRADING_DESK/OPTIONS_SCANS/2026-12-14T0651MST.md",
+      "timestamp": "2026-12-14T06:51:00-07:00"
+    },
+    {
+      "claim": "Catalyst calendar: no scheduled macro event today (PPI tomorrow 2026-12-15 08:30 ET); X/insider scans not present for today",
+      "source": "DESK_RULES/catalyst_calendar.json",
+      "timestamp": "2026-12-14T06:51:00-07:00"
+    }
+  ],
+  "sources": [
+    {
+      "name": "AlgoX Flow",
+      "url": "https://algoxflow.com/v1/gamma/QQQ",
+      "as_of": "2026-12-14T13:37:17+00:00"
+    },
+    {
+      "name": "Yahoo Finance 2m bars",
+      "as_of": "2026-12-14T06:53:00-07:00"
+    },
+    {
+      "name": "SCOUT desk_scan.py",
+      "url": "/workspace/GROK_TRADING_DESK/OPTIONS_SCANS/2026-12-14T0651MST.md",
+      "as_of": "2026-12-14T06:51:00-07:00"
+    },
+    {
+      "name": "Yahoo Finance 1m bars (ANALYST re-fetch)",
+      "as_of": "2026-12-14T07:13:52-07:00"
+    }
+  ],
+  "data_freshness": {
+    "source": "Yahoo Finance 1m bars (ANALYST re-fetch)",
+    "as_of": "2026-12-14T07:13:52-07:00",
+    "age_seconds": 68,
+    "stale": false
+  },
+  "route": "WATCH",
+  "universe": "QQQ 0DTE",
+  "route_reason": "outside universe (SPY 0DTE only)",
+  "history": [
+    {
+      "time": "2026-12-14T06:53:17-07:00",
+      "by": "SCOUT",
+      "stage": "1_candidates",
+      "status": "NEW",
+      "note": "Premarket scan; route WATCH (outside universe). AlgoX options as_of 2026-12-14T13:37:17+00:00 (context, ~15 min delayed); Yahoo bars age 17s."
+    },
+    {
+      "time": "2026-12-14T07:15:00-07:00",
+      "by": "ANALYST",
+      "stage": "6_done",
+      "status": "REJECTED",
+      "note": "Weak: NO FLAG, out of universe (WATCH), trigger far from spot, no lab evidence (n=0), gamma flip/DEX missing; quotes re-fetched 07:14 AZ."
+    }
+  ],
+  "outcome": "REJECTED",
+  "outcome_detail": "ANALYST: weak idea. Re-fetched Yahoo 1m 07:13:52 AZ (age ~1 min): QQQ 642.16, +1.13% above the 635.00 put-wall trigger; premarket high 644.30 / low 638.76 (spot nearer PMH). AlgoX as_of 06:37:17 AZ (~37 min old, context only): put wall 635.00 (-1.1%), call wall 650.00 (+1.2%), max pain 644.00 (+0.3%, above spot, pulls against a put), regime negative / netGEX -178M, gamma flip missing. A put wall is support, not an automatic short signal; 13 EMA 641.70 rising above 48 EMA 641.26; scan NO FLAG. DEX / unusual OI-volume not queried (missing); VWAP missing; no option quote (missing). No STRATEGY_LAB evidence for put-wall-break (n=0); QQQ 0DTE scale-up runs were negative/flat (changelog 2026-12-04); prior put-wall-break ideas (20261210 MSFT, TSLA) were rejected. Outside SPY 0DTE universe (WATCH). Would invalidate on a reclaim of 644.30 or a 2m close back above 635.00 after a break. Not worth a SKEPTIC pass."
+}

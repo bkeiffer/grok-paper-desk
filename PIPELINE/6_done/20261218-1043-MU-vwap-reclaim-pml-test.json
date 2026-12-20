@@ -1,0 +1,116 @@
+{
+  "contract_version": "1.0",
+  "id": "20261218-1043-MU-vwap-reclaim-pml-test",
+  "stage": "6_done",
+  "status": "REJECTED",
+  "test": false,
+  "created_at": "2026-12-18T10:43:53-07:00",
+  "updated_at": "2026-12-18T11:01:47-07:00",
+  "updated_by": "ANALYST",
+  "ticker": "MU",
+  "underlying": "MU",
+  "asset_type": "option",
+  "direction": "call",
+  "setup": "vwap-reclaim-pml-test",
+  "kind": "trade",
+  "horizon": "intraday",
+  "timeframe": "2m",
+  "holding_period": "same day",
+  "expires_at": "2026-12-18T12:43:53-07:00",
+  "entry_trigger": {
+    "type": "price_above",
+    "level": 796.5,
+    "symbol": "MU"
+  },
+  "invalidation": "MU 2m close back below VWAP 784.77 or failure to hold 2m 48 EMA 789.3",
+  "signal": "MU intraday reversal off LOD 764.38 (+3.8% bounce, last 793.64, still -7.7% on day) on unusual volume (36.31M shares, ~1.63x midday RVOL vs 40.47M 20d avg). Reclaimed VWAP 784.77 and 2m 13/48 EMA (792.86 > 789.3), now testing premarket low 796.50 (next levels HOD 804, prior-day low 811.67). Distinct from morning rejected put candidate (20261218-0653-MU-gap-pml-break). Route WATCH: outside universe (single name).",
+  "evidence": [
+    {
+      "claim": "Yahoo MU 2m last 793.64 (-7.7% vs prior close 859.81), HOD 804, LOD 764.38, VWAP 784.77, 2m 13 EMA 792.86, 48 EMA 789.3, regular volume 36.31M (~1.63x midday RVOL vs 40.47M 20d avg)",
+      "source": "Yahoo Finance 2m bars (MU)",
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/MU",
+      "timestamp": "2026-12-18T10:43:51-07:00"
+    },
+    {
+      "claim": "Opposing: Counter-trend bounce in a stock still down -7.7% on the day; AlgoX Flow MU options data is STALE (as_of 08:50 AM AZ, 110m old, refresh budget exhausted); desk_scan flagged NO FLAG; outside universe (single name -> WATCH only)",
+      "source": "SCOUT desk_scan.py",
+      "url": "/workspace/GROK_TRADING_DESK/OPTIONS_SCANS/2026-12-18T1040MST.md",
+      "timestamp": "2026-12-18T10:40:13-07:00"
+    },
+    {
+      "claim": "Fresh Yahoo MU 2m check: last 792.445 (-7.83%), HOD 804, VWAP 785.05, slipped below 2m 13 EMA 793.14 (48 EMA 790.34), regVol 37.60M.",
+      "source": "Yahoo Finance 2m bars (MU)",
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/MU?interval=2m&range=1d",
+      "timestamp": "2026-12-18T10:59:12-07:00"
+    }
+  ],
+  "sources": [
+    {
+      "name": "Yahoo Finance 2m bars (MU)",
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/MU",
+      "as_of": "2026-12-18T10:43:51-07:00"
+    },
+    {
+      "name": "Yahoo Finance 2m bars (MU, ANALYST refresh)",
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/MU?interval=2m&range=1d",
+      "as_of": "2026-12-18T10:59:12-07:00"
+    },
+    {
+      "name": "Yahoo Finance 0DTE option chain (MU, ~15m delayed)",
+      "as_of": "2026-12-18T10:44:24-07:00"
+    }
+  ],
+  "data_freshness": {
+    "source": "Yahoo Finance 2m bars (MU)",
+    "as_of": "2026-12-18T10:59:12-07:00",
+    "age_seconds": 2,
+    "stale": false
+  },
+  "route": "WATCH",
+  "universe": "single-name option",
+  "history": [
+    {
+      "time": "2026-12-18T10:43:53-07:00",
+      "by": "SCOUT",
+      "stage": "1_candidates",
+      "status": "NEW",
+      "note": "Midday scan: MU high-RVOL reversal reclaiming VWAP/EMAs and testing PML 796.50; WATCH only (outside universe); AlgoX options stale"
+    },
+    {
+      "time": "2026-12-18T11:01:47-07:00",
+      "by": "ANALYST",
+      "stage": "6_done",
+      "status": "REJECTED",
+      "note": "Rejected weak counter-trend MU bounce: still -7.83% on day, slipped below 2m 13 EMA and $4.05 below PML trigger, AlgoX options/gamma stale, no lab evidence."
+    }
+  ],
+  "outcome": "REJECTED",
+  "outcome_detail": "Weak counter-trend single-name setup rejected by ANALYST: (1) stock remains down -7.83% on the day (spot 792.45 vs prior close 859.81); (2) slipped below 2m 13 EMA (793.14) and sits $4.05 below PML 796.50 trigger since SCOUT scan; (3) AlgoX Flow MU options/gamma data is STALE (as_of 08:50 AM AZ, >2h old, refresh budget exhausted) so gamma flip/walls/DEX are missing; (4) zero STRATEGY_LAB evidence for single-name counter-trend VWAP reclaims; (5) outside engine-tradable universe (WATCH only).",
+  "strategy_tag": "vwap-reclaim-pml-test",
+  "regime": "Heavy single-name selloff (-7.83%, 37.60M vol) attempting an intraday counter-trend bounce; MU-specific gamma regime missing (AlgoX stale).",
+  "thesis": "MU bounced +3.7% off LOD 764.38 on elevated volume (37.60M shares, ~1.63x midday RVOL) and reclaimed VWAP 785.05. A push above PML 796.50 could squeeze toward HOD 804.00.",
+  "counter_thesis": "Disqualifying opposing evidence: (1) Counter-trend bounce in a stock still down -7.83% on the day (792.45 vs 859.81 prior close); (2) Momentum already fading: slipped from 793.64 (10:43 AM) to 792.45 (10:59 AM), now below 2m 13 EMA (793.14) and $4.05 below the 796.50 PML trigger; (3) AlgoX Flow MU options data is STALE (as_of 08:50 AM AZ, >2h old, refresh budget exhausted) — gamma regime, flip, call/put walls, and DEX all missing; (4) No STRATEGY_LAB evidence for single-name counter-trend VWAP reclaims; (5) Outside engine-tradable universe (single-name -> WATCH only).",
+  "proposed_stop": 785.05,
+  "proposed_target": 804,
+  "lab_evidence": {
+    "has_direct_lab_backtest": false,
+    "summary": "None for MU single-name counter-trend VWAP reclaims.",
+    "sources": [
+      "STRATEGY_LAB/active.json",
+      "STRATEGY_LAB/hunt-log.md"
+    ]
+  },
+  "fair_value_card": {
+    "flag": "NO FLAG (REJECTED at ANALYST -> 6_done)",
+    "spot_price": 792.45,
+    "expected_move_today": "±$12.27 (±1.55%, Yahoo 0DTE 790 ATM straddle, ~15m delayed)",
+    "fair_value_reference": "VWAP 785.05, prior close 859.81 (gamma flip & max pain missing)",
+    "distance_spot_vs_fair_value": "+$7.40 (+0.94%) above VWAP; -$67.36 (-7.83%) below prior close",
+    "target_1": "804.00 (HOD)",
+    "target_2": "811.67 (prior-day low)",
+    "invalidation": "785.05 (VWAP) / 790.34 (2m 48 EMA)",
+    "option_reference": "MU261218C00820000 bid 0.62/ask 0.65 (4.62% spread, far OTM +3.5%), ~15m delayed",
+    "inside_expected_move": "From 792.45 to HOD 804.00 (+$11.55): yes (barely inside ±$12.27 straddle)",
+    "missing_data": "AlgoX gamma regime, flip, call/put walls, DEX; MU STRATEGY_LAB backtest"
+  }
+}

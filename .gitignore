@@ -20,6 +20,7 @@
 !/PAUSE
 /DESK_RULES/*
 !/DESK_RULES/limits.json
+!/DESK_RULES/graduation_gate.md
 !/DESK_RULES/catalyst_calendar.json
 /STRATEGY_LAB/*
 !/STRATEGY_LAB/active.json
@@ -31,8 +32,13 @@
 !/STATE/actions/
 /PAPER_LEDGER/archive/
 /engine/SESSION_OWNER
-/engine/desk_checks/
-/engine/tests/
+/engine/desk_checks/*
+!/engine/desk_checks/*.sh
+!/engine/desk_checks/*.py
+!/engine/desk_checks/config.json
+/engine/desk_checks/reports/
+/engine/tests/*
+!/engine/tests/*.py
 /engine/dry_run_test.py
 /engine/eod_pin_lab.py
 /engine/*.sh
@@ -54,3 +60,12 @@
 __pycache__/
 *.pyc
 *.cloudsync.tmp
+
+# CI test fixtures (Dec 20, 2026): only the validator, its closed sample tickets, and log_skip.py
+!/PIPELINE/
+/PIPELINE/*
+!/PIPELINE/validate.py
+!/PIPELINE/6_done/
+!/tools/
+/tools/*
+!/tools/log_skip.py

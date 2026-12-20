@@ -112,3 +112,9 @@ Every activation, kill, promotion and scale-up, with the reason.
 - **engine/sources.py & engine/cloud/ci_session.py:** Zero-padded fractional seconds in `_parse_iso_utc()`; `role=test` now probes SPY, QQQ, and IWM.
 - **Docs:** Updated stale `$500` / `$25` / "no short options" prose in `DESK_RULES/rules.md` and `analyst_rescore.py` docstring.
 - **Unchanged:** `premium-credit-spreads` active, `pm-break-retest` shadow, capital $2,000, daily hard max 5% = $100, universe SPY/QQQ/IWM 0DTE.
+
+## 2026-12-20 ~2:45 PM AZ | Trading Desk | Safeguards (Renn approved Dec 20, 2026)
+- 2-tick take-profit confirmation for paper spreads (engine/spreads.py) and shadow spreads (engine/premium_shadow.py): TP needs 2 consecutive valid marks (`tp_confirm_hits`); valid mark above TP or any bad/stale/inverted/missing quote resets to 0. Stop (2x credit) and time flatten (1:50 PM AZ paper / 1:55 PM AZ shadow) remain immediate. Exit rule change only for TP timing; strategy status, limits, capital, universe unchanged.
+- CI auto-tests: .github/workflows/ci-tests.yml runs the 4 engine suites + selftest on code/rules pushes to main, Sunday 6:00 PM AZ, and manually.
+- Paper-to-Live Graduation Gate: DESK_RULES/graduation_gate.md.
+- Tests: test_alpaca_env 26/26, test_rebuild 58/58, test_dec15_changes 47/47, test_spreads 69/69, selftest ALL PASS.

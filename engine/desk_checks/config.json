@@ -1,0 +1,52 @@
+{
+  "_note": "Thresholds for the automated desk crew (SKEPTIC audit, RISK guard, ANALYST re-score). PAPER ONLY. Every threshold here can only make the desk MORE cautious than limits.json; none of these scripts ever edits limits.json. Values are documented in README.md.",
+  "skeptic": {
+    "spread_warn_pct": 0.10,
+    "spread_hard_pct": 0.25,
+    "spread_abs_floor_usd": 0.03,
+    "slip_vs_mid_warn_pct": 0.08,
+    "slip_vs_mid_hard_pct": 0.20,
+    "slip_abs_floor_usd": 0.03,
+    "fill_vs_quote_tolerance_usd": 0.011,
+    "stale_quote_warn_factor": 1.0,
+    "stale_quote_hard_factor": 1.5,
+    "time_stop_grace_min_warn": 3,
+    "time_stop_grace_min_hard": 10,
+    "flatten_grace_min_warn": 2,
+    "flatten_grace_min_hard": 5,
+    "loss_vs_risk_warn_multiple": 1.25,
+    "loss_vs_risk_hard_multiple": 6.0,
+    "gap_through_stop_warn_pct": 0.05,
+    "risk_cap_tolerance_pct": 0.02,
+    "ledger_cash_tolerance_usd": 0.02,
+    "equity_log_tolerance_usd": 0.50,
+    "post_close_grace_min": 5,
+    "kill_on_hard": true
+  },
+  "risk_guard": {
+    "consecutive_losses_pause": 3,
+    "pause_sessions_base": 1,
+    "pause_sessions_max": 5,
+    "drawdown_pause_pct": 0.25,
+    "drawdown_pause_sessions": 2,
+    "drawdown_kill_pct": 0.50,
+    "daily_loss_breach_tolerance_pct": 0.25,
+    "daily_loss_breach_pause_sessions": 1,
+    "min_loss_usd_to_count": 0.0,
+    "kill_on_live_flag": true
+  },
+  "analyst": {
+    "min_n_enable": 30,
+    "min_avg_R_enable": 0.05,
+    "require_iv_stress_positive": true,
+    "min_n_disable": 20,
+    "live_min_n_disable": 20,
+    "min_n_window_enable": 20,
+    "min_n_window_disable": 10,
+    "min_n_midday_enable": 30,
+    "min_n_midday_disable": 5,
+    "never_enable": ["ema13-reversion"],
+    "revert_probation_below_min_n": true,
+    "stale_results_max_age_days": 3
+  }
+}

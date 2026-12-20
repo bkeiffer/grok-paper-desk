@@ -1,0 +1,102 @@
+{
+  "contract_version": "1.0",
+  "id": "20261210-0651-MSFT-put-wall-break",
+  "stage": "6_done",
+  "status": "REJECTED",
+  "test": false,
+  "created_at": "2026-12-10T06:51:00-07:00",
+  "updated_at": "2026-12-10T07:12:00-07:00",
+  "updated_by": "ANALYST",
+  "ticker": "MSFT",
+  "underlying": "MSFT",
+  "asset_type": "option",
+  "direction": "put",
+  "setup": "put-wall-break",
+  "kind": "trade",
+  "horizon": "intraday",
+  "timeframe": "2m",
+  "holding_period": "same day",
+  "expires_at": "2026-12-10T08:51:00-07:00",
+  "entry_trigger": {
+    "type": "price_below",
+    "level": 450.0,
+    "symbol": "MSFT"
+  },
+  "invalidation": "MSFT reclaims premarket high 456.99, or breaks 450.00 and closes back above it",
+  "signal": "within 1% of put wall 450.00",
+  "evidence": [
+    {
+      "claim": "Put wall 450.00, call wall 470.00, max pain 462.50, gamma flip missing; AlgoX spot 453.59 within 1% of put wall",
+      "source": "AlgoX Flow",
+      "url": "https://algoxflow.com/v1/gamma/MSFT",
+      "timestamp": "2026-12-10T13:50:19+00:00"
+    },
+    {
+      "claim": "Yahoo 2m last close 452.70; premarket high 456.99 / low 452.64; 13 EMA 453.83 below 48 EMA 454.71",
+      "source": "Yahoo Finance 2m bars",
+      "timestamp": "2026-12-10T06:51:00-07:00"
+    },
+    {
+      "claim": "Opposing: desk_scan flag NO FLAG; put wall is a support check, not an automatic put; max pain 462.50 above spot; no 0DTE single-name expiry on Thursday",
+      "source": "SCOUT desk_scan.py",
+      "url": "/workspace/GROK_TRADING_DESK/OPTIONS_SCANS/2026-12-10T0650MST.md",
+      "timestamp": "2026-12-10T06:50:00-07:00"
+    },
+    {
+      "claim": "Scheduled catalyst: CPI (November 2026) released 08:30 ET (6:30 AM AZ) today, ~20 min before scan; expect elevated premarket volatility",
+      "source": "DESK_RULES/catalyst_calendar.json",
+      "timestamp": "2026-12-10T06:51:00-07:00"
+    },
+    {
+      "claim": "ANALYST re-fetch: MSFT last 1m close 453.45",
+      "source": "Yahoo Finance 1m bars",
+      "timestamp": "2026-12-10T07:10:09-07:00"
+    }
+  ],
+  "sources": [
+    {
+      "name": "AlgoX Flow",
+      "url": "https://algoxflow.com/v1/gamma/MSFT",
+      "as_of": "2026-12-10T13:50:19+00:00"
+    },
+    {
+      "name": "Yahoo Finance 2m bars",
+      "as_of": "2026-12-10T06:51:00-07:00"
+    },
+    {
+      "name": "SCOUT desk_scan.py",
+      "url": "/workspace/GROK_TRADING_DESK/OPTIONS_SCANS/2026-12-10T0650MST.md",
+      "as_of": "2026-12-10T06:50:00-07:00"
+    },
+    {
+      "name": "Yahoo Finance 1m bars (ANALYST re-fetch)",
+      "as_of": "2026-12-10T07:10:09-07:00"
+    }
+  ],
+  "data_freshness": {
+    "source": "Yahoo Finance 1m bars (ANALYST re-fetch)",
+    "as_of": "2026-12-10T07:10:09-07:00",
+    "age_seconds": 120,
+    "stale": false
+  },
+  "route": "WATCH",
+  "universe": "single-name option",
+  "history": [
+    {
+      "time": "2026-12-10T06:51:00-07:00",
+      "by": "SCOUT",
+      "stage": "1_candidates",
+      "status": "NEW",
+      "note": "Premarket scan: within 1% of put wall 450.00; outside SPY 0DTE universe so WATCH; desk_scan flag NO FLAG"
+    },
+    {
+      "time": "2026-12-10T07:12:00-07:00",
+      "by": "ANALYST",
+      "stage": "6_done",
+      "status": "REJECTED",
+      "note": "Weak: NO FLAG, out of universe (WATCH), no lab evidence (n=0), no option quote, DEX/OI missing, CPI day; quotes re-fetched 07:10 AZ."
+    }
+  ],
+  "outcome": "REJECTED",
+  "outcome_detail": "ANALYST: weak idea. Re-fetched Yahoo 1m 07:10 AZ: MSFT 453.45, put wall 450.00 is -0.76% away (support, not an automatic put); call wall 470.00 (+3.6%), max pain 462.50 above spot (+2.0%) pulls the other way; gamma flip missing; AlgoX regime negative, netGEX -13M (as_of 06:50 AZ). 13 EMA 453.83 < 48 EMA 454.71 supports weakness but scan NO FLAG; CPI 6:30 AM AZ today. DEX / unusual OI-volume missing. No option quote, no lab evidence for put-wall-break (n=0); outside SPY 0DTE universe (WATCH); SCOUT reports no Thursday 0DTE single-name expiry. Not worth a SKEPTIC pass."
+}

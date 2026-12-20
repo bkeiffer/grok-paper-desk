@@ -1,0 +1,209 @@
+{
+  "contract_version": "1.0",
+  "id": "20261209-1035-MU-catalyst-hod-break",
+  "stage": "6_done",
+  "status": "REJECTED",
+  "test": false,
+  "created_at": "2026-12-09T10:35:00-07:00",
+  "updated_at": "2026-12-09T11:12:00-07:00",
+  "updated_by": "SKEPTIC",
+  "ticker": "MU",
+  "underlying": "MU",
+  "asset_type": "option",
+  "direction": "call",
+  "setup": "catalyst-hod-break",
+  "kind": "trade",
+  "horizon": "intraday",
+  "timeframe": "2m",
+  "holding_period": "same day, <= 15 min after trigger, exit before 12:00 PM AZ FOMC",
+  "expires_at": "2026-12-09T11:55:00-07:00",
+  "entry_trigger": {
+    "type": "price_above",
+    "level": 739.65,
+    "symbol": "MU"
+  },
+  "invalidation": "MU 2m bar closes below VWAP 728.45 (SCOUT level), OR a 2m close back below 732.8 (top of the base) after the HOD break (failed breakout), OR 11:55 AM AZ with no trigger, OR any FOMC headline spike. Gamma invalidation: if fresh options data shows MU back below the call wall 720.00, or a flip/regime change to negative gamma with price below VWAP, the idea is dead.",
+  "evidence": [
+    {
+      "claim": "MU up ~9.8% (prior close 665.05, last 730.36) on heavy volume: ~49.2M shares since the open; HOD 739.65, LOD 664.01; consolidating 729.8-732.8 for the last ~20 min",
+      "source": "Yahoo Finance 2m bars",
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/MU?interval=2m&range=1d",
+      "timestamp": "2026-12-09T10:33:16-07:00"
+    },
+    {
+      "claim": "Catalyst: CHIPS Act buyback restrictions lifted Dec 9, 2026, freeing Micron's $35.16B repurchase authorization; Q1 results due Dec 17",
+      "source": "X News (trending summary; Grok summary of posts, verify)",
+      "url": "https://x.com/i/trending/2130375595896844300",
+      "timestamp": "2026-12-09T09:44:51-07:00"
+    },
+    {
+      "claim": "Price above VWAP 728.45; EMA13 731.13 ~ EMA48 730.83 (flat, no fresh momentum); PMH 671.71 broken with no retest",
+      "source": "desk_scan.py / Yahoo 2m",
+      "url": "/workspace/GROK_TRADING_DESK/OPTIONS_SCANS/2026-12-09T1032MST.md",
+      "timestamp": "2026-12-09T10:34:00-07:00"
+    },
+    {
+      "claim": "Opposing: AlgoX options data STALE (refresh budget exhausted, ~98 min old), so no fresh walls/flip for MU; scan flag NO FLAG; EMAs flat; extended +10% move; FOMC decision 14:00 ET (12:00 PM AZ) inside the candidate window, CPI tomorrow",
+      "source": "desk_scan.py; DESK_RULES/catalyst_calendar.json",
+      "timestamp": "2026-12-09T10:34:00-07:00"
+    },
+    {
+      "claim": "ANALYST re-fetch: MU last 733.61; 2m closes 731.00, 731.80, 732.82, 732.99, 732.71, 734.18 (10:40-10:50 AZ); HOD 739.65, LOD 664.01, ~50.2M shares; own regular-session VWAP 725.78",
+      "source": "Yahoo Finance 2m bars (ANALYST re-fetch)",
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/MU?interval=2m&range=1d",
+      "timestamp": "2026-12-09T10:52:56-07:00"
+    },
+    {
+      "claim": "Stale options snapshot: MU spot 728.33, positive gamma, flip 668.30, call wall 720.00, put wall 682.50, net GEX +201.0M, max pain 672.50 (context only)",
+      "source": "AlgoX Flow via desk_scan.py (STALE)",
+      "url": "https://algoxflow.com/v1/gamma/MU",
+      "timestamp": "2026-12-09T08:54:06-07:00"
+    },
+    {
+      "claim": "SKEPTIC re-fetch: MU last 729.17, HOD 739.63, regularMarketVolume 28.94M, recomputed VWAP 725.86; 2m closes 11:00-11:08 AZ 731.49, 730.35, 729.92, 729.22, 729.45",
+      "source": "Yahoo Finance 2m bars (SKEPTIC re-fetch)",
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/MU?interval=2m&range=1d",
+      "timestamp": "2026-12-09T11:09:42-07:00"
+    },
+    {
+      "claim": "Buyback authorization increase announced Oct 8, 2026, effective Dec 9 (scheduled event)",
+      "source": "InsiderFinance",
+      "url": "https://www.insiderfinance.io/news/micron-shares-rise-as-chips-buyback-limit-expires",
+      "timestamp": "2026-12-09T00:00:00-07:00"
+    }
+  ],
+  "sources": [
+    {
+      "name": "Yahoo Finance 2m bars",
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/MU?interval=2m&range=1d",
+      "as_of": "2026-12-09T10:33:16-07:00"
+    },
+    {
+      "name": "X News",
+      "url": "https://x.com/i/trending/2130375595896844300",
+      "as_of": "2026-12-09T09:44:51-07:00"
+    },
+    {
+      "name": "SCOUT desk_scan.py",
+      "url": "/workspace/GROK_TRADING_DESK/OPTIONS_SCANS/2026-12-09T1032MST.md",
+      "as_of": "2026-12-09T10:32:00-07:00"
+    },
+    {
+      "name": "Yahoo Finance 2m bars (ANALYST re-fetch)",
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/MU?interval=2m&range=1d",
+      "as_of": "2026-12-09T10:52:56-07:00"
+    },
+    {
+      "name": "AlgoX Flow (STALE, context only)",
+      "url": "https://algoxflow.com/v1/gamma/MU",
+      "as_of": "2026-12-09T08:54:06-07:00"
+    },
+    {
+      "name": "Yahoo Finance 2m bars (SKEPTIC re-fetch)",
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/MU?interval=2m&range=1d",
+      "as_of": "2026-12-09T11:09:42-07:00"
+    },
+    {
+      "name": "InsiderFinance: Micron Shares Rise as CHIPS Buyback Limit Expires",
+      "url": "https://www.insiderfinance.io/news/micron-shares-rise-as-chips-buyback-limit-expires",
+      "as_of": "2026-12-09T00:00:00-07:00"
+    }
+  ],
+  "data_freshness": {
+    "source": "Yahoo Finance 2m bars (SKEPTIC re-fetch); AlgoX gamma STALE context only",
+    "as_of": "2026-12-09T11:09:42-07:00",
+    "age_seconds": 138,
+    "stale": false
+  },
+  "route": "WATCH",
+  "universe": "single-name option",
+  "history": [
+    {
+      "time": "2026-12-09T10:35:00-07:00",
+      "by": "SCOUT",
+      "stage": "1_candidates",
+      "status": "NEW",
+      "note": "Midday scan: news-catalyst momentum, HOD-break watch. Outside SPY 0DTE universe -> WATCH only."
+    },
+    {
+      "time": "2026-12-09T10:55:00-07:00",
+      "by": "ANALYST",
+      "stage": "2_analyzed",
+      "status": "ANALYZED",
+      "note": "WATCH-only analysis: real catalyst + trend above VWAP, but no lab evidence, stale options, FOMC 12:00 AZ, no target. Expiry cut to 11:55 AZ."
+    },
+    {
+      "time": "2026-12-09T11:12:00-07:00",
+      "by": "SKEPTIC",
+      "stage": "6_done",
+      "status": "REJECTED",
+      "note": "REJECTED: priced-in pre-announced catalyst, fading below base, trigger unlikely before FOMC, no option liquidity data, stale gamma, no edge."
+    }
+  ],
+  "strategy_tag": "catalyst-hod-break (single-name momentum; no lab strategy)",
+  "thesis": "MU is +10.3% on a real catalyst (buyback restrictions reportedly lifted, freeing a $35.16B authorization; UNVERIFIED, X/Grok summary) with ~50.2M shares traded. After a ~20-min base at 729.8-732.8 it is grinding higher (2m closes 731.00 -> 734.18, last 733.61 at 10:52:56 AZ) and holding above session VWAP. A 2m close above HOD 739.65 (+0.82% from 733.61) could extend the trend-day move. WATCH/SHADOW tracking only: single-name options are outside the SPY 0DTE universe.",
+  "counter_thesis": "1) No lab evidence: catalyst-hod-break has never been backtested on the desk; the closest tested idea, breakout-failexit, was -0.28R midday on SPY. 2) FOMC decision 12:00 PM AZ and CPI tomorrow: event risk inside the window, so expiry is cut to 11:55 AM AZ. 3) Extended +10% move; EMA13 731.13 ~ EMA48 730.83 were flat at the 10:34 scan (no fresh momentum then). 4) Options context is STALE (AlgoX ~98 min old at the scan, refresh budget exhausted): per that stale snapshot MU sits ABOVE the call wall 720.00 in a POSITIVE gamma regime (flip 668.30), which usually means dealer hedging dampens moves rather than fueling them; no fresh walls, flip, DEX or unusual OI/volume exist for this run. 5) No sourced upside target above HOD; reward:risk can't be computed. 6) Catalyst text is an X/Grok summary, not a primary source (UNVERIFIED). 7) Scan flag was NO FLAG; PMH 671.71 break had no retest. 8) VWAP mismatch: SCOUT's 728.45 vs ANALYST's own regular-session typical-price VWAP 725.78 from the same Yahoo 2m bars; invalidation keeps SCOUT's higher (tighter) 728.45.",
+  "regime": "Trend day / catalyst gap-and-go in MU (above VWAP, +10%); SPY flat (+0.22%) and choppy into FOMC. Gamma (STALE AlgoX, 15:54 UTC): MU positive gamma, flip 668.30 (spot ~9% above), call wall 720.00 (spot ~1.9% above it), put wall 682.50 (~7% below), net GEX +201.0M, max pain 672.50. DEX and unusual OI/volume: missing.",
+  "entry": "2m bar CLOSE above HOD 739.65 (structured trigger price_above 739.65), before 11:55 AM AZ; no entry after FOMC.",
+  "proposed_stop_note": "Underlying stop 728.45 (VWAP). Option premium stop would be -20% per limits; option contract, bid/ask and premium are MISSING (no MU chain pulled), so no option stop/target number is given.",
+  "proposed_target_note": "No sourced level above HOD 739.65: target MISSING. Do not invent one.",
+  "setup_expiry": "2026-12-09T11:55:00-07:00 (cut from 12:35 so the window ends before FOMC at 12:00 PM AZ)",
+  "lab_evidence": {
+    "exists": false,
+    "note": "None. STRATEGY_LAB has no catalyst/HOD-break or single-name results; results.json, results-key-levels.json and results-eod-pin-fight.json cover SPY only. Nearest analog: SPY midday breakout-failexit n=39, -0.28R (changelog 2026-12-07). No hunt-log exists."
+  },
+  "fair_value_card": {
+    "spot": "733.61 (Yahoo, as_of 10:52:56 AZ)",
+    "expected_move_today": "missing (no fresh straddle / AlgoX expected_move)",
+    "fair_value_reference": "VWAP 728.45 (SCOUT) / 725.78 (ANALYST calc); prior close 665.05; max pain 672.50 and flip 668.30 STALE",
+    "distance_spot_vs_fair_value": "+5.16 (+0.71%) vs VWAP 728.45",
+    "target_1_2": "missing",
+    "invalidation": "728.45 VWAP",
+    "option_contract_bid_ask": "missing",
+    "premium_stop_and_risk": "-20% premium per limits.json; $ risk missing (no quote)",
+    "reward_risk_t1": "missing",
+    "move_inside_expected_move": "unknown",
+    "verdict_for_skeptic": "pass to SKEPTIC as WATCH only; low conviction"
+  },
+  "gamma": {
+    "regime": "positive (STALE)",
+    "flip": 668.3,
+    "flip_vs_spot_pct": "+9.8% spot above flip",
+    "call_wall": 720,
+    "call_wall_distance_pct": "spot 1.9% above",
+    "put_wall": 682.5,
+    "put_wall_distance_pct": "7.0% below spot",
+    "net_gex": "+201.0M",
+    "dex": "missing",
+    "unusual_oi_volume": "missing",
+    "as_of": "2026-12-09T08:54:06-07:00",
+    "stale": true
+  },
+  "skeptic": "REJECTED",
+  "skeptic_reasons": [
+    "Trigger fading/unlikely: MU last 729.17 (Yahoo 2m, as_of 11:09:42 AZ), now BELOW the 729.8-732.8 base ANALYST cited and ~0.10% above SCOUT VWAP invalidation 728.45; HOD 739.65 is +1.44% away with ~43 min to the 11:55 cutoff and FOMC 12:00 AZ. Last 4 2m bars (11:00-11:08 AZ) printed lower highs 731.94 -> 729.88.",
+    "Priced-in catalyst: the buyback date is not news. Micron announced on Oct 8, 2026 that the $35.16B authorization would take effect Dec 9 (InsiderFinance, Motley Fool, Proactive, Dec 9 2026). A scheduled, two-month-old event already drove the +9.6% gap-and-go; nothing new is left to fuel a second leg.",
+    "Material event inside holding window: FOMC 12:00 PM AZ and CPI tomorrow; any entry near 11:50 has <10 min before a binary macro print.",
+    "Unsourced/contradictory number: evidence claims ~50.2M shares; Yahoo meta regularMarketVolume now shows 28.94M. Volume claim cannot be reconciled, so the 'heavy volume' leg is unverified.",
+    "Liquidity/spread/slippage unknown: no MU option contract, bid/ask or premium pulled. MU 0DTE/near-dated premiums on a ~$730 stock far exceed the $65/contract cap, and a -20% premium stop cannot be evaluated against unknown spread.",
+    "Stale gamma context / circular reading: AlgoX snapshot is from 08:54 AZ (~2h15m old); walls derived from that OI cannot confirm anything, and its own read (positive gamma, spot above call wall) argues for dampened, mean-reverting moves, contradicting the breakout thesis.",
+    "No edge evidence: no lab/backtest for catalyst-hod-break; nearest analog SPY midday breakout-failexit n=39, -0.28R. No target, so reward:risk is undefined.",
+    "Crowded: +10% trending catalyst name widely covered on X/news; late HOD-break buyers are the crowd. Outside SPY 0DTE universe anyway (WATCH only)."
+  ],
+  "skeptic_checks": {
+    "stale_data": "Yahoo 2m re-fetched 11:09:42 AZ (fresh); AlgoX gamma ~2h15m STALE; catalyst news re-verified via web (published Dec 9) but event pre-announced Oct 8",
+    "liquidity": "unknown - no option chain pulled",
+    "spread": "unknown",
+    "slippage": "unevaluable vs -20% premium stop",
+    "crowded": "yes - widely covered +10% catalyst mover",
+    "priced_in": "yes - buyback effective date announced Oct 8, 2026",
+    "circular_evidence": "stale AlgoX walls used as context only; its positive-gamma read contradicts breakout",
+    "manipulation": "no evidence found",
+    "contradictions": "thesis 'grinding higher' vs current 729.17 below base; volume 50.2M claim vs Yahoo 28.94M",
+    "entry_trigger_reachable": "unlikely: +1.44% needed in <43 min into FOMC",
+    "event_in_window": "FOMC 12:00 PM AZ; CPI tomorrow",
+    "lab_evidence": "none"
+  },
+  "outcome": "REJECTED",
+  "outcome_detail": "SKEPTIC REJECTED 11:12 AZ: priced-in (pre-announced Oct 8) catalyst, price faded below base toward VWAP invalidation, HOD trigger +1.44% away before FOMC, no option quote/liquidity, stale gamma, no lab edge, volume claim unreconciled."
+}

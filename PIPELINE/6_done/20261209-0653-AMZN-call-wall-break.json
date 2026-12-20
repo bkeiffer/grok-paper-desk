@@ -1,0 +1,179 @@
+{
+  "contract_version": "1.0",
+  "id": "20261209-0653-AMZN-call-wall-break",
+  "stage": "6_done",
+  "status": "REJECTED",
+  "test": false,
+  "created_at": "2026-12-09T06:53:00-07:00",
+  "updated_at": "2026-12-09T07:26:00-07:00",
+  "updated_by": "SKEPTIC",
+  "ticker": "AMZN",
+  "underlying": "AMZN",
+  "asset_type": "option",
+  "direction": "call",
+  "setup": "call-wall-break",
+  "kind": "trade",
+  "horizon": "intraday",
+  "timeframe": "2m",
+  "holding_period": "same day",
+  "expires_at": "2026-12-09T08:53:00-07:00",
+  "entry_trigger": {
+    "type": "price_above",
+    "level": 260.0,
+    "symbol": "AMZN"
+  },
+  "invalidation": "AMZN 2m bar closes below gamma flip 258.19 or below premarket low 256.88, or price rejects 260.00 (tags and closes back below it) after the open",
+  "evidence": [
+    {
+      "claim": "Spot 258.58 above gamma flip 258.19; call wall 260.00, put wall 252.50, max pain 255.00",
+      "source": "AlgoX Flow",
+      "url": "https://algoxflow.com/v1/gamma/AMZN",
+      "timestamp": "2026-12-09T13:52:34+00:00"
+    },
+    {
+      "claim": "Premarket high 259.43 / low 256.88; last 2m close 259.43 at PMH; 13 EMA 259.05 rising above 48 EMA 258.59",
+      "source": "Yahoo 2m bars",
+      "timestamp": "2026-12-09T06:53:00-07:00"
+    },
+    {
+      "claim": "Opposing: call wall 260.00 is within 0.5% above price (resistance); scan flag NO FLAG",
+      "source": "desk_scan.py",
+      "timestamp": "2026-12-09T06:53:00-07:00"
+    },
+    {
+      "claim": "Scheduled catalyst: FOMC decision 14:00 ET (12:00 PM AZ) today, CPI 08:30 ET tomorrow; expect pre-FOMC chop",
+      "source": "DESK_RULES/catalyst_calendar.json",
+      "timestamp": "2026-12-09T06:53:00-07:00"
+    },
+    {
+      "claim": "ANALYST re-fetch: last AMZN 2m price 259.0 (premarket)",
+      "source": "Yahoo Finance 2m bars",
+      "timestamp": "2026-12-09T07:10:00-07:00"
+    },
+    {
+      "claim": "SKEPTIC re-fetch: AMZN 258.60 (yfinance 1m, 2026-12-09T07:23:40-07:00); premarket hi 259.59 / lo 256.88. Price has slipped back from the 259.43 PMH; 260.00 trigger not hit, still reachable (+0.54%).",
+      "source": "yfinance 1m bars (SKEPTIC)",
+      "timestamp": "2026-12-09T07:23:40-07:00"
+    },
+    {
+      "claim": "SKEPTIC option quote (pre-open): AMZN261209C00260000 bid 1.61 / ask 1.85 (OI 4915, vol 208 yesterday): $185/contract = ~2.8x the $65 cap; spread 0.24 = 65% of the 0.37 (-20%) stop width. Under-$0.65 strikes (265C 0.20/0.35) carry a ~55% spread. Pre-open quote.",
+      "source": "yfinance option_chain 2026-12-09 expiry (SKEPTIC)",
+      "timestamp": "2026-12-09T07:24:00-07:00"
+    }
+  ],
+  "sources": [
+    {
+      "name": "AlgoX Flow",
+      "url": "https://algoxflow.com/v1/gamma/AMZN",
+      "as_of": "2026-12-09T13:52:34+00:00"
+    },
+    {
+      "name": "Yahoo Finance 2m bars",
+      "as_of": "2026-12-09T06:53:00-07:00"
+    },
+    {
+      "name": "SCOUT desk_scan.py",
+      "url": "/workspace/GROK_TRADING_DESK/OPTIONS_SCANS/2026-12-09T0651MST.md",
+      "as_of": "2026-12-09T06:51:00-07:00"
+    },
+    {
+      "name": "Yahoo Finance 2m bars (ANALYST re-fetch)",
+      "as_of": "2026-12-09T07:10:00-07:00"
+    },
+    {
+      "name": "yfinance 1m bars + 0DTE option chain (SKEPTIC re-fetch)",
+      "as_of": "2026-12-09T07:23:40-07:00"
+    }
+  ],
+  "data_freshness": {
+    "source": "yfinance 1m bars (SKEPTIC re-fetch); option quotes pre-open, indicative only; AlgoX GEX ~15 min delayed context",
+    "as_of": "2026-12-09T07:23:40-07:00",
+    "age_seconds": 150,
+    "stale": false
+  },
+  "route": "WATCH",
+  "universe": "single-name option",
+  "history": [
+    {
+      "time": "2026-12-09T06:53:00-07:00",
+      "by": "SCOUT",
+      "stage": "1_candidates",
+      "status": "NEW",
+      "note": "Premarket scan: within 1% of call wall 260.00; scan flag NO FLAG. Outside SPY 0DTE universe -> WATCH. Options data age 0 min."
+    },
+    {
+      "time": "2026-12-09T07:12:00-07:00",
+      "by": "ANALYST",
+      "stage": "2_analyzed",
+      "status": "ANALYZED",
+      "note": "Thesis + counter-thesis written; quotes re-fetched (fresh); no lab evidence; WATCH route unchanged; entry_trigger unchanged."
+    },
+    {
+      "time": "2026-12-09T07:26:00-07:00",
+      "by": "SKEPTIC",
+      "stage": "3_skeptic",
+      "status": "REJECTED",
+      "note": "Out of universe + n=0 edge; positive gamma makes the 260 call wall a pin, not a breakout; 0DTE 260C costs ~$185 with spread ~65% of the -20% stop; FOMC inside window."
+    },
+    {
+      "time": "2026-12-09T07:26:00-07:00",
+      "by": "SKEPTIC",
+      "stage": "6_done",
+      "status": "REJECTED",
+      "note": "Ended by SKEPTIC (REJECTED -> 6_done)."
+    }
+  ],
+  "thesis": "AMZN premarket is holding above its gamma flip (258.19) in a positive-gamma regime per AlgoX, at premarket high 259.43 with 13 EMA 259.05 rising above 48 EMA 258.59. A 2m close and hold above the 260.00 call wall after the open could let dealers' hedging flip from resistance to support and extend toward the next sourced level. WATCH only: outside the SPY 0DTE universe.",
+  "counter_thesis": "Positive gamma usually dampens moves and pins price near the largest call strike, so 260.00 is more likely resistance than a breakout level; the call wall is only +1.00 (+0.39%) above spot. Max pain 255.00 sits below spot. Scan flag is NO FLAG (no opening-range break and retest; premarket range not complete). FOMC decision at 12:00 PM AZ today and CPI tomorrow 6:30 AM AZ argue for pre-FOMC chop. Day change -0.33%. No option bid/ask, expected move, VWAP or upside target level beyond the call wall was sourced. No lab evidence.",
+  "regime": "Positive gamma (spot 259.00 above flip 258.19, netGEX +164.0M); pre-FOMC event day",
+  "strategy_tag": "call-wall-break",
+  "lab_evidence": {
+    "available": false,
+    "n": 0,
+    "note": "No STRATEGY_LAB evidence exists for call-wall-break (no backtest, n=0; not in active.json; lab is SPY 0DTE only). Single-name options are outside the current universe (SPY 0DTE). Treat as WATCH/context only."
+  },
+  "gamma_context": "Positive gamma regime. Gamma flip 258.19 is 0.81 (0.31%) below spot 259.00. Call wall 260.00: +1.00 (+0.39%). Put wall 252.50: -6.50 (-2.51%). Max pain 255.00. NetGEX +164.0M (AlgoX, 13:52:34Z = 6:52 AM AZ, ~15 min delayed context). DEX: missing. Unusual OI/volume: none sourced (missing). Invalidation by levels: a 2m close back below the 258.19 flip puts AMZN into negative gamma below a failed call-wall test, killing the idea; rejection at 260.00 without a hold also invalidates.",
+  "setup_expiry": "2026-12-09T08:53:00-07:00",
+  "fair_value_card": {
+    "spot": "259.0 (Yahoo 2m, 2026-12-09T07:10:00-07:00)",
+    "expected_move": "missing",
+    "fair_value_reference": "max pain / gamma flip per AlgoX (see gamma_context); VWAP missing",
+    "option_contract_bid_ask": "missing (no option quote pulled)",
+    "premium_stop_and_risk": "missing; desk rule -20% premium if ever ticketed (not ticketable: WATCH)",
+    "target_1": "missing (no sourced level above the call wall other than gamma flip for META)",
+    "reward_risk": "missing",
+    "move_inside_expected_move": "unknown (expected move missing)",
+    "verdict": "pass to SKEPTIC as WATCH"
+  },
+  "notes": "proposed_stop/proposed_target omitted: no option quote sourced, so premium levels would be invented. Underlying-level invalidation in 'invalidation'.",
+  "skeptic": "REJECTED",
+  "skeptic_reasons": [
+    "Out of universe + n=0 edge; positive gamma makes the 260 call wall a pin, not a breakout; 0DTE 260C costs ~$185 with spread ~65% of the -20% stop; FOMC inside window.",
+    "Liquidity/spread: AMZN261209C00260000 bid 1.61 / ask 1.85 (OI 4915, vol 208 yesterday): $185/contract = ~2.8x the $65 cap; spread 0.24 = 65% of the 0.37 (-20%) stop width. Under-$0.65 strikes (265C 0.20/0.35) carry a ~55% spread. Pre-open quote.",
+    "Contradiction: Positive-gamma regime (netGEX +164M) argues the 260 call wall pins/rejects, directly against a breakout thesis; ANALYST's counter-thesis says so. Max pain 255 below spot.",
+    "Trigger reachability: AMZN 258.60 (yfinance 1m, 2026-12-09T07:23:40-07:00); premarket hi 259.59 / lo 256.88. Price has slipped back from the 259.43 PMH; 260.00 trigger not hit, still reachable (+0.54%).",
+    "Universe: single-name option, route WATCH; outside SPY 0DTE (limits.json challenge_200). Can never be ticketed; no reason to spend RISK time.",
+    "Lab evidence: none (n=0, no backtest, no random-entry control, no out-of-sample). call-wall-break has no measured edge.",
+    "Circular evidence: call wall/put wall/max pain/gamma flip all derive from the same AlgoX OI snapshot (~15 min delayed); nothing shows the 260/660 strikes are defended (no dealer positioning, no flow, no DEX) vs just large OI. SCOUT's own desk_scan flag is NO FLAG.",
+    "Priced-in / event risk: FOMC decision 12:00 PM AZ today sits inside the same-day holding window and CPI is 6:30 AM AZ tomorrow; pre-FOMC chop is ANALYST's own counter-thesis.",
+    "Missing key numbers: expected move, VWAP, target above the wall, DEX, reward/risk all 'missing' in ANALYST's fair_value_card; proposed_stop/target omitted.",
+    "Slippage vs stop: 0DTE option quotes pulled at 07:24 AZ are pre-open (last trades 2026-12-08 ~13:59 AZ), so spreads are indicative only, but even so the spread consumes most or all of a -20% premium stop (see liquidity)."
+  ],
+  "skeptic_checks": {
+    "stale_data": "PASS: underlying re-fetched 07:23 AZ (~2.5 min old); option quotes pre-open (indicative); GEX ~15 min delayed context only",
+    "liquidity": "FAIL: AMZN261209C00260000 bid 1.61 / ask 1.85 (OI 4915, vol 208 yesterday): $185/contract = ~2.8x the $65 cap; spread 0.24 = 65% of the 0.37 (-20%) stop width. Under-$0.65 strikes (265C 0.20/0.35) carry a ~55% spread. Pre-open quote.",
+    "spread": "FAIL: spread vs -20% stop (see liquidity)",
+    "slippage": "FAIL: entry/exit slippage alone can trigger the stop",
+    "crowded": "UNKNOWN: no positioning/flow data; large OI at the wall is the only signal",
+    "manipulation": "No evidence either way",
+    "priced_in": "FAIL: FOMC 12:00 PM AZ today inside holding window; CPI tomorrow",
+    "circular_evidence": "FAIL: walls and confirmation from same OI snapshot; defense unproven",
+    "contradictions": "FAIL: Positive-gamma regime (netGEX +164M) argues the 260 call wall pins/rejects, directly against a breakout thesis; ANALYST's counter-thesis says so. Max pain 255 below spot.",
+    "entry_trigger_reachable": "YES: AMZN 258.60 (yfinance 1m, 2026-12-09T07:23:40-07:00); premarket hi 259.59 / lo 256.88. Price has slipped back from the 259.43 PMH; 260.00 trigger not hit, still reachable (+0.54%).",
+    "unsourced_numbers": "expected move, VWAP, target, DEX, R:R missing",
+    "lab_evidence": "FAIL: n=0, no backtest/control/OOS",
+    "universe": "WATCH only (single-name option)"
+  },
+  "outcome": "REJECTED",
+  "outcome_detail": "SKEPTIC REJECTED: Out of universe + n=0 edge; positive gamma makes the 260 call wall a pin, not a breakout; 0DTE 260C costs ~$185 with spread ~65% of the -20% stop; FOMC inside window."
+}

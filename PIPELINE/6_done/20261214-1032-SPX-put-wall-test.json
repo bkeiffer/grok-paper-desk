@@ -1,0 +1,112 @@
+{
+  "contract_version": "1.0",
+  "id": "20261214-1032-SPX-put-wall-test",
+  "stage": "6_done",
+  "status": "REJECTED",
+  "test": false,
+  "created_at": "2026-12-14T10:32:00-07:00",
+  "updated_at": "2026-12-14T10:56:47-07:00",
+  "updated_by": "ANALYST",
+  "ticker": "SPX",
+  "underlying": "SPX",
+  "asset_type": "option",
+  "direction": "put",
+  "setup": "put-wall-test",
+  "kind": "trade",
+  "horizon": "intraday",
+  "timeframe": "2m",
+  "holding_period": "same day",
+  "expires_at": "2026-12-14T12:32:00-07:00",
+  "entry_trigger": {
+    "type": "price_below",
+    "level": 7000,
+    "symbol": "SPX"
+  },
+  "invalidation": "SPX holds 7000 put wall and reclaims ZeroGEX ref spot 7038, or breaks 7000 and a 2m bar closes back above 7000",
+  "signal": "SPX 7012.42 within 0.2% of ZeroGEX put wall 7000 (day low 7002.79) in negative gamma (spot below flip 7451, net GEX -$40.18B); VIX 23.74 rising",
+  "evidence": [
+    {
+      "claim": "Yahoo ^GSPC 2m last 7012.42, day low 7002.79, ~0.18% above 7000",
+      "source": "Yahoo Finance 2m bars",
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/%5EGSPC",
+      "timestamp": "2026-12-14T17:32:01+00:00"
+    },
+    {
+      "claim": "ZeroGEX SPX put wall 7000, call wall 7150, gamma flip 7451, net GEX -$40.18B (negative regime); delayed ~15 min, context only",
+      "source": "ZeroGEX",
+      "url": "https://zerogex.io/gex-levels",
+      "timestamp": "2026-12-14T17:14:00+00:00"
+    },
+    {
+      "claim": "NDX 26099.13 (Yahoo ^NDX) near ZeroGEX put wall 26000, day low 26060.07; same index-wide test",
+      "source": "Yahoo Finance 2m bars / ZeroGEX",
+      "timestamp": "2026-12-14T17:31:59+00:00"
+    },
+    {
+      "claim": "VIX 23.74 vs prior close 23.25 (+2.1%), 30-min trend rising, day high 24.20; stance unclear",
+      "source": "Yahoo ^VIX 2m",
+      "timestamp": "2026-12-14T17:17:00+00:00"
+    },
+    {
+      "claim": "Opposing: desk_scan flag NO FLAG (no index price bars in scan); a put wall is support, not an automatic put; AlgoX budget exhausted so SPY/QQQ options levels stale; prior put-wall-break ideas (QQQ today, MSFT/TSLA Dec 10) rejected by ANALYST, STRATEGY_LAB n=0; PPI tomorrow 08:30 ET",
+      "source": "SCOUT desk_scan.py",
+      "url": "/workspace/GROK_TRADING_DESK/OPTIONS_SCANS/2026-12-14T1030MST.md",
+      "timestamp": "2026-12-14T10:30:00-07:00"
+    },
+    {
+      "claim": "Re-fetch: ^GSPC 7018.83 at 10:56:27 AZ, day low 7002.79 (7000 put wall held so far), high 7126.60, prev close 7066.17",
+      "source": "Yahoo Finance 2m bars",
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/%5EGSPC",
+      "timestamp": "2026-12-14T10:56:27-07:00"
+    }
+  ],
+  "sources": [
+    {
+      "name": "Yahoo Finance 2m bars (^GSPC)",
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/%5EGSPC",
+      "as_of": "2026-12-14T17:32:01+00:00"
+    },
+    {
+      "name": "ZeroGEX",
+      "url": "https://zerogex.io/gex-levels",
+      "as_of": "2026-12-14T17:14:00+00:00"
+    },
+    {
+      "name": "SCOUT desk_scan.py",
+      "url": "/workspace/GROK_TRADING_DESK/OPTIONS_SCANS/2026-12-14T1030MST.md",
+      "as_of": "2026-12-14T10:30:00-07:00"
+    },
+    {
+      "name": "Yahoo Finance 2m bars (^GSPC) re-fetch",
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/%5EGSPC",
+      "as_of": "2026-12-14T10:56:27-07:00"
+    }
+  ],
+  "data_freshness": {
+    "source": "Yahoo Finance 2m bars (^GSPC) re-fetch",
+    "as_of": "2026-12-14T10:56:27-07:00",
+    "age_seconds": 20,
+    "stale": false
+  },
+  "route": "WATCH",
+  "universe": "SPX option (expiry unknown)",
+  "route_reason": "outside universe (SPX index options; current universe SPY 0DTE only)",
+  "history": [
+    {
+      "time": "2026-12-14T10:32:00-07:00",
+      "by": "SCOUT",
+      "stage": "1_candidates",
+      "status": "NEW",
+      "note": "midday scan; WATCH, outside universe; ZeroGEX levels ~18 min delayed (context only), trigger price fresh"
+    },
+    {
+      "time": "2026-12-14T10:56:47-07:00",
+      "by": "ANALYST",
+      "stage": "6_done",
+      "status": "REJECTED",
+      "note": "Weak: put wall is support and held (low 7002.79, spot 7018.83 at 10:56 AZ); no lab evidence (n=0); scan NO FLAG; out of universe (WATCH); DEX/option quote missing; ZeroGEX ~43 min old."
+    }
+  ],
+  "outcome": "REJECTED",
+  "outcome_detail": "ANALYST: weak idea. Re-fetched Yahoo ^GSPC 2m 10:56:27 AZ (fresh): SPX 7018.83, +0.27% above the 7000 put-wall trigger, day low 7002.79 (held 7000), day high 7126.60, prior close 7066.17. Gamma (ZeroGEX as_of 10:14 AZ, ~43 min old, delayed, context only): regime NEGATIVE (net GEX -$40.18B); gamma flip 7451 = +6.2% above spot; call wall 7150 = +1.9% above; put wall 7000 = -0.27% below. DEX and unusual OI/volume: missing (not in candidate, not queried). VWAP, expected move, option contract/expiry/quote: missing. Thesis would be: negative gamma amplifies a break of 7000 toward lower levels (put). Counter: a put wall is support, not a put signal; the 7000 test so far held (low 7002.79) and price bounced; desk scan NO FLAG; no STRATEGY_LAB evidence for put-wall-test/break (n=0); today's QQQ and Dec 10 MSFT/TSLA put-wall ideas were rejected; PPI tomorrow 08:30 ET adds event risk; VIX 23.74 rising (supports put side, but undirected). Invalidation per levels: SPX holds 7000 and reclaims 7038, or breaks 7000 then a 2m bar closes back above 7000. Outside SPY 0DTE universe (SPX index options, route WATCH), so never ticketable anyway. Not worth carrying to SKEPTIC."
+}

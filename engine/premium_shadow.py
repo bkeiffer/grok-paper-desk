@@ -87,7 +87,7 @@ def mark(records, chains):
     for r in records:
         if r.get("status") != "open" or r.get("kind") != "entry": continue
         ch = chains.get(r["underlying"])
-        if ch is None: continue
+        if ch is None: r["tp_confirm_hits"] = 0; continue   # no chain = no valid mark: breaks the TP streak
         cost = 0.0; ok = True
         for l in r["legs"]:
             s, w = _row(ch, l["right"], l["short"]), _row(ch, l["right"], l["long"])
@@ -96,13 +96,19 @@ def mark(records, chains):
             if sa <= 0 or (sb > 0 and sb > sa) or (wa > 0 and wb > wa) or (wb > 0 and sa <= wb) or (sb > 0 and wb > 0 and sb < wb) or (wa > 0 and sa < wa):
                 ok = False; break
             cost += sa - wb
-        if not ok: continue
+        if not ok: r["tp_confirm_hits"] = 0; continue   # bad / crossed / inverted quote: breaks the TP streak (reset to 0)
         r["last_close_cost"] = round(cost, 2); r["last_mark"] = iso()
         now_et = now_az().astimezone(ET)
         reason = None
-        if cost <= r["take_profit_cost"] + 1e-9: reason = "take profit ~50% of max profit"
-        elif cost - r["credit"] >= 2.0 * r["credit"] - 1e-9: reason = "stop: loss 2x credit"
-        elif (now_et.hour, now_et.minute) >= (15, 55) or now_et.date().isoformat() > r["expiry"]: reason = "closed by 1:55 PM AZ"
+        late = (now_et.hour, now_et.minute) >= (15, 55) or now_et.date().isoformat() > r["expiry"]
+        # same 2-tick TP confirmation as engine/spreads.py (Dec 20, 2026): stop and time exits stay IMMEDIATE on 1 valid mark
+        if cost - r["credit"] >= 2.0 * r["credit"] - 1e-9: reason = "stop: loss 2x credit"
+        elif late: reason = "closed by 1:55 PM AZ"
+        elif cost <= r["take_profit_cost"] + 1e-9:
+            r["tp_confirm_hits"] = int(r.get("tp_confirm_hits") or 0) + 1
+            if r["tp_confirm_hits"] >= 2: reason = "take profit ~50% of max profit (confirmed on 2 consecutive valid marks)"
+        else:
+            r["tp_confirm_hits"] = 0
         if reason:
             n_legs = 2 * len(r["legs"])
             r.update({"status": "closed", "exit_cost": round(cost, 2), "exit_reason": reason, "exit_time": iso(),

@@ -1,0 +1,96 @@
+{
+  "contract_version": "1.0",
+  "id": "20261216-0650-AVGO-call-wall-break",
+  "stage": "6_done",
+  "status": "REJECTED",
+  "test": false,
+  "created_at": "2026-12-16T06:50:19-07:00",
+  "updated_at": "2026-12-16T07:10:00-07:00",
+  "updated_by": "ANALYST",
+  "ticker": "AVGO",
+  "underlying": "AVGO",
+  "asset_type": "option",
+  "direction": "call",
+  "setup": "call-wall-break",
+  "kind": "trade",
+  "horizon": "intraday",
+  "timeframe": "1m",
+  "holding_period": "same day",
+  "expires_at": "2026-12-16T08:50:19-07:00",
+  "entry_trigger": {
+    "type": "price_above",
+    "level": 364,
+    "symbol": "AVGO"
+  },
+  "invalidation": "AVGO 1m bar falls back below the AlgoX call wall 360.00 and prior-day high 359.22",
+  "signal": "AVGO premarket gap +3.3% (Yahoo 1m 361.41 vs prior close 349.88), trading above AlgoX call wall 360.00 and prior-day high 359.22; premarket high 364.00 / low 354.60; gamma flip 352.55, positive regime. Scan signal: within 1% of call wall 360.00.",
+  "evidence": [
+    {
+      "claim": "Yahoo AVGO 1m last 361.41 at 06:49:47 AZ; prior regular close 349.88 (+3.32%); prior-day high 359.22; premarket high 364.00, low 354.60",
+      "source": "Yahoo Finance 1m bars",
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/AVGO",
+      "timestamp": "2026-12-16T13:49:47+00:00"
+    },
+    {
+      "claim": "AlgoX AVGO spot 361.38, +3.21%, gamma flip 352.55, call wall 360.00, put wall 320.00, max pain 340.00, regime positive, netGEX +154.0M; ~15 min delayed, context only",
+      "source": "AlgoX Flow",
+      "url": "https://algoxflow.com/v1/gamma/AVGO",
+      "timestamp": "2026-12-16T13:48:49+00:00"
+    },
+    {
+      "claim": "Opposing: desk_scan flag AVGO NO FLAG; a call wall is a resistance check, not an automatic call; spot still ~0.7% under PMH 364.00; premarket volume unavailable; Dec 9 call-wall-break ideas ended in 6_done",
+      "source": "SCOUT desk_scan.py",
+      "url": "/workspace/GROK_TRADING_DESK/OPTIONS_SCANS/2026-12-16T0648MST.md",
+      "timestamp": "2026-12-16T06:48:00-07:00"
+    }
+  ],
+  "sources": [
+    {
+      "name": "Yahoo Finance 1m bars (AVGO)",
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/AVGO",
+      "as_of": "2026-12-16T13:49:47+00:00"
+    },
+    {
+      "name": "AlgoX Flow (AVGO)",
+      "url": "https://algoxflow.com/v1/gamma/AVGO",
+      "as_of": "2026-12-16T13:48:49+00:00"
+    },
+    {
+      "name": "SCOUT desk_scan.py",
+      "url": "/workspace/GROK_TRADING_DESK/OPTIONS_SCANS/2026-12-16T0648MST.md",
+      "as_of": "2026-12-16T06:48:00-07:00"
+    },
+    {
+      "name": "Yahoo Finance 1m bars (AVGO) re-fetch by ANALYST",
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/AVGO",
+      "as_of": "2026-12-16T14:07:38+00:00"
+    }
+  ],
+  "data_freshness": {
+    "source": "Yahoo Finance 1m bars (AVGO) re-fetch",
+    "as_of": "2026-12-16T14:07:38+00:00",
+    "age_seconds": 142,
+    "stale": false
+  },
+  "route": "WATCH",
+  "universe": "AVGO option (expiry unknown)",
+  "route_reason": "outside universe (single-name option; engine universe is SPY/QQQ/IWM 0DTE): WATCH only, never ticketable.",
+  "history": [
+    {
+      "time": "2026-12-16T06:50:19-07:00",
+      "by": "SCOUT",
+      "stage": "1_candidates",
+      "status": "NEW",
+      "note": "Premarket scan 06:48 AZ. Paper only; no thesis, size or approval."
+    },
+    {
+      "time": "2026-12-16T07:10:00-07:00",
+      "by": "ANALYST",
+      "stage": "6_done",
+      "status": "REJECTED",
+      "note": "Weak: PMH 364 not broken (362.55 at 07:07 AZ); call wall in positive gamma usually caps price; Dec 9 call-wall breaks failed; NO FLAG; no lab evidence (n=0); WATCH; DEX/option quote missing."
+    }
+  ],
+  "outcome": "REJECTED",
+  "outcome_detail": "ANALYST: weak idea. Re-fetched Yahoo 1m at 07:07:38 AZ (fresh): AVGO 362.55, above call wall 360.00 (+0.7%) and PDH 359.22, still below the PMH trigger 364.00 (-0.4%). Gamma (AlgoX): regime positive, gamma flip 352.55 (-2.8%), put wall 320.00 (-11.7%), max pain 340.00 (-6.2%, pulls the opposite way). In positive gamma, a call wall usually caps price, so being 0.7% above it on a premarket gap is not a confirmed break. Dec 9 call-wall-break ideas (AAPL, AMZN, META) all ended in 6_done. Invalidation per levels: a 1m bar back under 360.00 / 359.22. Not engine-tradable (single-name option, expiry unknown; engine universe SPY/QQQ/IWM 0DTE), so route WATCH, never ticketable. No STRATEGY_LAB evidence for this setup on single names (n=0). Closest lab results are SPY-only: gap-fade REJECTED (n=12, -1.08R), pm-break-fail REJECTED (n=12, -0.31R), and pm-break-retest is SHADOW (ntm n=32 +0.07R, excl top-2 -0.25R, outlier-carried) (hunt-log.md, hunt-2026-12-14.md). Desk scan NO FLAG. Premarket volume shows 0 on Yahoo, so unusual volume can't be confirmed. DEX and unusual OI/volume weren't queried (missing). No option contract, quote or spread (missing). AlgoX levels as_of ~06:48-06:49 AZ, about 21 min old and ~15 min delayed: context only. Not worth a SKEPTIC pass."
+}

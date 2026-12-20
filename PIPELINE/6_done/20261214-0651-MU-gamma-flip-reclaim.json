@@ -1,0 +1,98 @@
+{
+  "contract_version": "1.0",
+  "id": "20261214-0651-MU-gamma-flip-reclaim",
+  "stage": "6_done",
+  "status": "REJECTED",
+  "test": false,
+  "created_at": "2026-12-14T06:51:00-07:00",
+  "updated_at": "2026-12-14T07:15:00-07:00",
+  "updated_by": "ANALYST",
+  "ticker": "MU",
+  "underlying": "MU",
+  "asset_type": "option",
+  "direction": "call",
+  "setup": "gamma-flip-reclaim",
+  "kind": "trade",
+  "horizon": "intraday",
+  "timeframe": "2m",
+  "holding_period": "same day",
+  "expires_at": "2026-12-14T08:51:00-07:00",
+  "entry_trigger": {
+    "type": "price_above",
+    "level": 767.27,
+    "symbol": "MU"
+  },
+  "invalidation": "MU loses premarket low 751.00, or reclaims 767.27 and closes back below it",
+  "signal": "spot within 0.5% of gamma flip 767.27 (AlgoX spot 764.49, below flip)",
+  "evidence": [
+    {
+      "claim": "Gamma flip 767.27, call wall 800.00, put wall 735.00, max pain 732.50; AlgoX spot 764.49 just below flip",
+      "source": "AlgoX Flow",
+      "url": "https://algoxflow.com/v1/gamma/MU",
+      "timestamp": "2026-12-14T13:52:48+00:00"
+    },
+    {
+      "claim": "Yahoo 2m last close 766.07; premarket high 770.00 / low 751.00; 13 EMA 765.63 above 48 EMA 764.98 (rising); VWAP missing",
+      "source": "Yahoo Finance 2m bars",
+      "timestamp": "2026-12-14T06:53:00-07:00"
+    },
+    {
+      "claim": "Opposing: desk_scan flag NO FLAG; spot below flip (negative-gamma regime); max pain 732.50 well below spot",
+      "source": "SCOUT desk_scan.py",
+      "url": "/workspace/GROK_TRADING_DESK/OPTIONS_SCANS/2026-12-14T0651MST.md",
+      "timestamp": "2026-12-14T06:51:00-07:00"
+    },
+    {
+      "claim": "Catalyst calendar: no scheduled macro event today (PPI tomorrow 2026-12-15 08:30 ET); X/insider scans not present for today",
+      "source": "DESK_RULES/catalyst_calendar.json",
+      "timestamp": "2026-12-14T06:51:00-07:00"
+    }
+  ],
+  "sources": [
+    {
+      "name": "AlgoX Flow",
+      "url": "https://algoxflow.com/v1/gamma/MU",
+      "as_of": "2026-12-14T13:52:48+00:00"
+    },
+    {
+      "name": "Yahoo Finance 2m bars",
+      "as_of": "2026-12-14T06:53:00-07:00"
+    },
+    {
+      "name": "SCOUT desk_scan.py",
+      "url": "/workspace/GROK_TRADING_DESK/OPTIONS_SCANS/2026-12-14T0651MST.md",
+      "as_of": "2026-12-14T06:51:00-07:00"
+    },
+    {
+      "name": "Yahoo Finance 1m bars (ANALYST re-fetch)",
+      "as_of": "2026-12-14T07:13:58-07:00"
+    }
+  ],
+  "data_freshness": {
+    "source": "Yahoo Finance 1m bars (ANALYST re-fetch)",
+    "as_of": "2026-12-14T07:13:58-07:00",
+    "age_seconds": 62,
+    "stale": false
+  },
+  "route": "WATCH",
+  "universe": "single-name option",
+  "route_reason": "outside universe (SPY 0DTE only)",
+  "history": [
+    {
+      "time": "2026-12-14T06:53:17-07:00",
+      "by": "SCOUT",
+      "stage": "1_candidates",
+      "status": "NEW",
+      "note": "Premarket scan; route WATCH (outside universe). AlgoX options as_of 2026-12-14T13:52:48+00:00 (context, ~15 min delayed); Yahoo bars age 17s."
+    },
+    {
+      "time": "2026-12-14T07:15:00-07:00",
+      "by": "ANALYST",
+      "stage": "6_done",
+      "status": "REJECTED",
+      "note": "Weak: NO FLAG, out of universe (WATCH), no lab evidence (n=0), no option quote, DEX/OI missing; quotes re-fetched 07:14 AZ."
+    }
+  ],
+  "outcome": "REJECTED",
+  "outcome_detail": "ANALYST: weak idea. Re-fetched Yahoo 1m 07:13:58 AZ (age ~1 min): MU 767.00, still just below gamma flip 767.27 (-0.04%); premarket high 770.00 / low 751.00. AlgoX as_of 06:52:48 AZ (~22 min old, context only, ~15 min delayed): call wall 800.00 (+4.3% vs spot), put wall 735.00 (-4.2%), max pain 732.50 (-4.5%, pulls opposite to the call thesis), regime negative (spot below flip). Flip proximity is a regime check, not a direction; scan NO FLAG; 13 EMA 765.63 barely above 48 EMA 764.98. DEX / unusual OI-volume not queried (missing); VWAP missing; no option quote or spread (missing). No STRATEGY_LAB evidence for gamma-flip-reclaim (n=0); a prior gamma-flip-reclaim (20261210 META) was also rejected. Outside SPY 0DTE universe (WATCH, never ticketable). Would invalidate on a 2m close back below 767.27 after a reclaim or a break of PML 751.00. PPI tomorrow 08:30 ET. Not worth a SKEPTIC pass."
+}

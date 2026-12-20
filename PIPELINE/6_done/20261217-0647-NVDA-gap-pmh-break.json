@@ -1,0 +1,107 @@
+{
+  "contract_version": "1.0",
+  "id": "20261217-0647-NVDA-gap-pmh-break",
+  "stage": "6_done",
+  "status": "REJECTED",
+  "test": false,
+  "created_at": "2026-12-17T06:47:31-07:00",
+  "updated_at": "2026-12-17T07:12:00-07:00",
+  "updated_by": "ANALYST",
+  "ticker": "NVDA",
+  "underlying": "NVDA",
+  "asset_type": "option",
+  "direction": "call",
+  "setup": "gap-pmh-break",
+  "kind": "trade",
+  "horizon": "intraday",
+  "timeframe": "1m",
+  "holding_period": "same day",
+  "expires_at": "2026-12-17T08:47:31-07:00",
+  "entry_trigger": {
+    "type": "price_above",
+    "level": 130.5,
+    "symbol": "NVDA"
+  },
+  "invalidation": "NVDA 1m bar falls back below the premarket low 128.02, or fails back under prior-day high 124.44",
+  "signal": "NVDA premarket gap +4.8% (Yahoo 1m 129.00 vs prior close 123.06), above prior-day high 124.44; premarket high 130.50 / low 128.02; AlgoX gamma flip 128.86 just under spot, call wall 130.00 just under PMH, positive regime. Premarket volume not available from Yahoo (0 reported).",
+  "evidence": [
+    {
+      "claim": "Yahoo NVDA 1m last 129.00 at 06:47 AZ; prior regular close 123.06 (+4.83%); prior-day high 124.44 / low 118.25; premarket high 130.50 (04:18 AZ), low 128.02 (02:00 AZ); last 15 min 128.60-129.05, holding near the gamma flip",
+      "source": "Yahoo Finance 1m bars",
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/NVDA",
+      "timestamp": "2026-12-17T13:47:00+00:00"
+    },
+    {
+      "claim": "AlgoX NVDA spot 129.08, +4.66%, gamma flip 128.86, call wall 130.00, put wall 120.00, max pain 130.00, regime positive, netGEX +148.0M; as_of 06:31 AZ, ~15 min delayed, context only",
+      "source": "AlgoX Flow",
+      "url": "https://algoxflow.com/v1/gamma/NVDA",
+      "timestamp": "2026-12-17T13:31:39+00:00"
+    },
+    {
+      "claim": "Opposing: desk_scan flag NVDA NO FLAG; spot ~1.1% below PMH 130.50 and at call wall / max pain 130.00; premarket volume unavailable so unusual volume not confirmed; no scheduled catalyst on the desk calendar for Dec 17",
+      "source": "SCOUT desk_scan.py",
+      "url": "/workspace/GROK_TRADING_DESK/OPTIONS_SCANS/2026-12-17T0645MST.md",
+      "timestamp": "2026-12-17T06:45:48-07:00"
+    },
+    {
+      "claim": "Re-fetch: NVDA 1m 130.0055 at 07:09:54 AZ, below PMH 130.50, at call wall 130.00; Yahoo meta prior close 123.28 (conflicts with SCOUT 123.06); 124.10 low print on 06:49 AZ bar (likely bad tick)",
+      "source": "Yahoo Finance 1m bars (NVDA) re-fetch",
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/NVDA?interval=1m&range=1d&includePrePost=true",
+      "timestamp": "2026-12-17T14:09:54+00:00"
+    }
+  ],
+  "sources": [
+    {
+      "name": "Yahoo Finance 1m bars (NVDA)",
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/NVDA",
+      "as_of": "2026-12-17T13:47:00+00:00"
+    },
+    {
+      "name": "AlgoX Flow (NVDA)",
+      "url": "https://algoxflow.com/v1/gamma/NVDA",
+      "as_of": "2026-12-17T13:31:39+00:00"
+    },
+    {
+      "name": "SCOUT desk_scan.py",
+      "url": "/workspace/GROK_TRADING_DESK/OPTIONS_SCANS/2026-12-17T0645MST.md",
+      "as_of": "2026-12-17T06:45:48-07:00"
+    },
+    {
+      "name": "Yahoo Finance 1m bars (NVDA) re-fetch",
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/NVDA?interval=1m&range=1d&includePrePost=true",
+      "as_of": "2026-12-17T14:09:54+00:00"
+    },
+    {
+      "name": "STRATEGY_LAB/hunt-log.md",
+      "url": "/workspace/GROK_TRADING_DESK/STRATEGY_LAB/hunt-log.md",
+      "as_of": "2026-12-17T07:12:00-07:00"
+    }
+  ],
+  "data_freshness": {
+    "source": "Yahoo Finance 1m bars (NVDA) re-fetch",
+    "as_of": "2026-12-17T14:09:54+00:00",
+    "age_seconds": 126,
+    "stale": false
+  },
+  "route": "WATCH",
+  "universe": "NVDA option (expiry unknown)",
+  "route_reason": "outside universe (single-name option; engine universe is SPY/QQQ/IWM 0DTE): WATCH only, never ticketable.",
+  "history": [
+    {
+      "time": "2026-12-17T06:47:31-07:00",
+      "by": "SCOUT",
+      "stage": "1_candidates",
+      "status": "NEW",
+      "note": "Premarket scan 06:45 AZ. Paper only; no thesis, size or approval."
+    },
+    {
+      "time": "2026-12-17T07:12:00-07:00",
+      "by": "ANALYST",
+      "stage": "6_done",
+      "status": "REJECTED",
+      "note": "Weak: PMH 130.50 not broken (130.01 at 07:09 AZ); spot pinned at 130 call wall/max pain in positive gamma; NO FLAG; no lab evidence (n=0); WATCH only; prior-close conflict 123.28 vs 123.06; DEX/option quote missing."
+    }
+  ],
+  "outcome": "REJECTED",
+  "outcome_detail": "ANALYST: weak idea. Re-fetched Yahoo 1m at 07:09:54 AZ (fresh, ~2 min old at write): NVDA 130.01, still below the PMH trigger 130.50 (-0.38%) and sitting on the AlgoX call wall / max pain 130.00. Gamma (AlgoX, as_of 06:31 AZ, ~40 min old and ~15 min delayed, context only): regime positive, netGEX +148.0M, gamma flip 128.86 (-0.9% vs spot), call wall 130.00 (at spot), put wall 120.00 (-7.7%), max pain 130.00. Positive gamma with spot pinned at the 130 call wall/max pain argues for pinning or resistance under the PMH, not a clean breakout. Invalidation per levels: rejection at 130.00-130.50, or a 1m bar back under the gamma flip 128.86 / premarket low 128.02 (gap-fill risk toward PDH 124.44). Data conflicts: Yahoo meta shows prior regular close 123.28 (gap ~+5.5%), not SCOUT's 123.06; Yahoo also printed a 124.10 low on the 06:49 AZ bar (likely a bad tick, unverified), so the PML 128.02 is the 07:00 ET bar low excluding that print. Catalyst not identified (desk calendar has none for Dec 17). Desk scan NO FLAG. Premarket volume shows 0 on Yahoo, so unusual volume can't be confirmed; DEX and unusual OI/volume not queried (missing). No option contract, quote or spread (missing). Not engine-tradable (single-name option, expiry unknown; engine universe SPY/QQQ/IWM 0DTE), so route WATCH, never ticketable. No STRATEGY_LAB evidence for gap-pmh-break on single names (n=0). Closest lab results are SPY/QQQ/IWM only: gap-fade REJECTED (n=12, -1.08R), pm-break-fail REJECTED (n=12, -0.31R), pm-break-retest SHADOW (SPY 5m first hour -0.02R n=32; VIX filter not confirmed OOS n=2) (STRATEGY_LAB/hunt-log.md). Same pattern as AMD gap-pmh-break rejected Dec 16. Not worth a SKEPTIC pass."
+}

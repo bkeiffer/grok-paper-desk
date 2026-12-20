@@ -1,0 +1,96 @@
+{
+  "contract_version": "1.0",
+  "id": "20261216-0650-MU-gamma-flip-reclaim",
+  "stage": "6_done",
+  "status": "REJECTED",
+  "test": false,
+  "created_at": "2026-12-16T06:50:19-07:00",
+  "updated_at": "2026-12-16T07:10:00-07:00",
+  "updated_by": "ANALYST",
+  "ticker": "MU",
+  "underlying": "MU",
+  "asset_type": "option",
+  "direction": "call",
+  "setup": "gamma-flip-reclaim",
+  "kind": "trade",
+  "horizon": "intraday",
+  "timeframe": "1m",
+  "holding_period": "same day",
+  "expires_at": "2026-12-16T08:50:19-07:00",
+  "entry_trigger": {
+    "type": "price_above",
+    "level": 779.7,
+    "symbol": "MU"
+  },
+  "invalidation": "MU 1m bar loses the premarket low 763.40, or fails back below prior-day high 776.59 after tagging the flip",
+  "signal": "MU premarket gap +4.5% (Yahoo 1m 777.21 vs prior close 743.75), just above prior-day high 776.59 and just below AlgoX gamma flip 779.70 (-0.3%); premarket high 780.40 / low 763.40; call wall 800.00, put wall 750.00. Scan signal: spot within 0.5% of flip.",
+  "evidence": [
+    {
+      "claim": "Yahoo MU 1m last 777.21 at 06:49:50 AZ; prior regular close 743.75 (+4.51%); prior-day high 776.59; premarket high 780.40, low 763.40",
+      "source": "Yahoo Finance 1m bars",
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/MU",
+      "timestamp": "2026-12-16T13:49:50+00:00"
+    },
+    {
+      "claim": "AlgoX MU spot 778.56, +4.65%, gamma flip 779.70, call wall 800.00, put wall 750.00, max pain 755.00, regime negative, netGEX +131.0M (label conflicts with net GEX sign); ~15 min delayed, context only",
+      "source": "AlgoX Flow",
+      "url": "https://algoxflow.com/v1/gamma/MU",
+      "timestamp": "2026-12-16T13:48:53+00:00"
+    },
+    {
+      "claim": "Opposing: desk_scan flag MU NO FLAG; 13 EMA (2m) not rising; earlier MU gamma-flip-reclaim ideas (Dec 14) were rejected by ANALYST as weak; premarket volume unavailable",
+      "source": "SCOUT desk_scan.py",
+      "url": "/workspace/GROK_TRADING_DESK/OPTIONS_SCANS/2026-12-16T0648MST.md",
+      "timestamp": "2026-12-16T06:48:00-07:00"
+    }
+  ],
+  "sources": [
+    {
+      "name": "Yahoo Finance 1m bars (MU)",
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/MU",
+      "as_of": "2026-12-16T13:49:50+00:00"
+    },
+    {
+      "name": "AlgoX Flow (MU)",
+      "url": "https://algoxflow.com/v1/gamma/MU",
+      "as_of": "2026-12-16T13:48:53+00:00"
+    },
+    {
+      "name": "SCOUT desk_scan.py",
+      "url": "/workspace/GROK_TRADING_DESK/OPTIONS_SCANS/2026-12-16T0648MST.md",
+      "as_of": "2026-12-16T06:48:00-07:00"
+    },
+    {
+      "name": "Yahoo Finance 1m bars (MU) re-fetch by ANALYST",
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/MU",
+      "as_of": "2026-12-16T14:07:42+00:00"
+    }
+  ],
+  "data_freshness": {
+    "source": "Yahoo Finance 1m bars (MU) re-fetch",
+    "as_of": "2026-12-16T14:07:42+00:00",
+    "age_seconds": 138,
+    "stale": false
+  },
+  "route": "WATCH",
+  "universe": "MU option (expiry unknown)",
+  "route_reason": "outside universe (single-name option; engine universe is SPY/QQQ/IWM 0DTE): WATCH only, never ticketable.",
+  "history": [
+    {
+      "time": "2026-12-16T06:50:19-07:00",
+      "by": "SCOUT",
+      "stage": "1_candidates",
+      "status": "NEW",
+      "note": "Premarket scan 06:48 AZ. Paper only; no thesis, size or approval."
+    },
+    {
+      "time": "2026-12-16T07:10:00-07:00",
+      "by": "ANALYST",
+      "stage": "6_done",
+      "status": "REJECTED",
+      "note": "Weak: flip reclaimed premarket (781.30 at 07:07 AZ) but regime label conflicts with GEX sign; max pain below; prior gamma-flip-reclaim ideas rejected; NO FLAG; no lab evidence (n=0); WATCH; DEX/option quote missing."
+    }
+  ],
+  "outcome": "REJECTED",
+  "outcome_detail": "ANALYST: weak idea. Re-fetched Yahoo 1m at 07:07:42 AZ (fresh): MU 781.30, now above the gamma flip trigger 779.70 (+0.2%), with a new premarket high of 782.34 (SCOUT had 780.40). Gamma (AlgoX): regime label negative but net GEX +131.0M (the label and sign conflict, so regime is UNVERIFIED), call wall 800.00 (+2.4%), put wall 750.00 (-4.0%), max pain 755.00 (-3.4%, pulls the opposite way). The flip is a regime marker, not a direction. The 13 EMA (2m) wasn't rising at SCOUT's scan. The Dec 14 MU and Dec 10 META gamma-flip-reclaim ideas were rejected as weak. Invalidation per levels: a 1m close back under 779.70 / PDH 776.59, or a break of PML 763.40. Not engine-tradable (single-name option, expiry unknown; engine universe SPY/QQQ/IWM 0DTE), so route WATCH, never ticketable. No STRATEGY_LAB evidence for this setup on single names (n=0). Closest lab results are SPY-only: gap-fade REJECTED (n=12, -1.08R), pm-break-fail REJECTED (n=12, -0.31R), and pm-break-retest is SHADOW (ntm n=32 +0.07R, excl top-2 -0.25R, outlier-carried) (hunt-log.md, hunt-2026-12-14.md). Desk scan NO FLAG. Premarket volume shows 0 on Yahoo, so unusual volume can't be confirmed. DEX and unusual OI/volume weren't queried (missing). No option contract, quote or spread (missing). AlgoX levels as_of ~06:48-06:49 AZ, about 21 min old and ~15 min delayed: context only. Not worth a SKEPTIC pass."
+}
