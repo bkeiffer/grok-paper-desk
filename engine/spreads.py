@@ -79,6 +79,27 @@ def close_cost_of(legs):
     c = sum(s["ask"] - l["bid"] for s, l in verticals(legs))
     return round(min(max(c, 0.0), width_of(legs)), 2)
 
+def quote_problems(legs, max_age_s=MAX_LEG_QUOTE_AGE_S):
+    """Sanity checks on leg quotes: rejects negative, crossed (bid > ask), stale, or inverted vertical quotes."""
+    R = []
+    for l in legs:
+        b, a = float(l.get("bid") or 0), float(l.get("ask") or 0)
+        if b < 0 or a < 0: R.append(f"negative quote on {l.get('right')} {l.get('strike')} ({b}/{a})")
+        elif b > 0 and a > 0 and b > a + 1e-9: R.append(f"crossed quote on {l.get('right')} {l.get('strike')} (bid {b} > ask {a})")
+        age = l.get("age_s")
+        if max_age_s is not None and age is not None and float(age) > max_age_s:
+            R.append(f"stale leg quote {float(age):.0f}s old (> {max_age_s}s)")
+    for s, l in verticals(legs):
+        sb, sa = float(s.get("bid") or 0), float(s.get("ask") or 0)
+        lb, la = float(l.get("bid") or 0), float(l.get("ask") or 0)
+        if sa > 0 and lb > 0 and sa <= lb + 1e-9:
+            R.append(f"inverted vertical quote: short {s['right']} {s['strike']} ask {sa:.2f} <= long {l['strike']} bid {lb:.2f}")
+        elif sb > 0 and lb > 0 and sb < lb - 1e-9:
+            R.append(f"inverted vertical quote: short {s['right']} {s['strike']} bid {sb:.2f} < long {l['strike']} bid {lb:.2f}")
+        elif sa > 0 and la > 0 and sa < la - 1e-9:
+            R.append(f"inverted vertical quote: short {s['right']} {s['strike']} ask {sa:.2f} < long {l['strike']} ask {la:.2f}")
+    return R
+
 def breakevens(legs, credit):
     return [round(s["strike"] - credit, 2) if s["right"] == "P" else round(s["strike"] + credit, 2) for s, l in verticals(legs)]
 
@@ -135,6 +156,7 @@ def check_entry(rec, legs, qty, s, now=None):
     if any(l.get("bid", 0) <= 0 or l.get("ask", 0) <= 0 for l in legs): R.append("a leg has no two-sided quote")
     ages = [l.get("age_s") for l in legs if l.get("age_s") is not None]
     if ages and max(ages) > MAX_LEG_QUOTE_AGE_S: R.append(f"a leg quote is {max(ages):.0f}s old (> {MAX_LEG_QUOTE_AGE_S}s)")
+    R += quote_problems(legs, max_age_s=None)
     credit = credit_of(legs); width = width_of(legs); n = len(legs)
     if credit <= 0: R.append(f"net credit {credit} <= 0")
     if width <= 0 or credit >= width: R.append(f"credit {credit} vs width {width} invalid")
@@ -214,6 +236,12 @@ def close_spread(s, p, cost, reason, legs_q=None):
     audit(f"PAPER SPREAD CLOSE {qty} x {p['symbol']} at cost {cost:.2f} (shorts at ask, longs at bid; whole spread, no legging out). "
           f"Reason: {reason}. P&L USD {pnl:+.2f} ({rec['r_multiple']}R of max loss USD {p['max_loss_usd']:.2f}). Position {p['id']}.")
     ledger.log_equity(s, f"close spread {p['id']}"); ledger.save(s)
+    if pnl < 0:
+        try:
+            import reports as _rep
+            _rep.loss_review(rec)
+        except Exception as e:
+            audit(f"spread loss_review error for {p['id']}: {type(e).__name__}: {e}")
     return rec
 
 def _spot(sym):
@@ -224,11 +252,12 @@ def _spot(sym):
     except Exception: return None
 
 def mark(p):
-    """Fresh conservative cost to close (shorts at ask, longs at bid) or (None, legs) when any leg is missing."""
+    """Fresh conservative cost to close (shorts at ask, longs at bid) or (None, legs) when any leg is missing, stale, crossed, or inverted."""
     try: ch = _chain(p["underlying"], p["expiry"])
     except Exception: ch = None
     lq = leg_quotes(ch, p["legs"])
     if not lq or any(l["ask"] <= 0 for l in lq if l["side"] == "sell"): return None, lq
+    if quote_problems(lq): return None, lq
     return close_cost_of(lq), lq
 
 def manage(s, t_et=None, allow_closed=False):

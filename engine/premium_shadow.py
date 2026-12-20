@@ -51,6 +51,7 @@ def build(sym, ch, spot, now_et, expiry, per_trade_max):
         w = cands.sort_values(["dist", "strike"]).iloc[0]
         sb, sa, wb, wa = float(s.bid or 0), float(s.ask or 0), float(w.bid or 0), float(w.ask or 0)
         if sb <= 0 or wa <= 0: return None
+        if (sa > 0 and sb > sa) or (wb > 0 and wb > wa) or (sa > 0 and wb > 0 and sa <= wb) or (wb > 0 and sb < wb) or (sa > 0 and sa < wa): return None
         credit = round(sb - wa, 2)
         width = abs(ks - float(w.strike))
         if credit <= 0 or width <= 0: return None
@@ -90,8 +91,11 @@ def mark(records, chains):
         cost = 0.0; ok = True
         for l in r["legs"]:
             s, w = _row(ch, l["right"], l["short"]), _row(ch, l["right"], l["long"])
-            if s is None or w is None or float(s.ask or 0) <= 0: ok = False; break
-            cost += float(s.ask or 0) - float(w.bid or 0)
+            if s is None or w is None: ok = False; break
+            sb, sa, wb, wa = float(s.bid or 0), float(s.ask or 0), float(w.bid or 0), float(w.ask or 0)
+            if sa <= 0 or (sb > 0 and sb > sa) or (wa > 0 and wb > wa) or (wb > 0 and sa <= wb) or (sb > 0 and wb > 0 and sb < wb) or (wa > 0 and sa < wa):
+                ok = False; break
+            cost += sa - wb
         if not ok: continue
         r["last_close_cost"] = round(cost, 2); r["last_mark"] = iso()
         now_et = now_az().astimezone(ET)

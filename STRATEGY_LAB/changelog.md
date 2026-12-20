@@ -104,3 +104,11 @@ Every activation, kill, promotion and scale-up, with the reason.
 - Fixed engine/runner.py: logs a 1/min post-entry monitor line during the final 15 min of session (13:45-14:00 AZ) so session_gap_report.py stops false-positive FAILs on flat books while keeping the 120s freeze check active.
 - Fixed engine/desk_checks/selftest.py: cleared copied spread_trades.jsonl/spread_fills.jsonl in synthetic Ledger.write(), aligned 3-loss streak fixture to the 5% daily stop, and added a live-losing-spreads disable test (ALL PASS).
 - Backups in engine_backup_2026-12-19/. No change to limits.json, active.json, universe, capital, or strategy statuses. Paper only.
+
+## 2026-12-20 14:08 MST — Operational audit & spread execution hygiene (no strategy/limit changes)
+- **engine/spreads.py & engine/premium_shadow.py:** Added `quote_problems()` guard rejecting crossed (`bid > ask`), stale (`> 900s`), and inverted vertical quotes (`short_ask <= long_bid`, `short_bid < long_bid`, `short_ask < long_ask`) on both entry and mark/exit. Prevents Alpaca indicative-feed strike inversions (such as Dec 17 `20261217-0005`) from triggering false `0.00` take-profits.
+- **engine/reports.py & engine/spreads.py:** Added spread-aware `loss_review()` invoked automatically when any paper credit spread closes at a loss (`LOSS_REVIEWS/<date>_<id>.md` + `index.jsonl`).
+- **engine/desk_checks/skeptic_audit.py:** Counts spread entries/exits in SKEPTIC summaries and audits spread leg quote age, SIMULATED source, crossed/inverted vertical quotes, and exit-cost arithmetic.
+- **engine/sources.py & engine/cloud/ci_session.py:** Zero-padded fractional seconds in `_parse_iso_utc()`; `role=test` now probes SPY, QQQ, and IWM.
+- **Docs:** Updated stale `$500` / `$25` / "no short options" prose in `DESK_RULES/rules.md` and `analyst_rescore.py` docstring.
+- **Unchanged:** `premium-credit-spreads` active, `pm-break-retest` shadow, capital $2,000, daily hard max 5% = $100, universe SPY/QQQ/IWM 0DTE.

@@ -52,7 +52,7 @@ def _parse_iso_utc(ts):
     s = str(ts).strip()
     if s.endswith("Z"): s = s[:-1] + "+00:00"
     m = re.match(r"^(\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2})\.(\d+)([+-]\d{2}:\d{2})$", s)
-    if m: s = f"{m.group(1)}.{m.group(2)[:6]}{m.group(3)}"
+    if m: s = f"{m.group(1)}.{m.group(2)[:6].ljust(6, '0')}{m.group(3)}"
     return datetime.fromisoformat(s)
 
 class AlpacaSource:

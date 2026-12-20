@@ -12,8 +12,39 @@ def _closed(include_test=False):
     return [r for r in rows if include_test or not r.get("test")]
 
 def loss_review(t):
-    """Auto post-mortem for a losing trade (LOSS_REVIEWS/). Rule-based; the weekly re-score rolls these up."""
+    """Auto post-mortem for a losing trade (LOSS_REVIEWS/). Handles both single-leg options and credit spreads."""
     L, prof = load_limits()
+    if t.get("asset_type") == "spread":
+        held = (datetime.fromisoformat(t["exit_time"]) - datetime.fromisoformat(t["entry_time"])).total_seconds() / 60
+        reason = str(t.get("exit_reason") or "")
+        in_legs, out_legs = t.get("legs") or [], t.get("exit_legs") or []
+        spr_in = round(sum(max(0.0, float(l.get("ask") or 0) - float(l.get("bid") or 0)) for l in in_legs), 2)
+        spr_out = round(sum(max(0.0, float(l.get("ask") or 0) - float(l.get("bid") or 0)) for l in out_legs), 2)
+        in_ages = [round(float(l["age_s"]), 1) for l in in_legs if l.get("age_s") is not None]
+        out_ages = [round(float(l["age_s"]), 1) for l in out_legs if l.get("age_s") is not None]
+        src = (in_legs[0].get("source") if in_legs else None) or "n/a"
+        fixes = []
+        if "stop" in reason and held <= 5: fixes.append(("stopped-fast", "Stopped within 5 minutes: short strike was pressured immediately; check entry momentum / expected-move distance."))
+        elif "stop" in reason: fixes.append(("stop-hit", "2x credit stop worked as designed; review short strike distance vs realized move and intraday VIX."))
+        if "end-of-day" in reason or "1:55" in reason: fixes.append(("eod-close", "Closed at end-of-day flatten window before hitting TP or stop; review late-day entry timing."))
+        if "KILL" in reason: fixes.append(("kill-switch", "Closed by the kill switch: daily loss stop worked; review earlier losses that day."))
+        if t.get("assignment_flag"): fixes.append(("itm-assignment-risk", "Short leg went ITM during the hold (early-assignment risk note); review expected-move buffer."))
+        if "no live quote" in reason: fixes.append(("no-live-exit-quote", "Closed at last mark with no live exit quote; check data feed stability."))
+        if not fixes: fixes.append(("thesis-wrong", "Spread failed normally within defined risk; count toward the strategy's 20-trade expectancy."))
+        day = t["exit_time"][:10]; f = P("LOSS_REVIEWS", f"{day}_{t['id']}.md")
+        with open(f, "w") as fh:
+            fh.write(f"# Loss review {t['id']} ({t['strategy']} / {t.get('structure', 'spread')}){' TEST' if t.get('test') else ''}\n\n"
+                     f"- Spread: {t['symbol']} x{t['qty']} (width {t.get('width')}, credit {t.get('credit', 0):.2f})\n"
+                     f"- Entry {t['entry_time']} @ credit {t.get('credit', 0):.2f} (shorts at bid, longs at ask). Leg ages {in_ages or 'n/a'}s, source {src}\n"
+                     f"- Exit {t['exit_time']} @ cost {t.get('exit_cost', 0):.2f} (shorts at ask, longs at bid). Leg ages {out_ages or 'n/a'}s. Reason: {reason}\n"
+                     f"- Held {held:.0f} min. P&L ${t['pnl']:+.2f} ({t.get('r_multiple')}R) on max loss ${t.get('max_loss_usd', t.get('risk_usd', 0)):.2f}; fees ${t.get('fees_total', 0):.2f}\n"
+                     f"- Combined leg spreads: entry {spr_in:.2f}, exit {spr_out:.2f}\n"
+                     f"- Rules followed: limits {t.get('limits_check')}, TP cost {t.get('tp_cost')}, stop cost {t.get('stop_cost')}, max loss within cap at entry\n"
+                     f"- Fix tags: {', '.join(k for k, _ in fixes)}\n- Concrete fix: {fixes[0][1]}\n")
+            for k, v in fixes[1:]: fh.write(f"- Also: {v}\n")
+        with open(P("LOSS_REVIEWS", "index.jsonl"), "a") as fh:
+            fh.write(json.dumps({"id": t["id"], "date": day, "strategy": t["strategy"], "structure": t.get("structure"), "pnl": t["pnl"], "tags": [k for k, _ in fixes], "test": t.get("test", False)}) + "\n")
+        return f
     eq_, xq = t.get("entry_quote", {}), t.get("exit_quote", {})
     spread_in = (eq_.get("ask", 0) - eq_.get("bid", 0)); spread_out = (xq.get("ask", 0) - xq.get("bid", 0))
     held = (datetime.fromisoformat(t["exit_time"]) - datetime.fromisoformat(t["entry_time"])).total_seconds() / 60
