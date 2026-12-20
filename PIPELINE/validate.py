@@ -14,7 +14,8 @@ Stage 5 tickets are dry-run through engine/limits.py check_entry. Nothing is eve
 import os, sys, json, glob, re, shutil, argparse
 from datetime import datetime, timedelta, date
 
-REAL_DESK = "/workspace/GROK_TRADING_DESK"
+# Desk root: the box desk, else this checkout (CI on GitHub Actions, Dec 20, 2026)
+REAL_DESK = "/workspace/GROK_TRADING_DESK" if os.path.isdir("/workspace/GROK_TRADING_DESK") else os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ENGINE_DIR = os.path.join(REAL_DESK, "engine")
 sys.path.insert(0, ENGINE_DIR)
 import common  # noqa: E402

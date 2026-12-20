@@ -4,7 +4,7 @@ Usage: log_skip.py <SKEPTIC|RISK> <REJECTED|CHALLENGED|BLOCKED> "<reason>" [--st
        log_skip.py <SKEPTIC|RISK> <REJECTED|CHALLENGED|BLOCKED> - [--strategy tag] [--candidate path]   (reason read from stdin)
 QUOTING: put the reason in SINGLE quotes (or pass - and pipe it in). In double quotes the shell eats "$185" -> "85".
 Guard (Dec 11, 2026): a reason with a newline, pasted command text, or a likely eaten "$" amount is refused, so nothing bad reaches the log."""
-import sys, re; sys.path.insert(0, "/workspace/GROK_TRADING_DESK/engine")
+import sys, re; import os; sys.path.insert(0, "/workspace/GROK_TRADING_DESK/engine" if os.path.isdir("/workspace/GROK_TRADING_DESK/engine") else os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "engine"))
 a = sys.argv; opt = lambda k: a[a.index(k) + 1] if k in a else None
 if len(a) < 4: print(__doc__); sys.exit(2)
 reason = sys.stdin.read().strip() if a[3] == "-" else a[3]
