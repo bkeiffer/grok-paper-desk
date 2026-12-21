@@ -5,9 +5,9 @@
 name: paper-session
 on:
   schedule:
-    - cron: "43 13 * * 1-5"   # AM 06:43 AZ (primary; cron often starts 5-20 min late)
-    - cron: "3 14 * * 1-5"    # AM 07:03 AZ (backup; exits at once if an AM run already owns today)
-    - cron: "19 14 * * 1-5"   # AM 07:19 AZ (2nd backup)
+    - cron: "0 13 * * 1-5"    # AM 06:00 AZ (primary; absorbs 35-45 min GitHub cron lag before open)
+    - cron: "20 13 * * 1-5"   # AM 06:20 AZ (backup; exits at once if an AM run already owns today)
+    - cron: "40 13 * * 1-5"   # AM 06:40 AZ (2nd backup)
     - cron: "7 17 * * 1-5"    # PM 10:07 AZ (backup; the AM job also dispatches the PM job from 10:15 AZ)
     - cron: "31 17 * * 1-5"   # PM 10:31 AZ (2nd backup)
   workflow_dispatch:
