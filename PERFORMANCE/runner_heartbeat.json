@@ -1,15 +1,15 @@
 {
   "by": "loop",
   "pid": 2418,
-  "time": "2026-12-21T10:26:00-07:00",
+  "time": "2026-12-21T10:30:03-07:00",
   "in_session": true,
   "version": "2026-12-15-actions-owner",
   "started": "2026-12-21T07:04:22-07:00",
-  "loop": 203,
-  "phase": "loop start",
-  "last_loop_started": "2026-12-21T10:26:00-07:00",
-  "last_loop_seconds": 1.5,
+  "loop": 207,
+  "phase": "sleep",
+  "last_loop_started": "2026-12-21T10:30:00-07:00",
+  "last_loop_seconds": 2.4,
   "last_loop_ok": true,
-  "gap_before_last_loop_s": 59.5,
+  "gap_before_last_loop_s": 60.5,
   "hung_data_threads": 0
 }
