@@ -150,3 +150,27 @@
 2026-12-21 08:10:00 AZ entries check IWM 0DTE [first_hour]: 231 completed 1m bars, last 10:09 ET, age 0s, fresh signals 0
 2026-12-21 08:10:00 AZ entries check QQQ 0DTE [first_hour]: 347 completed 1m bars, last 10:09 ET, age 1s, fresh signals 0
 2026-12-21 08:10:00 AZ entries check SPY 0DTE [first_hour]: 339 completed 1m bars, last 10:09 ET, age 1s, fresh signals 0
+2026-12-21 08:11:00 AZ entries check IWM 0DTE [first_hour]: 232 completed 1m bars, last 10:10 ET, age 1s, fresh signals 0
+2026-12-21 08:11:01 AZ entries check QQQ 0DTE [first_hour]: 348 completed 1m bars, last 10:10 ET, age 1s, fresh signals 0
+2026-12-21 08:11:01 AZ entries check SPY 0DTE [first_hour]: 340 completed 1m bars, last 10:10 ET, age 1s, fresh signals 0
+2026-12-21 08:12:01 AZ entries check IWM 0DTE [first_hour]: 233 completed 1m bars, last 10:11 ET, age 1s, fresh signals 0
+2026-12-21 08:12:01 AZ entries check QQQ 0DTE [first_hour]: 349 completed 1m bars, last 10:11 ET, age 1s, fresh signals 0
+2026-12-21 08:12:01 AZ entries check SPY 0DTE [first_hour]: 341 completed 1m bars, last 10:11 ET, age 2s, fresh signals 0
+2026-12-21 08:13:00 AZ entries check IWM 0DTE [first_hour]: 234 completed 1m bars, last 10:12 ET, age 0s, fresh signals 0
+2026-12-21 08:13:00 AZ entries check QQQ 0DTE [first_hour]: 350 completed 1m bars, last 10:12 ET, age 1s, fresh signals 0
+2026-12-21 08:13:00 AZ entries check SPY 0DTE [first_hour]: 342 completed 1m bars, last 10:12 ET, age 1s, fresh signals 0
+2026-12-21 08:14:00 AZ entries check IWM 0DTE [first_hour]: 235 completed 1m bars, last 10:13 ET, age 0s, fresh signals 0
+2026-12-21 08:14:00 AZ entries check QQQ 0DTE [first_hour]: 351 completed 1m bars, last 10:13 ET, age 1s, fresh signals 0
+2026-12-21 08:14:00 AZ entries check SPY 0DTE [first_hour]: 343 completed 1m bars, last 10:13 ET, age 1s, fresh signals 0
+2026-12-21 08:15:00 AZ entries check IWM 0DTE [first_hour]: 236 completed 1m bars, last 10:14 ET, age 1s, fresh signals 0
+2026-12-21 08:15:00 AZ entries check QQQ 0DTE [first_hour]: 352 completed 1m bars, last 10:14 ET, age 1s, fresh signals 1 ema13-reversion-P
+2026-12-21 08:15:01 AZ entries check SPY 0DTE [first_hour]: 344 completed 1m bars, last 10:14 ET, age 1s, fresh signals 0
+2026-12-21 08:15:01 AZ PREMIUM-SHADOW SPY-put-credit-spread: credit 0.11 width 1.0 max loss $89.12 EV $-1.13 would_trade=False ['EV -1.13 <= 0'] (shadow, no order)
+2026-12-21 08:15:01 AZ PREMIUM-SHADOW SPY-call-credit-spread: credit 0.11 width 1.0 max loss $89.12 EV $-1.68 would_trade=False ['EV -1.68 <= 0'] (shadow, no order)
+2026-12-21 08:15:01 AZ PREMIUM-SHADOW SPY-iron-condor: credit 0.22 width 1.0 max loss $78.24 EV $-12.38 would_trade=False ['EV -12.38 <= 0'] (shadow, no order)
+2026-12-21 08:15:02 AZ PREMIUM-SHADOW QQQ-put-credit-spread: credit 0.18 width 1.0 max loss $82.12 EV $-0.59 would_trade=False ['EV -0.59 <= 0'] (shadow, no order)
+2026-12-21 08:15:02 AZ PREMIUM-SHADOW QQQ-call-credit-spread: credit 0.14 width 1.0 max loss $86.12 EV $-1.42 would_trade=False ['EV -1.42 <= 0'] (shadow, no order)
+2026-12-21 08:15:02 AZ PREMIUM-SHADOW QQQ-iron-condor: credit 0.32 width 1.0 max loss $68.24 EV $-15.92 would_trade=False ['EV -15.92 <= 0'] (shadow, no order)
+2026-12-21 08:15:03 AZ PREMIUM-SHADOW IWM-put-credit-spread: credit 0.08 width 1.0 max loss $92.12 EV $-1.6 would_trade=False ['EV -1.60 <= 0'] (shadow, no order)
+2026-12-21 08:15:03 AZ PREMIUM-SHADOW IWM-call-credit-spread: credit 0.05 width 1.0 max loss $95.12 EV $-1.94 would_trade=False ['EV -1.94 <= 0'] (shadow, no order)
+2026-12-21 08:15:03 AZ PREMIUM-SHADOW IWM-iron-condor: credit 0.13 width 1.0 max loss $87.24 EV $-9.44 would_trade=False ['EV -9.44 <= 0'] (shadow, no order)
