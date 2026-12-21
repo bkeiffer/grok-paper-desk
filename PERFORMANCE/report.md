@@ -1,10 +1,10 @@
 # Grok Trading Desk: $200 to $10k paper challenge, performance report
-Generated Fri Dec 18, 2026 02:05 PM AZ. Paper only; local ledger; real money disabled.
+Generated Mon Dec 21, 2026 02:05 PM AZ. Paper only; local ledger; real money disabled.
 
-**Equity $2,072.16** (start $2,000.00, return +3.6%). Goal $10,000: 20.7% of the way. Busted: no. Kill switch: off. Max drawdown (daily closes): 4.9%.
+**Equity $2,095.92** (start $2,000.00, return +4.8%). Goal $10,000: 21.0% of the way. Busted: no. Kill switch: off. Max drawdown (daily closes): 4.9%.
 
 ## Overall
-Trades 8, win rate 88%, avg win $10.31, avg loss $-24.48, expectancy $+5.96/trade, avg -0.02R, net P&L $+47.68.
+Trades 10, win rate 90%, avg win $10.66, avg loss $-24.48, expectancy $+7.14/trade, avg +0.01R, net P&L $+71.44.
 
 ## Equity curve (end of day)
 | Date | Equity |
@@ -20,18 +20,19 @@ Trades 8, win rate 88%, avg win $10.31, avg loss $-24.48, expectancy $+5.96/trad
 | 2026-12-16 | $2,000.00 |
 | 2026-12-17 | $2,044.52 |
 | 2026-12-18 | $2,072.16 |
+| 2026-12-21 | $2,095.92 |
 
 ## Per strategy
 | Strategy | Trades | Win rate | Avg R | Avg win | Avg loss | Expectancy | P&L |
 |---|---|---|---|---|---|---|---|
 | pm-break-retest | 1 | 0% | -1.00 | $0.00 | $-24.48 | $-24.48 | $-24.48 |
-| premium-credit-spreads | 7 | 100% | +0.12 | $10.31 | $0.00 | $+10.31 | $+72.16 |
+| premium-credit-spreads | 9 | 100% | +0.13 | $10.66 | $0.00 | $+10.66 | $+95.92 |
 
 
 ## Midday trades by filter
 | Strategy | Trades | Win rate | Avg R | Avg win | Avg loss | Expectancy | P&L |
 |---|---|---|---|---|---|---|---|
-|  | 7 | 100% | +0.12 | $10.31 | $0.00 | $+10.31 | $+72.16 |
+|  | 9 | 100% | +0.13 | $10.66 | $0.00 | $+10.66 | $+95.92 |
 
 
 ## Active strategies
@@ -48,18 +49,18 @@ Trades 8, win rate 88%, avg win $10.31, avg loss $-24.48, expectancy $+5.96/trad
 - 2026-12-14T07:45 pm-break-retest SPY261214C00719000 $-24.48: premium stop 0.11 hit (bid 0.11)
 
 ## Changes made (STRATEGY_LAB/changelog.md, latest)
-- Files: STRATEGY_LAB/expansion_research.md, STRATEGY_LAB/expansion-2026-12-15/ (lab.py, fetch.py, results.json, trades_*.csv, data/), STRATEGY_LAB/expansion-2026-12-15-desk-lead-message.md.
-- No change to engine, limits.json, universe, strategies.py, active.json or runner. No orders. Paper only.
-## 2026-12-16 07:50 AZ: Cloud sync fix, engine/cloud/ci_session.py + box_sync.py + repo .gitignore (Trading Desk executor) ENGINE OPS
-- Root cause: the cloud AM job (run 49819203931) stopped pushing state after "am: runner started" (7:25 AZ). STRATEGY_LAB/premium_shadow.jsonl (added to ci_session OWNED on Dec 15) is ignored by the repo's .gitignore (/STRATEGY_LAB/*). Once the runner's premium-shadow scan created it in session, every "git add -A -- <OWNED>" exited 1. sync() raised before fetch/rebase/push, so the loop logged "sync failed" only to its local log: no state pushed and no box controls (KILL/PAUSE/STOP/OWNER) pulled. Reproduced locally against a scratch bare remote; the old code raises and the new code pushes.
-- Fix: commit() skips ignored, untracked paths and falls back to a per-path add. sync() still fetches/rebases/pushes when commit fails, and emits a ::warning:: annotation. git() calls get a 120 s timeout. box_sync PULL now includes STRATEGY_LAB/premium_shadow.jsonl and PERFORMANCE/strategy_stats.md/.json. Repo .gitignore whitelists STRATEGY_LAB/premium_shadow.jsonl.
-- Tests: tests/test_rebuild 58/58, test_dec15_changes 46/46, test_spreads 41/41, desk_checks/selftest ALL PASS. Cloud: role=test on ci-test (run 49822446609) pushed "test: state" every ~60 s, committed premium_shadow.jsonl, in-session heartbeat, ledger kill.active false.
-- The running AM job keeps the old code until a new run starts. No limits, universe, active.json, OWNER, KILL/PAUSE/STOP touched. Backup: engine_backup_2026-12-16/. Paper only; live_trading_enabled false.
+- Backups in engine_backup_2026-12-19/. No change to limits.json, active.json, universe, capital, or strategy statuses. Paper only.
 
-## 2026-12-16 ~3:05 PM AZ: Wednesday strategy hunt (ANALYST, scheduled) RESEARCH ONLY
-- pm-break-retest VIX > 17.85 lead NOT CONFIRMED: OOS after Dec 14 n=2, both stops (-1.09R each); SPY full n=18 +0.37R but excl top-2 -0.21R; QQQ -0.24R; IWM stress -0.43R. Stays SHADOW.
-- Re-tested this week's logged signals (orb, ema13-reversion, vwap-ema-trend, key-level-retest, pm-break-retest midday) on SPY/QQQ/IWM 5m + SPY 1m at $2,000 / $100 budget / $0.40-0.65 band: all rejected. Lead: IWM vwap-ema-trend first hour n=41 +0.21R, excl top-2 -0.03R, stress -0.12R.
-- New hypotheses nr-pdhl-break and lunch-range-break: REJECTED.
-- No pitches, no recommendations. Files: STRATEGY_LAB/hunt-2026-12-16.md, hunt-2026-12-16/, hunt-2026-12-16-desk-lead-message.md. No change to engine, limits.json, active.json, strategies.py or runner. Paper only.
+## 2026-12-20 14:08 MST — Operational audit & spread execution hygiene (no strategy/limit changes)
+- **engine/spreads.py & engine/premium_shadow.py:** Added `quote_problems()` guard rejecting crossed (`bid > ask`), stale (`> 900s`), and inverted vertical quotes (`short_ask <= long_bid`, `short_bid < long_bid`, `short_ask < long_ask`) on both entry and mark/exit. Prevents Alpaca indicative-feed strike inversions (such as Dec 17 `20261217-0005`) from triggering false `0.00` take-profits.
+- **engine/reports.py & engine/spreads.py:** Added spread-aware `loss_review()` invoked automatically when any paper credit spread closes at a loss (`LOSS_REVIEWS/<date>_<id>.md` + `index.jsonl`).
+- **engine/desk_checks/skeptic_audit.py:** Counts spread entries/exits in SKEPTIC summaries and audits spread leg quote age, SIMULATED source, crossed/inverted vertical quotes, and exit-cost arithmetic.
+- **engine/sources.py & engine/cloud/ci_session.py:** Zero-padded fractional seconds in `_parse_iso_utc()`; `role=test` now probes SPY, QQQ, and IWM.
+- **Docs:** Updated stale `$500` / `$25` / "no short options" prose in `DESK_RULES/rules.md` and `analyst_rescore.py` docstring.
+- **Unchanged:** `premium-credit-spreads` active, `pm-break-retest` shadow, capital $2,000, daily hard max 5% = $100, universe SPY/QQQ/IWM 0DTE.
 
-- 2026-12-16 ~6:15 PM AZ | Desk Lead | Alpaca paper-data feed wired for the GitHub Actions runner (Renn approved Option B: "Wire Alpaca paper feed into GitHub Actions"). engine/sources.py: alpaca_keys() reads ~/trading-desk/.env when it exists (box unchanged), otherwise ALPACA_API_KEY / ALPACA_SECRET_KEY / ALPACA_PAPER_TRADE from the environment; still refuses ALPACA_PAPER_TRADE=false; keys never logged. .github/workflows/paper-session.yml passes the two repo secrets plus ALPACA_PAPER_TRADE="true" to the Session step only; .env refusal guard kept. engine/data.py logs a throttled warning (once per symbol per 15 min) to the runner log when Alpaca fails or returns empty and Yahoo is used. Startup log line names the option-chain source (runner + ci_session); role=test probe prints the chain source and quote age. Spread leg quotes already record source. No limits, freshness thresholds, live_trading_enabled, alpaca_paper_mirror, OWNER, KILL/PAUSE/STOP changed. Tests: new engine/tests/test_alpaca_env.py 26/26, test_rebuild 58/58, test_dec15_changes 46/46, selftest ALL PASS, test_spreads 40/41 (only failure is the after-hours SKEPTIC flatten-late check: exits stamped at the real clock 20:10 ET, unrelated). Secret values are NOT in the repo; Renn adds them in GitHub. Until then the runner keeps using Yahoo. Paper only.
+## 2026-12-20 ~2:45 PM AZ | Trading Desk | Safeguards (Renn approved Dec 20, 2026)
+- 2-tick take-profit confirmation for paper spreads (engine/spreads.py) and shadow spreads (engine/premium_shadow.py): TP needs 2 consecutive valid marks (`tp_confirm_hits`); valid mark above TP or any bad/stale/inverted/missing quote resets to 0. Stop (2x credit) and time flatten (1:50 PM AZ paper / 1:55 PM AZ shadow) remain immediate. Exit rule change only for TP timing; strategy status, limits, capital, universe unchanged.
+- CI auto-tests: .github/workflows/ci-tests.yml runs the 4 engine suites + selftest on code/rules pushes to main, Sunday 6:00 PM AZ, and manually.
+- Paper-to-Live Graduation Gate: DESK_RULES/graduation_gate.md.
+- Tests: test_alpaca_env 26/26, test_rebuild 58/58, test_dec15_changes 47/47, test_spreads 69/69, selftest ALL PASS.
