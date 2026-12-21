@@ -1311,3 +1311,14 @@
 2026-12-21 13:43:01 AZ entries check IWM 0DTE [last_hour]: 564 completed 1m bars, last 15:42 ET, age 1s, fresh signals 0
 2026-12-21 13:43:01 AZ entries check QQQ 0DTE [last_hour]: 680 completed 1m bars, last 15:42 ET, age 1s, fresh signals 0
 2026-12-21 13:43:01 AZ entries check SPY 0DTE [last_hour]: 672 completed 1m bars, last 15:42 ET, age 1s, fresh signals 0
+2026-12-21 13:44:00 AZ entries check IWM 0DTE [last_hour]: 565 completed 1m bars, last 15:43 ET, age 1s, fresh signals 0
+2026-12-21 13:44:00 AZ entries check QQQ 0DTE [last_hour]: 681 completed 1m bars, last 15:43 ET, age 1s, fresh signals 0
+2026-12-21 13:44:01 AZ entries check SPY 0DTE [last_hour]: 673 completed 1m bars, last 15:43 ET, age 1s, fresh signals 0
+2026-12-21 13:45:00 AZ PREMIUM-SHADOW SPY-call-credit-spread: credit 0.07 width 1.0 max loss $93.12 EV $-1.93 would_trade=False ['EV -1.93 <= 0'] (shadow, no order)
+2026-12-21 13:45:00 AZ PREMIUM-SHADOW QQQ-put-credit-spread: credit 0.06 width 1.0 max loss $94.12 EV $-0.83 would_trade=False ['EV -0.83 <= 0'] (shadow, no order)
+2026-12-21 13:45:00 AZ PREMIUM-SHADOW QQQ-call-credit-spread: credit 0.05 width 1.0 max loss $95.12 EV $-2.92 would_trade=False ['EV -2.92 <= 0'] (shadow, no order)
+2026-12-21 13:45:00 AZ PREMIUM-SHADOW QQQ-iron-condor: credit 0.11 width 1.0 max loss $89.24 EV $-9.13 would_trade=False ['EV -9.13 <= 0'] (shadow, no order)
+2026-12-21 13:45:01 AZ post-entry monitor: loop ok (entries closed, waiting for session end)
+2026-12-21 13:46:00 AZ post-entry monitor: loop ok (entries closed, waiting for session end)
+2026-12-21 13:47:00 AZ post-entry monitor: loop ok (entries closed, waiting for session end)
+2026-12-21 13:48:01 AZ post-entry monitor: loop ok (entries closed, waiting for session end)
