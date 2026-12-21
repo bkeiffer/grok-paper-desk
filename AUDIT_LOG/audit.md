@@ -90,3 +90,6 @@ Trading Desk (TDL safeguards, Renn approved all 4 on Dec 20, 2026): backup at en
 - New DESK_RULES/graduation_gate.md (Paper-to-Live Graduation Gate, 5 gates); referenced from DESK_RULES/rules.md and /workspace/shared/trading/status.md.
 - Repo bkeiffer/grok-paper-desk: new .github/workflows/ci-tests.yml (push to main on engine/**, DESK_RULES/**, STRATEGY_LAB active/results, PIPELINE/**, tools/**, the workflow itself; Sunday 6:00 PM AZ schedule; manual). Runs the 4 suites + selftest offline, read-only. .gitignore now allows the test files, desk_checks scripts, PIPELINE/validate.py + 6_done samples, tools/log_skip.py, DESK_RULES/graduation_gate.md.
 - Tests: test_alpaca_env 26/26, test_rebuild 58/58, test_dec15_changes 47/47, test_spreads 69/69, selftest ALL PASS.
+
+## 2026-12-21 07:04 MST / 09:04 ET
+ENGINE: Paper runner started (pid 2418, 2026-12-15-actions-owner).
