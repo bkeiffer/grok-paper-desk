@@ -111,10 +111,40 @@ def _fallback_warning(sym, why):
     except Exception:
         pass
 
+def _why(e):
+    return type(e).__name__ + (f" HTTP {e.code}" if getattr(e, "code", None) else "")
+
+def _tradier_fallback_warning(sym, why, nxt):
+    """Log (runner log + stderr) that the Tradier OPRA option chain failed and the next feed is used. Throttled per symbol
+    (shares the Alpaca throttle clock). Logs only the symbol and the error type/HTTP status, never the token or URLs."""
+    key = "tradier:" + sym
+    now = time.time()
+    if now - _FALLBACK_WARNED.get(key, 0) < FALLBACK_WARN_EVERY_S: return
+    _FALLBACK_WARNED[key] = now
+    t = now_az()
+    msg = f"WARNING option chain {sym}: Tradier OPRA failed ({why}); falling back to {nxt}"
+    logging.getLogger("engine.data").warning(msg)
+    try:
+        d = P("engine", "logs"); os.makedirs(d, exist_ok=True)
+        with open(os.path.join(d, f"runner-{t:%Y-%m-%d}.log"), "a") as f: f.write(f"{t:%Y-%m-%d %H:%M:%S} AZ {msg}\n")
+    except Exception:
+        pass
+
 def chain(sym, expiry):
-    """Option chain with bid/ask and age. Alpaca (real quote timestamps) when PAPER keys exist, else Yahoo."""
+    """Option chain with bid/ask and age. Feed priority (Dec 22, 2026):
+    Tradier OPRA (when TRADIER_ACCESS_TOKEN is configured) -> Alpaca indicative (when PAPER keys exist) -> Yahoo."""
     import sources
+    tsrc = sources.tradier_source() if hasattr(sources, "tradier_source") else None
     src = sources.option_source()
+    if tsrc:
+        why = None
+        try:
+            df = timed(tsrc.chain, sym, expiry, timeout=45, what=f"Tradier {sym} {expiry} chain")
+            if df is not None and len(df): return df
+            why = "empty chain"
+        except Exception as e:
+            why = _why(e)
+        _tradier_fallback_warning(sym, why, "Alpaca indicative" if src else "Yahoo Finance (option timestamps delayed ~15 min)")
     if src:
         why = None
         try:
@@ -122,7 +152,7 @@ def chain(sym, expiry):
             if df is not None and len(df): return df
             why = "empty chain"
         except Exception as e:
-            why = type(e).__name__ + (f" HTTP {e.code}" if getattr(e, "code", None) else "")
+            why = _why(e)
         _fallback_warning(sym, why)  # fall back to Yahoo below; the source column records which feed priced the fill
     try: return chain_yahoo(sym, expiry)
     except Exception: return None

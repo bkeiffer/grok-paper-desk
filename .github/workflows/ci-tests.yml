@@ -1,5 +1,5 @@
 # PAPER ONLY. Offline engine test suite for the paper desk (adopted Dec 20, 2026, Renn approved CI auto-tests).
-# Runs the 4 engine test suites in throwaway temp desks, plus desk_checks/selftest.py. No secrets, no network market data,
+# Runs the 5 engine test suites in throwaway temp desks, plus desk_checks/selftest.py. No secrets, no network market data,
 # no broker, never places orders. Read-only: contents: read, and it never commits.
 # Triggers: pushes to main that touch code/rules/tests (NOT the 5-minute ledger/heartbeat commits from paper-session.yml),
 # every Sunday 6:00 PM AZ (Mon 01:00 UTC), and manual runs.
@@ -52,7 +52,7 @@ jobs:
           mk() { T=$(mktemp -d); for d in DESK_RULES STRATEGY_LAB tools PIPELINE APPROVED; do [ -e "$d" ] && cp -r "$d" "$T/"; done
                  mkdir -p "$T"/AUDIT_LOG "$T"/PERFORMANCE "$T"/PAPER_LEDGER "$T"/LOSS_REVIEWS "$T"/SKIPPED_TRADES; echo "$T"; }
           fail=0
-          for t in test_alpaca_env test_dec15_changes test_spreads; do
+          for t in test_alpaca_env test_dec15_changes test_spreads test_tradier_feed; do
             T=$(mk); echo "=== $t"; python "engine/tests/$t.py" "$T" || fail=1; rm -rf "$T"
           done
           echo "=== test_rebuild"; python engine/tests/test_rebuild.py || fail=1

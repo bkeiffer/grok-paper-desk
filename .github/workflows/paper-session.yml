@@ -2,6 +2,8 @@
 # (commit state back, dispatch the PM job). Two jobs because a hosted job is capped at 6 h; see engine/cloud/ci_session.py.
 # Optional: paper-only Alpaca market-data secrets ALPACA_API_KEY / ALPACA_SECRET_KEY (read-only option quotes, indicative feed).
 # The local_ledger stays the book of record; no broker orders are sent, never real orders. Without the secrets the engine uses Yahoo.
+# Optional: TRADIER_ACCESS_TOKEN (read-only Tradier OPRA option quotes, used first when set; Dec 22, 2026). Without it the engine
+# stays on Alpaca indicative, then Yahoo.
 name: paper-session
 on:
   schedule:
@@ -52,4 +54,5 @@ jobs:
           ALPACA_API_KEY: ${{ secrets.ALPACA_API_KEY }}
           ALPACA_SECRET_KEY: ${{ secrets.ALPACA_SECRET_KEY }}
           ALPACA_PAPER_TRADE: "true"
+          TRADIER_ACCESS_TOKEN: ${{ secrets.TRADIER_ACCESS_TOKEN }}
         run: python engine/cloud/ci_session.py --role "$ROLE" --test-minutes "${{ github.event.inputs.test_minutes || '6' }}" ${{ github.event.inputs.extra_args }}

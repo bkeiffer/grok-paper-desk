@@ -145,6 +145,17 @@ check("iron condor TP closes all 4 legs together", len(out) == 1 and "take profi
 A["strategies"]["premium-credit-spreads"]["status"] = "shadow"; json.dump(A, open(ap, "w"))
 
 # ---- reconciliation: SKEPTIC, RISK guard, reports, stats
+# Test-clock fix (Dec 22, 2026): spread exits are stamped with the real wall clock (spreads.close_spread uses iso()), while the
+# simulated session is Dec 16 midday. Run after 1:55 PM AZ, SKEPTIC flagged those test exits as flatten-late. Re-stamp the temp
+# desk's test spread exits to the simulated exit time (13:01 ET) so the check does not depend on the hour the suite runs.
+_sim_exit = datetime(TODAY_ET.year, TODAY_ET.month, TODAY_ET.day, 13, 1, tzinfo=ET).astimezone(common.AZ).isoformat(timespec="seconds")
+for _fn, _key in (("spread_trades.jsonl", "exit_time"), ("spread_fills.jsonl", "time")):
+    _fp = os.path.join(root, "PAPER_LEDGER", _fn)
+    if os.path.exists(_fp):
+        _rows = [json.loads(l) for l in open(_fp) if l.strip()]
+        for _r in _rows:
+            if _fn == "spread_trades.jsonl" or _r.get("side") == "CLOSE": _r[_key] = _sim_exit
+        open(_fp, "w").write("".join(json.dumps(_r) + "\n" for _r in _rows))
 reports.status()
 r = subprocess.run([PY, os.path.join(REAL, "engine", "desk_checks", "skeptic_audit.py"), "--desk-root", root, "--date", TODAY_ET.isoformat(), "--no-kill"], capture_output=True, text=True)
 try: sk = json.loads(r.stdout)
