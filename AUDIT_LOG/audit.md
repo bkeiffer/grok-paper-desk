@@ -144,3 +144,9 @@ EXECUTOR (paper engine): PAPER SPREAD CLOSE 1 x SPY 2026-12-22 -725P/+724P at co
 
 ## 2026-12-22 08:45 MST / 10:45 ET
 EXECUTOR (paper engine): PAPER SPREAD OPEN 1 x SPY 2026-12-22 -724P/+723P (put-credit-spread) credit 0.16 (shorts at bid, longs at ask), width 1, max loss USD 84.12, max profit USD 15.88, breakevens [723.84], EV after costs USD 0.76. TP at cost 0.08, stop at cost 0.48, close by 1:50 PM AZ. Limits PASS. Position 20261222-0013.
+
+## 2026-12-22 08:55 MST / 10:55 ET
+EXECUTOR (paper engine): SPREAD TP confirm 1/2 20261222-0013 SPY 2026-12-22 -724P/+723P: cost 0.08 <= 50% of credit 0.16; not closed yet, needs 2 consecutive valid marks
+
+## 2026-12-22 08:56 MST / 10:56 ET
+EXECUTOR (paper engine): PAPER SPREAD CLOSE 1 x SPY 2026-12-22 -724P/+723P at cost 0.08 (shorts at ask, longs at bid; whole spread, no legging out). Reason: take profit: cost 0.08 <= 50% of credit 0.16 (confirmed on 2 consecutive valid marks). P&L USD +7.88 (0.09R of max loss USD 84.12). Position 20261222-0013.
