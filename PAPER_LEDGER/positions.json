@@ -1,1 +1,98 @@
-[]
+[
+  {
+    "id": "20261222-0012",
+    "asset_type": "spread",
+    "side": "CREDIT",
+    "strategy": "premium-credit-spreads",
+    "structure": "put-credit-spread",
+    "underlying": "SPY",
+    "symbol": "SPY 2026-12-22 -725P/+724P",
+    "expiry": "2026-12-22",
+    "legs": [
+      {
+        "side": "sell",
+        "right": "P",
+        "strike": 725.0,
+        "expiry": "2026-12-22",
+        "bid": 0.38,
+        "ask": 0.39,
+        "age_s": 0.642891,
+        "source": "Alpaca market data (data.alpaca.markets, indicative options feed / IEX stocks) (age = quote timestamp)"
+      },
+      {
+        "side": "buy",
+        "right": "P",
+        "strike": 724.0,
+        "expiry": "2026-12-22",
+        "bid": 0.19,
+        "ask": 0.2,
+        "age_s": 0.585686,
+        "source": "Alpaca market data (data.alpaca.markets, indicative options feed / IEX stocks) (age = quote timestamp)"
+      }
+    ],
+    "qty": 1,
+    "credit": 0.18,
+    "width": 1.0,
+    "max_loss_usd": 82.12,
+    "risk_usd": 82.12,
+    "max_profit_usd": 17.88,
+    "breakevens": [
+      724.82
+    ],
+    "tp_cost": 0.09,
+    "stop_cost": 0.54,
+    "tp_confirm_hits": 0,
+    "entry_time": "2026-12-22T08:30:03-07:00",
+    "entry_close_cost": 0.2,
+    "last_close_cost": 0.2,
+    "last_mark_time": "2026-12-22T08:34:00-07:00",
+    "fees_paid": 0.06,
+    "equity_at_entry": 2109.8,
+    "limits_check": "PASS",
+    "checklist": {
+      "credit": 0.18,
+      "width": 1.0,
+      "max_profit_usd": 17.88,
+      "max_loss_usd": 82.12,
+      "take_profit_at_pct_of_credit": 50,
+      "stop_at_loss_x_credit": 2,
+      "close_by": "1:55 PM AZ",
+      "breakevens": [
+        724.82
+      ],
+      "ev_after_costs_usd": 0.71
+    },
+    "expected_move": 3.31,
+    "spot_at_entry": 728.59,
+    "expected_move_note": [
+      "short P 725.0 is 3.59 from spot, outside the expected move 3.31"
+    ],
+    "p_win_est": 0.863,
+    "ev_after_costs_usd": 0.71,
+    "assignment_risk_note": "American-style legs: a short leg that goes ITM can be assigned early (paper: risk note only). The long wing caps the loss; the desk closes the whole spread by 1:50 PM AZ.",
+    "window": "midday",
+    "test": false,
+    "last_mark_legs": [
+      {
+        "side": "sell",
+        "right": "P",
+        "strike": 725.0,
+        "expiry": "2026-12-22",
+        "bid": 0.4,
+        "ask": 0.41,
+        "age_s": 0.082437,
+        "source": "Alpaca market data (data.alpaca.markets, indicative options feed / IEX stocks) (age = quote timestamp)"
+      },
+      {
+        "side": "buy",
+        "right": "P",
+        "strike": 724.0,
+        "expiry": "2026-12-22",
+        "bid": 0.21,
+        "ask": 0.22,
+        "age_s": 0.897466,
+        "source": "Alpaca market data (data.alpaca.markets, indicative options feed / IEX stocks) (age = quote timestamp)"
+      }
+    ]
+  }
+]
