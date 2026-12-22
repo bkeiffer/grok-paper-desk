@@ -1,10 +1,10 @@
 # Grok Trading Desk: $200 to $10k paper challenge, performance report
-Generated Mon Dec 21, 2026 02:05 PM AZ. Paper only; local ledger; real money disabled.
+Generated Tue Dec 22, 2026 02:05 PM AZ. Paper only; local ledger; real money disabled.
 
-**Equity $2,095.92** (start $2,000.00, return +4.8%). Goal $10,000: 21.0% of the way. Busted: no. Kill switch: off. Max drawdown (daily closes): 4.9%.
+**Equity $2,211.60** (start $2,000.00, return +10.6%). Goal $10,000: 22.1% of the way. Busted: no. Kill switch: off. Max drawdown (daily closes): 4.9%.
 
 ## Overall
-Trades 10, win rate 90%, avg win $10.66, avg loss $-24.48, expectancy $+7.14/trade, avg +0.01R, net P&L $+71.44.
+Trades 21, win rate 95%, avg win $10.58, avg loss $-24.48, expectancy $+8.91/trade, avg +0.07R, net P&L $+187.12.
 
 ## Equity curve (end of day)
 | Date | Equity |
@@ -21,18 +21,19 @@ Trades 10, win rate 90%, avg win $10.66, avg loss $-24.48, expectancy $+7.14/tra
 | 2026-12-17 | $2,044.52 |
 | 2026-12-18 | $2,072.16 |
 | 2026-12-21 | $2,095.92 |
+| 2026-12-22 | $2,211.60 |
 
 ## Per strategy
 | Strategy | Trades | Win rate | Avg R | Avg win | Avg loss | Expectancy | P&L |
 |---|---|---|---|---|---|---|---|
 | pm-break-retest | 1 | 0% | -1.00 | $0.00 | $-24.48 | $-24.48 | $-24.48 |
-| premium-credit-spreads | 9 | 100% | +0.13 | $10.66 | $0.00 | $+10.66 | $+95.92 |
+| premium-credit-spreads | 20 | 100% | +0.12 | $10.58 | $0.00 | $+10.58 | $+211.60 |
 
 
 ## Midday trades by filter
 | Strategy | Trades | Win rate | Avg R | Avg win | Avg loss | Expectancy | P&L |
 |---|---|---|---|---|---|---|---|
-|  | 9 | 100% | +0.13 | $10.66 | $0.00 | $+10.66 | $+95.92 |
+|  | 20 | 100% | +0.12 | $10.58 | $0.00 | $+10.58 | $+211.60 |
 
 
 ## Active strategies

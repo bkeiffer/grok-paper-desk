@@ -1,8 +1,10 @@
 {
  "role": "pm",
  "run_id": "51120261654-1",
- "status": "running",
- "updated": "2026-12-22T14:04:02-07:00",
+ "status": "done",
+ "updated": "2026-12-22T14:05:05-07:00",
  "job_started": "2026-12-22T10:15:31-07:00",
- "runner_started": "2026-12-22T10:51:06-07:00"
+ "runner_started": "2026-12-22T10:51:06-07:00",
+ "reason": "daily reports done",
+ "am_last_loop_started": "2026-12-22T10:51:00-07:00"
 }
