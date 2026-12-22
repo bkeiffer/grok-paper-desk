@@ -1112,3 +1112,18 @@
 2026-12-22 12:37:01 AZ entries check IWM 0DTE [midday]: 475 completed 1m bars, last 14:36 ET, age 1s, fresh signals 0
 2026-12-22 12:37:01 AZ entries check QQQ 0DTE [midday]: 627 completed 1m bars, last 14:36 ET, age 1s, fresh signals 0
 2026-12-22 12:37:01 AZ entries check SPY 0DTE [midday]: 593 completed 1m bars, last 14:36 ET, age 1s, fresh signals 0
+2026-12-22 12:38:00 AZ entries check IWM 0DTE [midday]: 476 completed 1m bars, last 14:37 ET, age 1s, fresh signals 0
+2026-12-22 12:38:01 AZ entries check QQQ 0DTE [midday]: 628 completed 1m bars, last 14:37 ET, age 1s, fresh signals 0
+2026-12-22 12:38:01 AZ entries check SPY 0DTE [midday]: 594 completed 1m bars, last 14:37 ET, age 1s, fresh signals 0
+2026-12-22 12:39:00 AZ entries check IWM 0DTE [midday]: 477 completed 1m bars, last 14:38 ET, age 1s, fresh signals 0
+2026-12-22 12:39:00 AZ entries check QQQ 0DTE [midday]: 629 completed 1m bars, last 14:38 ET, age 1s, fresh signals 0
+2026-12-22 12:39:01 AZ entries check SPY 0DTE [midday]: 595 completed 1m bars, last 14:38 ET, age 1s, fresh signals 0
+2026-12-22 12:40:00 AZ entries check IWM 0DTE [midday]: 478 completed 1m bars, last 14:39 ET, age 0s, fresh signals 0
+2026-12-22 12:40:00 AZ entries check QQQ 0DTE [midday]: 630 completed 1m bars, last 14:39 ET, age 1s, fresh signals 0
+2026-12-22 12:40:00 AZ entries check SPY 0DTE [midday]: 596 completed 1m bars, last 14:39 ET, age 1s, fresh signals 0
+2026-12-22 12:41:00 AZ entries check IWM 0DTE [midday]: 479 completed 1m bars, last 14:40 ET, age 0s, fresh signals 0
+2026-12-22 12:41:00 AZ entries check QQQ 0DTE [midday]: 631 completed 1m bars, last 14:40 ET, age 0s, fresh signals 0
+2026-12-22 12:41:00 AZ entries check SPY 0DTE [midday]: 597 completed 1m bars, last 14:40 ET, age 1s, fresh signals 0
+2026-12-22 12:42:01 AZ entries check IWM 0DTE [midday]: 480 completed 1m bars, last 14:41 ET, age 1s, fresh signals 0
+2026-12-22 12:42:01 AZ entries check QQQ 0DTE [midday]: 632 completed 1m bars, last 14:41 ET, age 1s, fresh signals 0
+2026-12-22 12:42:01 AZ entries check SPY 0DTE [midday]: 598 completed 1m bars, last 14:41 ET, age 1s, fresh signals 1 vwap-ema-trend-C
