@@ -219,3 +219,6 @@ EXECUTOR (paper engine): PAPER SPREAD OPEN 1 x SPY 2026-12-22 -729C/+730C (call-
 
 ## 2026-12-22 12:32 MST / 14:32 ET
 EXECUTOR (paper engine): SPREAD TP confirm 1/2 20261222-0020 SPY 2026-12-22 -729C/+730C: cost 0.01 <= 50% of credit 0.13; not closed yet, needs 2 consecutive valid marks
+
+## 2026-12-22 12:37 MST / 14:37 ET
+EXECUTOR (paper engine): SPREAD TP confirm 1/2 20261222-0020 SPY 2026-12-22 -729C/+730C: cost 0.03 <= 50% of credit 0.13; not closed yet, needs 2 consecutive valid marks
