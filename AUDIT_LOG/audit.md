@@ -204,3 +204,6 @@ EXECUTOR (paper engine): PAPER SPREAD OPEN 1 x QQQ 2026-12-22 -662P/+661P (put-c
 
 ## 2026-12-22 10:51 MST / 12:51 ET
 ENGINE: Paper runner started (pid 7183, 2026-12-15-actions-owner).
+
+## 2026-12-22 11:07 MST / 13:07 ET
+EXECUTOR (paper engine): SPREAD TP confirm 1/2 20261222-0019 QQQ 2026-12-22 -662P/+661P: cost 0.05 <= 50% of credit 0.15; not closed yet, needs 2 consecutive valid marks
