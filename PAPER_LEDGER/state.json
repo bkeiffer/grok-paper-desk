@@ -45,11 +45,11 @@
       ],
       "tp_cost": 0.07,
       "stop_cost": 0.42,
-      "tp_confirm_hits": 0,
+      "tp_confirm_hits": 1,
       "entry_time": "2026-12-22T10:15:02-07:00",
       "entry_close_cost": 0.16,
-      "last_close_cost": 0.16,
-      "last_mark_time": "2026-12-22T10:15:02-07:00",
+      "last_close_cost": 0.04,
+      "last_mark_time": "2026-12-22T10:20:01-07:00",
       "fees_paid": 0.06,
       "equity_at_entry": 2161.2,
       "limits_check": "PASS",
@@ -75,7 +75,29 @@
       "ev_after_costs_usd": 0.82,
       "assignment_risk_note": "American-style legs: a short leg that goes ITM can be assigned early (paper: risk note only). The long wing caps the loss; the desk closes the whole spread by 1:50 PM AZ.",
       "window": "midday",
-      "test": false
+      "test": false,
+      "last_mark_legs": [
+        {
+          "side": "sell",
+          "right": "P",
+          "strike": 723.0,
+          "expiry": "2026-12-22",
+          "bid": 0.26,
+          "ask": 0.27,
+          "age_s": -0.355328,
+          "source": "Alpaca market data (data.alpaca.markets, indicative options feed / IEX stocks) (age = quote timestamp)"
+        },
+        {
+          "side": "buy",
+          "right": "P",
+          "strike": 722.0,
+          "expiry": "2026-12-22",
+          "bid": 0.23,
+          "ask": 0.24,
+          "age_s": 0.176834,
+          "source": "Alpaca market data (data.alpaca.markets, indicative options feed / IEX stocks) (age = quote timestamp)"
+        }
+      ]
     }
   ],
   "realized_total": 136.72,
