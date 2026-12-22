@@ -186,3 +186,6 @@ EXECUTOR (paper engine): SPREAD TP confirm 1/2 20261222-0017 SPY 2026-12-22 -723
 
 ## 2026-12-22 10:20 MST / 12:20 ET
 EXECUTOR (paper engine): SPREAD TP confirm 1/2 20261222-0017 SPY 2026-12-22 -723P/+722P: cost 0.04 <= 50% of credit 0.14; not closed yet, needs 2 consecutive valid marks
+
+## 2026-12-22 10:21 MST / 12:21 ET
+EXECUTOR (paper engine): PAPER SPREAD CLOSE 1 x SPY 2026-12-22 -723P/+722P at cost 0.03 (shorts at ask, longs at bid; whole spread, no legging out). Reason: take profit: cost 0.03 <= 50% of credit 0.14 (confirmed on 2 consecutive valid marks). P&L USD +10.88 (0.13R of max loss USD 86.12). Position 20261222-0017.
