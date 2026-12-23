@@ -720,3 +720,7 @@
 2026-12-23 10:50:01 AZ entries check IWM 0DTE [midday]: 355 completed 1m bars, last 12:49 ET, age 1s, fresh signals 0
 2026-12-23 10:50:01 AZ entries check QQQ 0DTE [midday]: 478 completed 1m bars, last 12:49 ET, age 1s, fresh signals 1 key-level-retest-C
 2026-12-23 10:50:01 AZ entries check SPY 0DTE [midday]: 461 completed 1m bars, last 12:49 ET, age 1s, fresh signals 0
+2026-12-23 10:51:01 AZ entries check IWM 0DTE [midday]: 356 completed 1m bars, last 12:50 ET, age 1s, fresh signals 0
+2026-12-23 10:51:01 AZ entries check QQQ 0DTE [midday]: 479 completed 1m bars, last 12:50 ET, age 2s, fresh signals 1 key-level-retest-C
+2026-12-23 10:51:01 AZ entries check SPY 0DTE [midday]: 462 completed 1m bars, last 12:50 ET, age 2s, fresh signals 0
+2026-12-23 10:51:04 AZ cloud stop file found (actions job handoff/end); exiting
