@@ -1266,3 +1266,22 @@
 2026-12-23 13:28:00 AZ entries check IWM 0DTE [last_hour]: 513 completed 1m bars, last 15:27 ET, age 1s, fresh signals 0
 2026-12-23 13:28:01 AZ entries check QQQ 0DTE [last_hour]: 636 completed 1m bars, last 15:27 ET, age 1s, fresh signals 0
 2026-12-23 13:28:01 AZ entries check SPY 0DTE [last_hour]: 619 completed 1m bars, last 15:27 ET, age 1s, fresh signals 0
+2026-12-23 13:29:01 AZ entries check IWM 0DTE [last_hour]: 514 completed 1m bars, last 15:28 ET, age 1s, fresh signals 0
+2026-12-23 13:29:01 AZ entries check QQQ 0DTE [last_hour]: 637 completed 1m bars, last 15:28 ET, age 1s, fresh signals 0
+2026-12-23 13:29:01 AZ entries check SPY 0DTE [last_hour]: 620 completed 1m bars, last 15:28 ET, age 1s, fresh signals 0
+2026-12-23 13:30:00 AZ entries check IWM 0DTE [last_hour]: 515 completed 1m bars, last 15:29 ET, age 1s, fresh signals 0
+2026-12-23 13:30:00 AZ entries check QQQ 0DTE [last_hour]: 638 completed 1m bars, last 15:29 ET, age 1s, fresh signals 0
+2026-12-23 13:30:01 AZ entries check SPY 0DTE [last_hour]: 621 completed 1m bars, last 15:29 ET, age 1s, fresh signals 0
+2026-12-23 13:30:01 AZ PREMIUM-SHADOW SPY-call-credit-spread: credit 0.07 width 1.0 max loss $93.12 EV $-2.28 would_trade=False ['EV -2.28 <= 0'] (shadow, no order)
+2026-12-23 13:30:01 AZ PREMIUM-SHADOW QQQ-put-credit-spread: credit 0.04 width 1.0 max loss $96.12 EV $-1.54 would_trade=False ['EV -1.54 <= 0'] (shadow, no order)
+2026-12-23 13:30:01 AZ PREMIUM-SHADOW QQQ-call-credit-spread: credit 0.05 width 1.0 max loss $95.12 EV $-1.53 would_trade=False ['EV -1.53 <= 0'] (shadow, no order)
+2026-12-23 13:30:01 AZ PREMIUM-SHADOW QQQ-iron-condor: credit 0.09 width 1.0 max loss $91.24 EV $-6.38 would_trade=False ['EV -6.38 <= 0'] (shadow, no order)
+2026-12-23 13:31:00 AZ entries check IWM 0DTE [last_hour]: 516 completed 1m bars, last 15:30 ET, age 0s, fresh signals 0
+2026-12-23 13:31:00 AZ entries check QQQ 0DTE [last_hour]: 639 completed 1m bars, last 15:30 ET, age 1s, fresh signals 0
+2026-12-23 13:31:00 AZ entries check SPY 0DTE [last_hour]: 622 completed 1m bars, last 15:30 ET, age 1s, fresh signals 0
+2026-12-23 13:32:00 AZ entries check IWM 0DTE [last_hour]: 517 completed 1m bars, last 15:31 ET, age 0s, fresh signals 0
+2026-12-23 13:32:00 AZ entries check QQQ 0DTE [last_hour]: 640 completed 1m bars, last 15:31 ET, age 0s, fresh signals 0
+2026-12-23 13:32:00 AZ entries check SPY 0DTE [last_hour]: 623 completed 1m bars, last 15:31 ET, age 1s, fresh signals 0
+2026-12-23 13:33:01 AZ entries check IWM 0DTE [last_hour]: 518 completed 1m bars, last 15:32 ET, age 1s, fresh signals 0
+2026-12-23 13:33:01 AZ entries check QQQ 0DTE [last_hour]: 641 completed 1m bars, last 15:32 ET, age 1s, fresh signals 0
+2026-12-23 13:33:01 AZ entries check SPY 0DTE [last_hour]: 624 completed 1m bars, last 15:32 ET, age 1s, fresh signals 0
