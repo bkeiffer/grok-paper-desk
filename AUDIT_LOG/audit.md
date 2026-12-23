@@ -246,3 +246,9 @@ EXECUTOR (paper engine): PAPER SPREAD OPEN 1 x QQQ 2026-12-23 -676C/+677C (call-
 
 ## 2026-12-23 08:48 MST / 10:48 ET
 EXECUTOR (paper engine): SPREAD TP confirm 1/2 20261223-0022 QQQ 2026-12-23 -676C/+677C: cost 0.05 <= 50% of credit 0.14; not closed yet, needs 2 consecutive valid marks
+
+## 2026-12-23 08:50 MST / 10:50 ET
+EXECUTOR (paper engine): SPREAD TP confirm 1/2 20261223-0022 QQQ 2026-12-23 -676C/+677C: cost 0.06 <= 50% of credit 0.14; not closed yet, needs 2 consecutive valid marks
+
+## 2026-12-23 08:52 MST / 10:52 ET
+EXECUTOR (paper engine): SPREAD TP confirm 1/2 20261223-0022 QQQ 2026-12-23 -676C/+677C: cost 0.07 <= 50% of credit 0.14; not closed yet, needs 2 consecutive valid marks
