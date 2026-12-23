@@ -1,110 +1,13 @@
 {
   "profile": "challenge_200",
   "starting_equity": 2000.0,
-  "cash": 2266.06,
-  "positions": [
-    {
-      "id": "20261223-0026",
-      "asset_type": "spread",
-      "side": "CREDIT",
-      "strategy": "premium-credit-spreads",
-      "structure": "put-credit-spread",
-      "underlying": "QQQ",
-      "symbol": "QQQ 2026-12-23 -671P/+670P",
-      "expiry": "2026-12-23",
-      "legs": [
-        {
-          "side": "sell",
-          "right": "P",
-          "strike": 671.0,
-          "expiry": "2026-12-23",
-          "bid": 0.21,
-          "ask": 0.22,
-          "age_s": 0.717593,
-          "source": "Alpaca market data (data.alpaca.markets, indicative options feed / IEX stocks) (age = quote timestamp)"
-        },
-        {
-          "side": "buy",
-          "right": "P",
-          "strike": 670.0,
-          "expiry": "2026-12-23",
-          "bid": 0.04,
-          "ask": 0.05,
-          "age_s": 0.373042,
-          "source": "Alpaca market data (data.alpaca.markets, indicative options feed / IEX stocks) (age = quote timestamp)"
-        }
-      ],
-      "qty": 1,
-      "credit": 0.16,
-      "width": 1.0,
-      "max_loss_usd": 84.12,
-      "risk_usd": 84.12,
-      "max_profit_usd": 15.88,
-      "breakevens": [
-        670.84
-      ],
-      "tp_cost": 0.08,
-      "stop_cost": 0.48,
-      "tp_confirm_hits": 0,
-      "entry_time": "2026-12-23T11:00:01-07:00",
-      "entry_close_cost": 0.18,
-      "last_close_cost": 0.17,
-      "last_mark_time": "2026-12-23T11:01:00-07:00",
-      "fees_paid": 0.06,
-      "equity_at_entry": 2250.12,
-      "limits_check": "PASS",
-      "checklist": {
-        "credit": 0.16,
-        "width": 1.0,
-        "max_profit_usd": 15.88,
-        "max_loss_usd": 84.12,
-        "take_profit_at_pct_of_credit": 50,
-        "stop_at_loss_x_credit": 2,
-        "close_by": "1:55 PM AZ",
-        "breakevens": [
-          670.84
-        ],
-        "ev_after_costs_usd": 1.04
-      },
-      "expected_move": 2.29,
-      "spot_at_entry": 673.67,
-      "expected_move_note": [
-        "short P 671.0 is 2.67 from spot, outside the expected move 2.29"
-      ],
-      "p_win_est": 0.879,
-      "ev_after_costs_usd": 1.04,
-      "assignment_risk_note": "American-style legs: a short leg that goes ITM can be assigned early (paper: risk note only). The long wing caps the loss; the desk closes the whole spread by 1:50 PM AZ.",
-      "window": "midday",
-      "test": false,
-      "last_mark_legs": [
-        {
-          "side": "sell",
-          "right": "P",
-          "strike": 671.0,
-          "expiry": "2026-12-23",
-          "bid": 0.22,
-          "ask": 0.23,
-          "age_s": 0.670959,
-          "source": "Alpaca market data (data.alpaca.markets, indicative options feed / IEX stocks) (age = quote timestamp)"
-        },
-        {
-          "side": "buy",
-          "right": "P",
-          "strike": 670.0,
-          "expiry": "2026-12-23",
-          "bid": 0.06,
-          "ask": 0.07,
-          "age_s": 0.578913,
-          "source": "Alpaca market data (data.alpaca.markets, indicative options feed / IEX stocks) (age = quote timestamp)"
-        }
-      ]
-    }
-  ],
-  "realized_total": 225.64,
+  "cash": 2260.0,
+  "positions": [],
+  "realized_total": 235.52,
   "day": {
     "date": "2026-12-23",
     "start_equity": 2211.6,
-    "realized": 38.52,
+    "realized": 48.4,
     "trades": 5
   },
   "kill": {
