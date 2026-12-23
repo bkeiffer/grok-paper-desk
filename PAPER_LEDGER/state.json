@@ -1,21 +1,21 @@
 {
   "profile": "challenge_200",
   "starting_equity": 2000.0,
-  "cash": 2219.48,
+  "cash": 2228.36,
   "positions": [],
-  "realized_total": 195.0,
+  "realized_total": 203.88,
   "day": {
     "date": "2026-12-23",
     "start_equity": 2211.6,
-    "realized": 7.88,
-    "trades": 1
+    "realized": 16.76,
+    "trades": 2
   },
   "kill": {
     "active": false
   },
   "busted": false,
   "goal_reached": false,
-  "seq": 22,
+  "seq": 23,
   "created": "2026-12-04T23:42:53-07:00",
   "note": "fresh ledger after test-dry-run",
   "broker": "local_ledger (Alpaca paper not connected: no PAPER keys supplied)",
