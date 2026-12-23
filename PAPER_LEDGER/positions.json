@@ -1,1 +1,76 @@
-[]
+[
+  {
+    "id": "20261223-0025",
+    "asset_type": "spread",
+    "side": "CREDIT",
+    "strategy": "premium-credit-spreads",
+    "structure": "call-credit-spread",
+    "underlying": "QQQ",
+    "symbol": "QQQ 2026-12-23 -677C/+678C",
+    "expiry": "2026-12-23",
+    "legs": [
+      {
+        "side": "sell",
+        "right": "C",
+        "strike": 677.0,
+        "expiry": "2026-12-23",
+        "bid": 0.25,
+        "ask": 0.26,
+        "age_s": 0.322247,
+        "source": "Alpaca market data (data.alpaca.markets, indicative options feed / IEX stocks) (age = quote timestamp)"
+      },
+      {
+        "side": "buy",
+        "right": "C",
+        "strike": 678.0,
+        "expiry": "2026-12-23",
+        "bid": 0.09,
+        "ask": 0.1,
+        "age_s": 0.26316,
+        "source": "Alpaca market data (data.alpaca.markets, indicative options feed / IEX stocks) (age = quote timestamp)"
+      }
+    ],
+    "qty": 1,
+    "credit": 0.15,
+    "width": 1.0,
+    "max_loss_usd": 85.12,
+    "risk_usd": 85.12,
+    "max_profit_usd": 14.88,
+    "breakevens": [
+      677.15
+    ],
+    "tp_cost": 0.07,
+    "stop_cost": 0.45,
+    "tp_confirm_hits": 0,
+    "entry_time": "2026-12-23T10:45:03-07:00",
+    "entry_close_cost": 0.17,
+    "last_close_cost": 0.17,
+    "last_mark_time": "2026-12-23T10:45:03-07:00",
+    "fees_paid": 0.06,
+    "equity_at_entry": 2237.24,
+    "limits_check": "PASS",
+    "checklist": {
+      "credit": 0.15,
+      "width": 1.0,
+      "max_profit_usd": 14.88,
+      "max_loss_usd": 85.12,
+      "take_profit_at_pct_of_credit": 50,
+      "stop_at_loss_x_credit": 2,
+      "close_by": "1:55 PM AZ",
+      "breakevens": [
+        677.15
+      ],
+      "ev_after_costs_usd": 0.92
+    },
+    "expected_move": 2.44,
+    "spot_at_entry": 674.11,
+    "expected_move_note": [
+      "short C 677.0 is 2.89 from spot, outside the expected move 2.44"
+    ],
+    "p_win_est": 0.881,
+    "ev_after_costs_usd": 0.92,
+    "assignment_risk_note": "American-style legs: a short leg that goes ITM can be assigned early (paper: risk note only). The long wing caps the loss; the desk closes the whole spread by 1:50 PM AZ.",
+    "window": "midday",
+    "test": false
+  }
+]
