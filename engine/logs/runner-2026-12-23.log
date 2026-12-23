@@ -1,2 +1,21 @@
 2026-12-23 06:51:18 AZ runner start (pid 2437, version 2026-12-15-actions-owner, host actions)
 2026-12-23 06:51:18 AZ option chain source: Alpaca market data (indicative)
+2026-12-23 07:30:19 AZ SKIP stale-IWM: IWM 1m bars STALE during first_hour window: last completed bar 09:25 ET is 259s old > 120s, entries not evaluated (ok)
+2026-12-23 07:30:19 AZ entries check QQQ 0DTE [first_hour]: 278 completed 1m bars, last 09:29 ET, age 20s, fresh signals 0
+2026-12-23 07:30:20 AZ entries check SPY 0DTE [first_hour]: 275 completed 1m bars, last 09:29 ET, age 20s, fresh signals 0
+2026-12-23 07:30:20 AZ PREMIUM-SHADOW SPY-put-credit-spread: credit 0.11 width 1.0 max loss $89.12 EV $-1.72 would_trade=False ['EV -1.72 <= 0'] (shadow, no order)
+2026-12-23 07:30:20 AZ PREMIUM-SHADOW SPY-call-credit-spread: credit 0.08 width 1.0 max loss $92.12 EV $-2.44 would_trade=False ['EV -2.44 <= 0'] (shadow, no order)
+2026-12-23 07:30:20 AZ PREMIUM-SHADOW SPY-iron-condor: credit 0.19 width 1.0 max loss $81.24 EV $-11.7 would_trade=False ['EV -11.70 <= 0'] (shadow, no order)
+2026-12-23 07:30:21 AZ PREMIUM-SHADOW QQQ-put-credit-spread: credit 0.18 width 1.0 max loss $82.12 EV $0.35 would_trade=True [] (shadow, no order)
+2026-12-23 07:30:21 AZ PREMIUM-SHADOW QQQ-call-credit-spread: credit 0.05 width 1.0 max loss $95.12 EV $-1.61 would_trade=False ['EV -1.61 <= 0'] (shadow, no order)
+2026-12-23 07:30:21 AZ PREMIUM-SHADOW QQQ-iron-condor: credit 0.23 width 1.0 max loss $77.24 EV $-10.22 would_trade=False ['EV -10.22 <= 0'] (shadow, no order)
+2026-12-23 07:30:22 AZ PREMIUM-SHADOW IWM-put-credit-spread: credit 0.15 width 1.0 max loss $85.12 EV $-4.35 would_trade=False ['EV -4.35 <= 0'] (shadow, no order)
+2026-12-23 07:30:22 AZ PREMIUM-SHADOW IWM-call-credit-spread: credit 0.06 width 1.0 max loss $94.12 EV $-3.3 would_trade=False ['EV -3.30 <= 0'] (shadow, no order)
+2026-12-23 07:30:22 AZ PREMIUM-SHADOW IWM-iron-condor: credit 0.21 width 1.0 max loss $79.24 EV $-14.97 would_trade=False ['EV -14.97 <= 0'] (shadow, no order)
+2026-12-23 07:30:22 AZ SPREAD no entry: QQQ-put-credit-spread: outside spread entry window 10:00-15:00 ET
+2026-12-23 07:31:00 AZ SKIP stale-IWM: IWM 1m bars STALE during first_hour window: last completed bar 09:25 ET is 300s old > 120s, entries not evaluated (ok)
+2026-12-23 07:31:00 AZ entries check QQQ 0DTE [first_hour]: 279 completed 1m bars, last 09:30 ET, age 0s, fresh signals 0
+2026-12-23 07:31:00 AZ entries check SPY 0DTE [first_hour]: 275 completed 1m bars, last 09:29 ET, age 61s, fresh signals 0
+2026-12-23 07:32:00 AZ entries check IWM 0DTE [first_hour]: 161 completed 1m bars, last 09:31 ET, age 1s, fresh signals 0
+2026-12-23 07:32:01 AZ entries check QQQ 0DTE [first_hour]: 280 completed 1m bars, last 09:31 ET, age 1s, fresh signals 0
+2026-12-23 07:32:01 AZ entries check SPY 0DTE [first_hour]: 277 completed 1m bars, last 09:31 ET, age 1s, fresh signals 0
