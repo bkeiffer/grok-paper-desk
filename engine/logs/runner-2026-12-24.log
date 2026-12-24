@@ -37,3 +37,19 @@
 2026-12-24 07:37:00 AZ entries check IWM 0DTE [first_hour]: 132 completed 1m bars, last 09:36 ET, age 0s, fresh signals 0
 2026-12-24 07:37:00 AZ entries check QQQ 0DTE [first_hour]: 290 completed 1m bars, last 09:36 ET, age 0s, fresh signals 0
 2026-12-24 07:37:00 AZ entries check SPY 0DTE [first_hour]: 286 completed 1m bars, last 09:36 ET, age 0s, fresh signals 0
+2026-12-24 07:38:00 AZ entries check IWM 0DTE [first_hour]: 133 completed 1m bars, last 09:37 ET, age 1s, fresh signals 0
+2026-12-24 07:38:00 AZ entries check QQQ 0DTE [first_hour]: 291 completed 1m bars, last 09:37 ET, age 1s, fresh signals 0
+2026-12-24 07:38:00 AZ entries check SPY 0DTE [first_hour]: 287 completed 1m bars, last 09:37 ET, age 1s, fresh signals 0
+2026-12-24 07:39:00 AZ entries check IWM 0DTE [first_hour]: 134 completed 1m bars, last 09:38 ET, age 0s, fresh signals 0
+2026-12-24 07:39:00 AZ entries check QQQ 0DTE [first_hour]: 292 completed 1m bars, last 09:38 ET, age 0s, fresh signals 0
+2026-12-24 07:39:00 AZ entries check SPY 0DTE [first_hour]: 288 completed 1m bars, last 09:38 ET, age 0s, fresh signals 0
+2026-12-24 07:40:00 AZ entries check IWM 0DTE [first_hour]: 135 completed 1m bars, last 09:39 ET, age 1s, fresh signals 0
+2026-12-24 07:40:00 AZ entries check QQQ 0DTE [first_hour]: 293 completed 1m bars, last 09:39 ET, age 1s, fresh signals 0
+2026-12-24 07:40:00 AZ entries check SPY 0DTE [first_hour]: 289 completed 1m bars, last 09:39 ET, age 1s, fresh signals 0
+2026-12-24 07:41:00 AZ entries check IWM 0DTE [first_hour]: 136 completed 1m bars, last 09:40 ET, age 0s, fresh signals 0
+2026-12-24 07:41:00 AZ entries check QQQ 0DTE [first_hour]: 294 completed 1m bars, last 09:40 ET, age 0s, fresh signals 0
+2026-12-24 07:41:00 AZ entries check SPY 0DTE [first_hour]: 290 completed 1m bars, last 09:40 ET, age 1s, fresh signals 0
+2026-12-24 07:42:00 AZ entries check IWM 0DTE [first_hour]: 137 completed 1m bars, last 09:41 ET, age 1s, fresh signals 1 pm-break-retest-C
+2026-12-24 07:42:00 AZ SHADOW pm-break-retest-C-202612240941-IWM: pm-break-retest-C spot 268.31 [first_hour] NO order placed (shadow mode); would have bought 12 x IWM261224C00268000 at ask $0.46
+2026-12-24 07:42:00 AZ entries check QQQ 0DTE [first_hour]: 295 completed 1m bars, last 09:41 ET, age 1s, fresh signals 0
+2026-12-24 07:42:01 AZ entries check SPY 0DTE [first_hour]: 291 completed 1m bars, last 09:41 ET, age 1s, fresh signals 0
