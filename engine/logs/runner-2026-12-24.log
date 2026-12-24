@@ -73,3 +73,18 @@
 2026-12-24 07:47:00 AZ entries check IWM 0DTE [first_hour]: 132 completed 1m bars, last 09:46 ET, age 0s, fresh signals 0
 2026-12-24 07:47:00 AZ entries check QQQ 0DTE [first_hour]: 300 completed 1m bars, last 09:46 ET, age 0s, fresh signals 0
 2026-12-24 07:47:00 AZ entries check SPY 0DTE [first_hour]: 282 completed 1m bars, last 09:46 ET, age 0s, fresh signals 0
+2026-12-24 07:48:00 AZ entries check IWM 0DTE [first_hour]: 133 completed 1m bars, last 09:47 ET, age 1s, fresh signals 0
+2026-12-24 07:48:00 AZ entries check QQQ 0DTE [first_hour]: 300 completed 1m bars, last 09:46 ET, age 61s, fresh signals 0
+2026-12-24 07:48:00 AZ entries check SPY 0DTE [first_hour]: 283 completed 1m bars, last 09:47 ET, age 1s, fresh signals 1 vwap-ema-trend-C
+2026-12-24 07:49:00 AZ entries check IWM 0DTE [first_hour]: 134 completed 1m bars, last 09:48 ET, age 0s, fresh signals 0
+2026-12-24 07:49:00 AZ entries check QQQ 0DTE [first_hour]: 302 completed 1m bars, last 09:48 ET, age 0s, fresh signals 1 vwap-ema-trend-C
+2026-12-24 07:49:00 AZ entries check SPY 0DTE [first_hour]: 284 completed 1m bars, last 09:48 ET, age 0s, fresh signals 1 vwap-ema-trend-C
+2026-12-24 07:50:00 AZ entries check IWM 0DTE [first_hour]: 135 completed 1m bars, last 09:49 ET, age 1s, fresh signals 0
+2026-12-24 07:50:00 AZ entries check QQQ 0DTE [first_hour]: 303 completed 1m bars, last 09:49 ET, age 1s, fresh signals 0
+2026-12-24 07:50:00 AZ entries check SPY 0DTE [first_hour]: 285 completed 1m bars, last 09:49 ET, age 1s, fresh signals 0
+2026-12-24 07:51:01 AZ entries check IWM 0DTE [first_hour]: 136 completed 1m bars, last 09:50 ET, age 1s, fresh signals 0
+2026-12-24 07:51:01 AZ entries check QQQ 0DTE [first_hour]: 304 completed 1m bars, last 09:50 ET, age 1s, fresh signals 0
+2026-12-24 07:51:01 AZ entries check SPY 0DTE [first_hour]: 286 completed 1m bars, last 09:50 ET, age 1s, fresh signals 0
+2026-12-24 07:52:00 AZ entries check IWM 0DTE [first_hour]: 137 completed 1m bars, last 09:51 ET, age 0s, fresh signals 1 vwap-ema-trend-C
+2026-12-24 07:52:00 AZ entries check QQQ 0DTE [first_hour]: 305 completed 1m bars, last 09:51 ET, age 1s, fresh signals 0
+2026-12-24 07:52:00 AZ entries check SPY 0DTE [first_hour]: 287 completed 1m bars, last 09:51 ET, age 1s, fresh signals 0
