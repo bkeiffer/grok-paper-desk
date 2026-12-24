@@ -242,3 +242,6 @@
 2026-12-24 09:15:00 AZ PREMIUM-SHADOW QQQ-call-credit-spread: credit 0.1 width 1.0 max loss $90.12 EV $-1.29 would_trade=False ['EV -1.29 <= 0'] (shadow, no order)
 2026-12-24 09:15:00 AZ PREMIUM-SHADOW QQQ-iron-condor: credit 0.18 width 1.0 max loss $82.24 EV $-12.16 would_trade=False ['EV -12.16 <= 0'] (shadow, no order)
 2026-12-24 09:15:01 AZ PREMIUM-SHADOW IWM-put-credit-spread: credit 0.01 width 1.0 max loss $99.12 EV $-2.15 would_trade=False ['EV -2.15 <= 0'] (shadow, no order)
+2026-12-24 09:30:00 AZ PREMIUM-SHADOW SPY-put-credit-spread: credit 0.12 width 1.0 max loss $88.12 EV $0.46 would_trade=True [] (shadow, no order)
+2026-12-24 09:30:01 AZ PREMIUM-SHADOW QQQ-call-credit-spread: credit 0.19 width 1.0 max loss $81.12 EV $-3.97 would_trade=False ['EV -3.97 <= 0'] (shadow, no order)
+2026-12-24 09:30:01 AZ SPREAD no entry: SPY-put-credit-spread: not a full trading day (no spread entries on early-close days)
