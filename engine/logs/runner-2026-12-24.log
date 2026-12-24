@@ -1,2 +1,21 @@
 2026-12-24 06:51:38 AZ runner start (pid 2414, version 2026-12-15-actions-owner, host actions)
 2026-12-24 06:51:38 AZ option chain source: Alpaca market data (indicative)
+2026-12-24 07:30:39 AZ entries check IWM 0DTE [first_hour]: 125 completed 1m bars, last 09:29 ET, age 39s, fresh signals 0
+2026-12-24 07:30:39 AZ entries check QQQ 0DTE [first_hour]: 283 completed 1m bars, last 09:29 ET, age 39s, fresh signals 0
+2026-12-24 07:30:39 AZ entries check SPY 0DTE [first_hour]: 279 completed 1m bars, last 09:29 ET, age 39s, fresh signals 0
+2026-12-24 07:30:39 AZ PREMIUM-SHADOW SPY-put-credit-spread: credit 0.13 width 1.0 max loss $87.12 EV $-2.67 would_trade=False ['EV -2.67 <= 0'] (shadow, no order)
+2026-12-24 07:30:39 AZ PREMIUM-SHADOW SPY-call-credit-spread: credit 0.01 width 1.0 max loss $99.12 EV $-1.96 would_trade=False ['EV -1.96 <= 0'] (shadow, no order)
+2026-12-24 07:30:39 AZ PREMIUM-SHADOW SPY-iron-condor: credit 0.14 width 1.0 max loss $86.24 EV $-9.63 would_trade=False ['EV -9.63 <= 0'] (shadow, no order)
+2026-12-24 07:30:40 AZ PREMIUM-SHADOW QQQ-put-credit-spread: credit 0.02 width 1.0 max loss $98.12 EV $-1.73 would_trade=False ['EV -1.73 <= 0'] (shadow, no order)
+2026-12-24 07:30:40 AZ PREMIUM-SHADOW QQQ-call-credit-spread: credit 0.17 width 1.0 max loss $83.12 EV $1.02 would_trade=True [] (shadow, no order)
+2026-12-24 07:30:40 AZ PREMIUM-SHADOW QQQ-iron-condor: credit 0.19 width 1.0 max loss $81.24 EV $-6.52 would_trade=False ['EV -6.52 <= 0'] (shadow, no order)
+2026-12-24 07:30:40 AZ PREMIUM-SHADOW IWM-put-credit-spread: credit 0.04 width 1.0 max loss $96.12 EV $-2.86 would_trade=False ['EV -2.86 <= 0'] (shadow, no order)
+2026-12-24 07:30:40 AZ PREMIUM-SHADOW IWM-call-credit-spread: credit 0.1 width 1.0 max loss $90.12 EV $-2.79 would_trade=False ['EV -2.79 <= 0'] (shadow, no order)
+2026-12-24 07:30:40 AZ PREMIUM-SHADOW IWM-iron-condor: credit 0.14 width 1.0 max loss $86.24 EV $-12.28 would_trade=False ['EV -12.28 <= 0'] (shadow, no order)
+2026-12-24 07:30:40 AZ SPREAD no entry: QQQ-call-credit-spread: not a full trading day (no spread entries on early-close days); outside spread entry window 10:00-15:00 ET
+2026-12-24 07:31:00 AZ entries check IWM 0DTE [first_hour]: 125 completed 1m bars, last 09:29 ET, age 61s, fresh signals 0
+2026-12-24 07:31:00 AZ entries check QQQ 0DTE [first_hour]: 284 completed 1m bars, last 09:30 ET, age 1s, fresh signals 0
+2026-12-24 07:31:00 AZ entries check SPY 0DTE [first_hour]: 280 completed 1m bars, last 09:30 ET, age 1s, fresh signals 0
+2026-12-24 07:32:00 AZ entries check IWM 0DTE [first_hour]: 127 completed 1m bars, last 09:31 ET, age 0s, fresh signals 0
+2026-12-24 07:32:00 AZ entries check QQQ 0DTE [first_hour]: 285 completed 1m bars, last 09:31 ET, age 0s, fresh signals 0
+2026-12-24 07:32:00 AZ entries check SPY 0DTE [first_hour]: 281 completed 1m bars, last 09:31 ET, age 0s, fresh signals 0

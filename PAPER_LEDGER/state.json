@@ -5,10 +5,10 @@
   "positions": [],
   "realized_total": 254.28,
   "day": {
-    "date": "2026-12-23",
-    "start_equity": 2211.6,
-    "realized": 67.16,
-    "trades": 7
+    "date": "2026-12-24",
+    "start_equity": 2278.76,
+    "realized": 0.0,
+    "trades": 0
   },
   "kill": {
     "active": false
