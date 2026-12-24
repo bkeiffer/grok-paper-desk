@@ -283,3 +283,5 @@
 2026-12-24 10:48:01 AZ post-entry monitor: loop ok (entries closed, waiting for session end)
 2026-12-24 10:49:00 AZ post-entry monitor: loop ok (entries closed, waiting for session end)
 2026-12-24 10:50:00 AZ post-entry monitor: loop ok (entries closed, waiting for session end)
+2026-12-24 10:51:00 AZ post-entry monitor: loop ok (entries closed, waiting for session end)
+2026-12-24 10:51:01 AZ cloud stop file found (actions job handoff/end); exiting
