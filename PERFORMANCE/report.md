@@ -1,5 +1,5 @@
 # Grok Trading Desk: $200 to $10k paper challenge, performance report
-Generated Wed Dec 23, 2026 02:05 PM AZ. Paper only; local ledger; real money disabled.
+Generated Thu Dec 24, 2026 11:05 AM AZ. Paper only; local ledger; real money disabled.
 
 **Equity $2,278.76** (start $2,000.00, return +13.9%). Goal $10,000: 22.8% of the way. Busted: no. Kill switch: off. Max drawdown (daily closes): 4.9%.
 
@@ -23,6 +23,7 @@ Trades 28, win rate 96%, avg win $10.32, avg loss $-24.48, expectancy $+9.08/tra
 | 2026-12-21 | $2,095.92 |
 | 2026-12-22 | $2,211.60 |
 | 2026-12-23 | $2,278.76 |
+| 2026-12-24 | $2,278.76 |
 
 ## Per strategy
 | Strategy | Trades | Win rate | Avg R | Avg win | Avg loss | Expectancy | P&L |
@@ -51,18 +52,18 @@ Trades 28, win rate 96%, avg win $10.32, avg loss $-24.48, expectancy $+9.08/tra
 - 2026-12-14T07:45 pm-break-retest SPY261214C00719000 $-24.48: premium stop 0.11 hit (bid 0.11)
 
 ## Changes made (STRATEGY_LAB/changelog.md, latest)
-- Backups in engine_backup_2026-12-19/. No change to limits.json, active.json, universe, capital, or strategy statuses. Paper only.
-
-## 2026-12-20 14:08 MST — Operational audit & spread execution hygiene (no strategy/limit changes)
-- **engine/spreads.py & engine/premium_shadow.py:** Added `quote_problems()` guard rejecting crossed (`bid > ask`), stale (`> 900s`), and inverted vertical quotes (`short_ask <= long_bid`, `short_bid < long_bid`, `short_ask < long_ask`) on both entry and mark/exit. Prevents Alpaca indicative-feed strike inversions (such as Dec 17 `20261217-0005`) from triggering false `0.00` take-profits.
-- **engine/reports.py & engine/spreads.py:** Added spread-aware `loss_review()` invoked automatically when any paper credit spread closes at a loss (`LOSS_REVIEWS/<date>_<id>.md` + `index.jsonl`).
-- **engine/desk_checks/skeptic_audit.py:** Counts spread entries/exits in SKEPTIC summaries and audits spread leg quote age, SIMULATED source, crossed/inverted vertical quotes, and exit-cost arithmetic.
-- **engine/sources.py & engine/cloud/ci_session.py:** Zero-padded fractional seconds in `_parse_iso_utc()`; `role=test` now probes SPY, QQQ, and IWM.
-- **Docs:** Updated stale `$500` / `$25` / "no short options" prose in `DESK_RULES/rules.md` and `analyst_rescore.py` docstring.
-- **Unchanged:** `premium-credit-spreads` active, `pm-break-retest` shadow, capital $2,000, daily hard max 5% = $100, universe SPY/QQQ/IWM 0DTE.
 
 ## 2026-12-20 ~2:45 PM AZ | Trading Desk | Safeguards (Renn approved Dec 20, 2026)
 - 2-tick take-profit confirmation for paper spreads (engine/spreads.py) and shadow spreads (engine/premium_shadow.py): TP needs 2 consecutive valid marks (`tp_confirm_hits`); valid mark above TP or any bad/stale/inverted/missing quote resets to 0. Stop (2x credit) and time flatten (1:50 PM AZ paper / 1:55 PM AZ shadow) remain immediate. Exit rule change only for TP timing; strategy status, limits, capital, universe unchanged.
 - CI auto-tests: .github/workflows/ci-tests.yml runs the 4 engine suites + selftest on code/rules pushes to main, Sunday 6:00 PM AZ, and manually.
 - Paper-to-Live Graduation Gate: DESK_RULES/graduation_gate.md.
 - Tests: test_alpaca_env 26/26, test_rebuild 58/58, test_dec15_changes 47/47, test_spreads 69/69, selftest ALL PASS.
+
+## 2026-12-23 ~2:52 PM AZ | ANALYST | Wednesday strategy hunt (PAPER ONLY)
+- **Data:** Yahoo 5m SPY/QQQ/IWM (60/60/59 sessions, 2026-09-30 to 2026-12-23 close) + SPY 1m (18 sessions); ^VIX closed 15.68 Wed. Option prices MODELED (BS, flat IV = prior-day ^VIX/^VXN x 0.7). Enforced limits.json ($2,000 equity, $100 daily budget, $0.40-$0.65 ask band, -20% stop, +100% target, 15m time stop).
+- **pm-break-retest VIX > 17.85 (split after Dec 14):** STILL NOT CONFIRMED (0 new VIX > 17.85 sessions Dec 21-23; SPY OOS n=4 -0.052R; pooled stress -0.242R). Unfiltered rolling 60d SPY +0.004R (stress -0.219R), QQQ -0.080R, IWM +0.220R (stress -0.288R). Keep SHADOW.
+- **ib-break-rvol (split after Dec 18):** 0 new OOS trades Dec 21-23; rolling 60d pooled n=30 +0.438R (ex2 +0.103R, stress +0.175R, stress ex2 -0.161R). Keep as OPEN LEAD.
+- **vwap-first-reclaim (split after Dec 18):** REJECTED on SPY (n=38 -0.314R) and QQQ (n=36 +0.020R, stress -0.381R). **SMALL-N SHADOW PITCH** drafted for IWM (PIPELINE/pitches/20261223-1450-IWM-vwap-first-reclaim-pitch.json): n=20 base +1.100R (ex2 +0.661R), stress n=19 +0.664R (ex2 +0.159R), OOS20 +0.877R base / +0.514R stress, post-Dec 18 OOS 1/1 (+3.076R) vs random -0.272R. Caveats flagged (SPY/QQQ fail, n=1 prospective OOS, ^VIX vs ^RVX, live IWM strike-band skips).
+- **New H1 gap-go-pullback:** REJECTED (pooled n=94 -0.080R, stress -0.422R, OOS20 -0.566R).
+- **New H2 midday-vwap-band-break:** REJECTED (pooled n=11 -0.218R, ex2 -0.911R, stress -0.375R).
+- **Artifacts:** STRATEGY_LAB/hunt-2026-12-23.md, STRATEGY_LAB/hunt-2026-12-23/, STRATEGY_LAB/hunt-2026-12-23-desk-lead-message.md. No changes to limits.json, active.json, strategies.py, or runner.
