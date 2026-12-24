@@ -118,3 +118,12 @@ Every activation, kill, promotion and scale-up, with the reason.
 - CI auto-tests: .github/workflows/ci-tests.yml runs the 4 engine suites + selftest on code/rules pushes to main, Sunday 6:00 PM AZ, and manually.
 - Paper-to-Live Graduation Gate: DESK_RULES/graduation_gate.md.
 - Tests: test_alpaca_env 26/26, test_rebuild 58/58, test_dec15_changes 47/47, test_spreads 69/69, selftest ALL PASS.
+
+## 2026-12-23 ~2:52 PM AZ | ANALYST | Wednesday strategy hunt (PAPER ONLY)
+- **Data:** Yahoo 5m SPY/QQQ/IWM (60/60/59 sessions, 2026-09-30 to 2026-12-23 close) + SPY 1m (18 sessions); ^VIX closed 15.68 Wed. Option prices MODELED (BS, flat IV = prior-day ^VIX/^VXN x 0.7). Enforced limits.json ($2,000 equity, $100 daily budget, $0.40-$0.65 ask band, -20% stop, +100% target, 15m time stop).
+- **pm-break-retest VIX > 17.85 (split after Dec 14):** STILL NOT CONFIRMED (0 new VIX > 17.85 sessions Dec 21-23; SPY OOS n=4 -0.052R; pooled stress -0.242R). Unfiltered rolling 60d SPY +0.004R (stress -0.219R), QQQ -0.080R, IWM +0.220R (stress -0.288R). Keep SHADOW.
+- **ib-break-rvol (split after Dec 18):** 0 new OOS trades Dec 21-23; rolling 60d pooled n=30 +0.438R (ex2 +0.103R, stress +0.175R, stress ex2 -0.161R). Keep as OPEN LEAD.
+- **vwap-first-reclaim (split after Dec 18):** REJECTED on SPY (n=38 -0.314R) and QQQ (n=36 +0.020R, stress -0.381R). **SMALL-N SHADOW PITCH** drafted for IWM (PIPELINE/pitches/20261223-1450-IWM-vwap-first-reclaim-pitch.json): n=20 base +1.100R (ex2 +0.661R), stress n=19 +0.664R (ex2 +0.159R), OOS20 +0.877R base / +0.514R stress, post-Dec 18 OOS 1/1 (+3.076R) vs random -0.272R. Caveats flagged (SPY/QQQ fail, n=1 prospective OOS, ^VIX vs ^RVX, live IWM strike-band skips).
+- **New H1 gap-go-pullback:** REJECTED (pooled n=94 -0.080R, stress -0.422R, OOS20 -0.566R).
+- **New H2 midday-vwap-band-break:** REJECTED (pooled n=11 -0.218R, ex2 -0.911R, stress -0.375R).
+- **Artifacts:** STRATEGY_LAB/hunt-2026-12-23.md, STRATEGY_LAB/hunt-2026-12-23/, STRATEGY_LAB/hunt-2026-12-23-desk-lead-message.md. No changes to limits.json, active.json, strategies.py, or runner.
