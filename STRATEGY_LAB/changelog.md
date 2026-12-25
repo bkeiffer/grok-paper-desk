@@ -127,3 +127,4 @@ Every activation, kill, promotion and scale-up, with the reason.
 - **New H1 gap-go-pullback:** REJECTED (pooled n=94 -0.080R, stress -0.422R, OOS20 -0.566R).
 - **New H2 midday-vwap-band-break:** REJECTED (pooled n=11 -0.218R, ex2 -0.911R, stress -0.375R).
 - **Artifacts:** STRATEGY_LAB/hunt-2026-12-23.md, STRATEGY_LAB/hunt-2026-12-23/, STRATEGY_LAB/hunt-2026-12-23-desk-lead-message.md. No changes to limits.json, active.json, strategies.py, or runner.
+- 2026-12-25 15:42 AZ: ANALYST weekly re-score (desk_checks, backtest.py (fresh run); data ['2026-10-01', '2026-12-24', 60]). No changes to active.json. Active: ['premium-credit-spreads']. Backups: results results.json.before-analyst-20261225T154218.

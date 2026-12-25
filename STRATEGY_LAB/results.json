@@ -1,68 +1,68 @@
 {
-  "generated": "2026-12-18T15:43:26-07:00",
+  "generated": "2026-12-25T15:42:20-07:00",
   "model": "BS on real SPY bars, IV = prior VIX x mult, half-spread max(0.01, 3pct of mid), fees 0.03/contract/side",
   "runs": {
     "SPY_5m_60d_base": {
       "range": [
-        "2026-09-25",
-        "2026-12-18",
+        "2026-10-01",
+        "2026-12-24",
         60
       ],
       "skipped": {
-        "no_contract": 48,
-        "midday_filtered": 584
+        "no_contract": 44,
+        "midday_filtered": 577
       },
       "by_strategy": {
         "ema13-reversion": {
           "n": 164,
-          "win_rate": 0.116,
-          "avg_R": -0.545,
-          "avg_win": 305.01,
-          "avg_loss": -99.19,
-          "expectancy_usd": -52.37,
-          "total_usd": -8587.92,
+          "win_rate": 0.128,
+          "avg_R": -0.507,
+          "avg_win": 294.72,
+          "avg_loss": -99.11,
+          "expectancy_usd": -48.68,
+          "total_usd": -7982.92,
           "by_window": {
             "first_hour": {
-              "n": 83,
-              "avg_R": -0.625
+              "n": 85,
+              "avg_R": -0.563
             },
             "last_hour": {
               "n": 13,
               "avg_R": -0.647
             },
             "midday": {
-              "n": 68,
-              "avg_R": -0.428
+              "n": 66,
+              "avg_R": -0.408
             }
           }
         },
         "key-level-retest": {
-          "n": 35,
-          "win_rate": 0.171,
-          "avg_R": -0.397,
-          "avg_win": 264.48,
-          "avg_loss": -100.05,
-          "expectancy_usd": -37.56,
-          "total_usd": -1314.54,
+          "n": 36,
+          "win_rate": 0.194,
+          "avg_R": -0.205,
+          "avg_win": 295.75,
+          "avg_loss": -94.43,
+          "expectancy_usd": -18.57,
+          "total_usd": -668.38,
           "by_window": {
             "midday": {
-              "n": 35,
-              "avg_R": -0.397
+              "n": 36,
+              "avg_R": -0.205
             }
           }
         },
         "orb-breakout": {
-          "n": 64,
-          "win_rate": 0.219,
-          "avg_R": -0.287,
-          "avg_win": 235.33,
-          "avg_loss": -99.21,
-          "expectancy_usd": -26.03,
-          "total_usd": -1665.94,
+          "n": 63,
+          "win_rate": 0.206,
+          "avg_R": -0.304,
+          "avg_win": 239.63,
+          "avg_loss": -97.29,
+          "expectancy_usd": -27.77,
+          "total_usd": -1749.22,
           "by_window": {
             "first_hour": {
-              "n": 61,
-              "avg_R": -0.351
+              "n": 60,
+              "avg_R": -0.37
             },
             "midday": {
               "n": 3,
@@ -71,17 +71,17 @@
           }
         },
         "pm-break-retest": {
-          "n": 39,
-          "win_rate": 0.231,
-          "avg_R": -0.108,
+          "n": 41,
+          "win_rate": 0.22,
+          "avg_R": -0.157,
           "avg_win": 286.29,
-          "avg_loss": -100.21,
-          "expectancy_usd": -11.02,
-          "total_usd": -429.68,
+          "avg_loss": -100.52,
+          "expectancy_usd": -15.61,
+          "total_usd": -639.88,
           "by_window": {
             "first_hour": {
-              "n": 34,
-              "avg_R": 0.036
+              "n": 36,
+              "avg_R": -0.027
             },
             "last_hour": {
               "n": 1,
@@ -94,40 +94,40 @@
           }
         },
         "power-hour-momentum": {
-          "n": 19,
-          "win_rate": 0.105,
-          "avg_R": -0.479,
+          "n": 21,
+          "win_rate": 0.095,
+          "avg_R": -0.576,
           "avg_win": 327.96,
-          "avg_loss": -89.38,
-          "expectancy_usd": -45.45,
-          "total_usd": -863.5,
+          "avg_loss": -95.05,
+          "expectancy_usd": -54.76,
+          "total_usd": -1149.94,
           "by_window": {
             "last_hour": {
-              "n": 19,
-              "avg_R": -0.479
+              "n": 21,
+              "avg_R": -0.576
             }
           }
         },
         "vwap-ema-trend": {
-          "n": 134,
-          "win_rate": 0.194,
-          "avg_R": -0.397,
-          "avg_win": 238.0,
-          "avg_loss": -103.72,
-          "expectancy_usd": -37.42,
-          "total_usd": -5013.76,
+          "n": 127,
+          "win_rate": 0.197,
+          "avg_R": -0.377,
+          "avg_win": 245.63,
+          "avg_loss": -104.37,
+          "expectancy_usd": -35.47,
+          "total_usd": -4504.68,
           "by_window": {
             "first_hour": {
-              "n": 57,
-              "avg_R": -0.158
+              "n": 55,
+              "avg_R": -0.123
             },
             "last_hour": {
-              "n": 38,
-              "avg_R": -0.59
+              "n": 37,
+              "avg_R": -0.639
             },
             "midday": {
-              "n": 39,
-              "avg_R": -0.56
+              "n": 35,
+              "avg_R": -0.499
             }
           }
         }
@@ -135,122 +135,114 @@
     },
     "SPY_1m_8d_base": {
       "range": [
-        "2026-12-09",
-        "2026-12-18",
+        "2026-12-15",
+        "2026-12-24",
         8
       ],
       "skipped": {
         "no_contract": 3,
-        "midday_filtered": 92
+        "midday_filtered": 79
       },
       "by_strategy": {
         "ema13-reversion": {
-          "n": 17,
-          "win_rate": 0.118,
-          "avg_R": -0.651,
-          "avg_win": 251.52,
-          "avg_loss": -102.48,
-          "expectancy_usd": -60.84,
-          "total_usd": -1034.22,
+          "n": 10,
+          "win_rate": 0.1,
+          "avg_R": -0.897,
+          "avg_win": 79.52,
+          "avg_loss": -102.61,
+          "expectancy_usd": -84.4,
+          "total_usd": -843.98,
           "by_window": {
             "first_hour": {
-              "n": 12,
-              "avg_R": -0.467
-            },
-            "last_hour": {
-              "n": 2,
-              "avg_R": -1.104
+              "n": 9,
+              "avg_R": -0.876
             },
             "midday": {
-              "n": 3,
-              "avg_R": -1.083
+              "n": 1,
+              "avg_R": -1.09
             }
           }
         },
         "key-level-retest": {
-          "n": 6,
-          "win_rate": 0.167,
-          "avg_R": -0.339,
+          "n": 3,
+          "win_rate": 0.333,
+          "avg_R": 0.742,
           "avg_win": 341.46,
-          "avg_loss": -101.12,
-          "expectancy_usd": -27.35,
-          "total_usd": -164.12,
+          "avg_loss": -54.54,
+          "expectancy_usd": 77.46,
+          "total_usd": 232.38,
           "by_window": {
             "midday": {
-              "n": 6,
-              "avg_R": -0.339
+              "n": 3,
+              "avg_R": 0.742
             }
           }
         },
         "orb-breakout": {
-          "n": 9,
-          "win_rate": 0.222,
-          "avg_R": -0.324,
-          "avg_win": 190.52,
-          "avg_loss": -96.35,
-          "expectancy_usd": -32.6,
-          "total_usd": -293.44,
+          "n": 8,
+          "win_rate": 0.375,
+          "avg_R": -0.052,
+          "avg_win": 153.52,
+          "avg_loss": -101.29,
+          "expectancy_usd": -5.74,
+          "total_usd": -45.9,
           "by_window": {
             "first_hour": {
-              "n": 9,
-              "avg_R": -0.324
+              "n": 8,
+              "avg_R": -0.052
             }
           }
         },
         "pm-break-retest": {
-          "n": 9,
-          "win_rate": 0.111,
-          "avg_R": -0.408,
-          "avg_win": 487.52,
-          "avg_loss": -105.91,
-          "expectancy_usd": -39.97,
-          "total_usd": -359.74,
+          "n": 8,
+          "win_rate": 0.25,
+          "avg_R": 0.014,
+          "avg_win": 315.49,
+          "avg_loss": -106.85,
+          "expectancy_usd": -1.27,
+          "total_usd": -10.14,
           "by_window": {
             "first_hour": {
               "n": 8,
-              "avg_R": -0.321
-            },
-            "midday": {
-              "n": 1,
-              "avg_R": -1.11
+              "avg_R": 0.014
             }
           }
         },
         "power-hour-momentum": {
-          "n": 7,
-          "win_rate": 0.286,
-          "avg_R": -0.287,
-          "avg_win": 165.96,
-          "avg_loss": -104.16,
-          "expectancy_usd": -26.99,
-          "total_usd": -188.9,
+          "n": 5,
+          "win_rate": 0.0,
+          "avg_R": -1.101,
+          "avg_win": 0,
+          "avg_loss": -106.39,
+          "expectancy_usd": -106.39,
+          "total_usd": -531.94,
           "by_window": {
             "last_hour": {
-              "n": 7,
-              "avg_R": -0.287
+              "n": 5,
+              "avg_R": -1.101
             }
           }
         },
         "vwap-ema-trend": {
-          "n": 28,
-          "win_rate": 0.143,
-          "avg_R": -0.704,
-          "avg_win": 161.0,
-          "avg_loss": -104.4,
-          "expectancy_usd": -66.48,
-          "total_usd": -1861.46,
+          "n": 25,
+          "win_rate": 0.2,
+          "avg_R": -0.533,
+          "avg_win": 142.07,
+          "avg_loss": -98.44,
+          "expectancy_usd": -50.34,
+          "total_usd": -1258.44,
           "by_window": {
             "first_hour": {
-              "n": 14,
-              "avg_R": -0.457
+              "n": 13,
+              "avg_R": -0.369
             },
             "last_hour": {
-              "n": 5,
-              "avg_R": -1.082
+              "n": 6,
+              "avg_R": -0.911
             },
             "midday": {
-              "n": 9,
-              "avg_R": -0.878
+              "n": 6,
+              "avg_R": -0.509
             }
           }
         }
@@ -258,27 +250,27 @@
     },
     "SPY_5m_60d_iv055": {
       "range": [
-        "2026-09-25",
-        "2026-12-18",
+        "2026-10-01",
+        "2026-12-24",
         60
       ],
       "skipped": {
-        "no_contract": 79,
-        "midday_filtered": 584
+        "no_contract": 72,
+        "midday_filtered": 577
       },
       "by_strategy": {
         "ema13-reversion": {
-          "n": 156,
-          "win_rate": 0.122,
-          "avg_R": -0.52,
+          "n": 158,
+          "win_rate": 0.12,
+          "avg_R": -0.527,
           "avg_win": 334.93,
-          "avg_loss": -102.39,
-          "expectancy_usd": -49.13,
-          "total_usd": -7664.06,
+          "avg_loss": -102.26,
+          "expectancy_usd": -49.68,
+          "total_usd": -7850.02,
           "by_window": {
             "first_hour": {
-              "n": 83,
-              "avg_R": -0.638
+              "n": 85,
+              "avg_R": -0.648
             },
             "last_hour": {
               "n": 12,
@@ -291,32 +283,32 @@
           }
         },
         "key-level-retest": {
-          "n": 33,
-          "win_rate": 0.273,
-          "avg_R": 0.204,
-          "avg_win": 340.39,
-          "avg_loss": -103.38,
-          "expectancy_usd": 17.65,
-          "total_usd": 582.42,
+          "n": 34,
+          "win_rate": 0.353,
+          "avg_R": 0.409,
+          "avg_win": 298.98,
+          "avg_loss": -105.32,
+          "expectancy_usd": 37.37,
+          "total_usd": 1270.7,
           "by_window": {
             "midday": {
-              "n": 33,
-              "avg_R": 0.204
+              "n": 34,
+              "avg_R": 0.409
             }
           }
         },
         "orb-breakout": {
-          "n": 63,
-          "win_rate": 0.206,
-          "avg_R": -0.377,
-          "avg_win": 216.61,
-          "avg_loss": -101.65,
-          "expectancy_usd": -35.98,
-          "total_usd": -2266.76,
+          "n": 62,
+          "win_rate": 0.21,
+          "avg_R": -0.406,
+          "avg_win": 197.85,
+          "avg_loss": -101.74,
+          "expectancy_usd": -38.92,
+          "total_usd": -2413.34,
           "by_window": {
             "first_hour": {
-              "n": 61,
-              "avg_R": -0.354
+              "n": 60,
+              "avg_R": -0.383
             },
             "midday": {
               "n": 2,
@@ -325,17 +317,17 @@
           }
         },
         "pm-break-retest": {
-          "n": 38,
-          "win_rate": 0.211,
-          "avg_R": -0.075,
+          "n": 40,
+          "win_rate": 0.2,
+          "avg_R": -0.125,
           "avg_win": 351.98,
-          "avg_loss": -102.28,
-          "expectancy_usd": -6.64,
-          "total_usd": -252.4,
+          "avg_loss": -102.16,
+          "expectancy_usd": -11.33,
+          "total_usd": -453.18,
           "by_window": {
             "first_hour": {
-              "n": 34,
-              "avg_R": 0.046
+              "n": 36,
+              "avg_R": -0.016
             },
             "midday": {
               "n": 4,
@@ -346,38 +338,38 @@
         "power-hour-momentum": {
           "n": 18,
           "win_rate": 0.056,
-          "avg_R": -0.952,
+          "avg_R": -1.0,
           "avg_win": 55.58,
-          "avg_loss": -99.32,
-          "expectancy_usd": -90.71,
-          "total_usd": -1632.78,
+          "avg_loss": -103.77,
+          "expectancy_usd": -94.92,
+          "total_usd": -1708.54,
           "by_window": {
             "last_hour": {
               "n": 18,
-              "avg_R": -0.952
+              "avg_R": -1.0
             }
           }
         },
         "vwap-ema-trend": {
-          "n": 116,
-          "win_rate": 0.164,
-          "avg_R": -0.354,
+          "n": 112,
+          "win_rate": 0.17,
+          "avg_R": -0.337,
           "avg_win": 320.37,
-          "avg_loss": -102.85,
-          "expectancy_usd": -33.53,
-          "total_usd": -3889.66,
+          "avg_loss": -103.85,
+          "expectancy_usd": -31.88,
+          "total_usd": -3571.04,
           "by_window": {
             "first_hour": {
-              "n": 57,
-              "avg_R": -0.181
+              "n": 55,
+              "avg_R": -0.149
             },
             "last_hour": {
-              "n": 25,
-              "avg_R": -0.49
+              "n": 26,
+              "avg_R": -0.547
             },
             "midday": {
-              "n": 34,
-              "avg_R": -0.544
+              "n": 31,
+              "avg_R": -0.492
             }
           }
         }
@@ -385,65 +377,65 @@
     },
     "SPY_5m_60d_iv085": {
       "range": [
-        "2026-09-25",
-        "2026-12-18",
+        "2026-10-01",
+        "2026-12-24",
         60
       ],
       "skipped": {
-        "no_contract": 24,
-        "midday_filtered": 584
+        "no_contract": 19,
+        "midday_filtered": 577
       },
       "by_strategy": {
         "ema13-reversion": {
           "n": 168,
-          "win_rate": 0.107,
-          "avg_R": -0.64,
-          "avg_win": 245.77,
-          "avg_loss": -98.39,
-          "expectancy_usd": -61.52,
-          "total_usd": -10335.18,
+          "win_rate": 0.119,
+          "avg_R": -0.615,
+          "avg_win": 235.05,
+          "avg_loss": -99.04,
+          "expectancy_usd": -59.27,
+          "total_usd": -9957.24,
           "by_window": {
             "first_hour": {
-              "n": 83,
-              "avg_R": -0.625
+              "n": 85,
+              "avg_R": -0.58
             },
             "last_hour": {
               "n": 18,
               "avg_R": -0.434
             },
             "midday": {
-              "n": 67,
-              "avg_R": -0.714
+              "n": 65,
+              "avg_R": -0.712
             }
           }
         },
         "key-level-retest": {
-          "n": 35,
-          "win_rate": 0.2,
-          "avg_R": -0.334,
-          "avg_win": 233.21,
-          "avg_loss": -98.62,
-          "expectancy_usd": -32.26,
-          "total_usd": -1129.0,
+          "n": 36,
+          "win_rate": 0.222,
+          "avg_R": -0.138,
+          "avg_win": 268.6,
+          "avg_loss": -93.31,
+          "expectancy_usd": -12.88,
+          "total_usd": -463.78,
           "by_window": {
             "midday": {
-              "n": 35,
-              "avg_R": -0.334
+              "n": 36,
+              "avg_R": -0.138
             }
           }
         },
         "orb-breakout": {
-          "n": 64,
-          "win_rate": 0.234,
-          "avg_R": -0.316,
-          "avg_win": 188.75,
-          "avg_loss": -98.05,
-          "expectancy_usd": -30.83,
-          "total_usd": -1972.98,
+          "n": 63,
+          "win_rate": 0.206,
+          "avg_R": -0.352,
+          "avg_win": 205.64,
+          "avg_loss": -96.54,
+          "expectancy_usd": -34.18,
+          "total_usd": -2153.56,
           "by_window": {
             "first_hour": {
-              "n": 61,
-              "avg_R": -0.377
+              "n": 60,
+              "avg_R": -0.416
             },
             "midday": {
               "n": 3,
@@ -452,17 +444,17 @@
           }
         },
         "pm-break-retest": {
-          "n": 38,
-          "win_rate": 0.237,
-          "avg_R": -0.189,
-          "avg_win": 246.61,
-          "avg_loss": -100.43,
-          "expectancy_usd": -18.23,
-          "total_usd": -692.84,
+          "n": 40,
+          "win_rate": 0.25,
+          "avg_R": -0.201,
+          "avg_win": 224.3,
+          "avg_loss": -100.7,
+          "expectancy_usd": -19.45,
+          "total_usd": -777.86,
           "by_window": {
             "first_hour": {
-              "n": 34,
-              "avg_R": -0.083
+              "n": 36,
+              "avg_R": -0.102
             },
             "midday": {
               "n": 4,
@@ -471,40 +463,40 @@
           }
         },
         "power-hour-momentum": {
-          "n": 29,
-          "win_rate": 0.069,
-          "avg_R": -0.823,
+          "n": 32,
+          "win_rate": 0.062,
+          "avg_R": -0.847,
           "avg_win": 210.81,
-          "avg_loss": -100.63,
-          "expectancy_usd": -79.15,
-          "total_usd": -2295.32,
+          "avg_loss": -101.15,
+          "expectancy_usd": -81.65,
+          "total_usd": -2612.82,
           "by_window": {
             "last_hour": {
-              "n": 29,
-              "avg_R": -0.823
+              "n": 32,
+              "avg_R": -0.847
             }
           }
         },
         "vwap-ema-trend": {
-          "n": 145,
-          "win_rate": 0.186,
-          "avg_R": -0.452,
-          "avg_win": 220.21,
-          "avg_loss": -103.73,
-          "expectancy_usd": -43.41,
-          "total_usd": -6293.92,
+          "n": 138,
+          "win_rate": 0.188,
+          "avg_R": -0.428,
+          "avg_win": 228.47,
+          "avg_loss": -103.76,
+          "expectancy_usd": -41.17,
+          "total_usd": -5681.38,
           "by_window": {
             "first_hour": {
-              "n": 57,
-              "avg_R": -0.095
+              "n": 55,
+              "avg_R": -0.084
             },
             "last_hour": {
-              "n": 48,
-              "avg_R": -0.807
+              "n": 47,
+              "avg_R": -0.796
             },
             "midday": {
-              "n": 40,
-              "avg_R": -0.534
+              "n": 36,
+              "avg_R": -0.472
             }
           }
         }
@@ -512,130 +504,130 @@
     },
     "SPY_5m_60d_midday_unfiltered": {
       "range": [
-        "2026-09-25",
-        "2026-12-18",
+        "2026-10-01",
+        "2026-12-24",
         60
       ],
       "skipped": {
-        "no_contract": 56,
+        "no_contract": 51,
         "midday_filtered": 0
       },
       "by_strategy": {
         "ema13-reversion": {
-          "n": 328,
-          "win_rate": 0.159,
-          "avg_R": -0.466,
-          "avg_win": 247.38,
-          "avg_loss": -100.05,
-          "expectancy_usd": -44.97,
-          "total_usd": -14751.14,
+          "n": 329,
+          "win_rate": 0.161,
+          "avg_R": -0.461,
+          "avg_win": 243.61,
+          "avg_loss": -99.69,
+          "expectancy_usd": -44.39,
+          "total_usd": -14603.1,
           "by_window": {
             "first_hour": {
-              "n": 83,
-              "avg_R": -0.625
+              "n": 85,
+              "avg_R": -0.563
             },
             "last_hour": {
               "n": 13,
               "avg_R": -0.647
             },
             "midday": {
-              "n": 232,
-              "avg_R": -0.399
+              "n": 231,
+              "avg_R": -0.412
             }
           }
         },
         "key-level-retest": {
-          "n": 108,
-          "win_rate": 0.204,
-          "avg_R": -0.396,
-          "avg_win": 201.3,
-          "avg_loss": -98.62,
-          "expectancy_usd": -37.53,
-          "total_usd": -4053.0,
+          "n": 106,
+          "win_rate": 0.208,
+          "avg_R": -0.38,
+          "avg_win": 198.89,
+          "avg_loss": -97.52,
+          "expectancy_usd": -36.0,
+          "total_usd": -3816.04,
           "by_window": {
             "midday": {
-              "n": 108,
-              "avg_R": -0.396
+              "n": 106,
+              "avg_R": -0.38
             }
           }
         },
         "orb-breakout": {
-          "n": 84,
-          "win_rate": 0.214,
-          "avg_R": -0.299,
-          "avg_win": 230.58,
-          "avg_loss": -97.45,
-          "expectancy_usd": -27.16,
-          "total_usd": -2281.14,
+          "n": 82,
+          "win_rate": 0.195,
+          "avg_R": -0.377,
+          "avg_win": 217.72,
+          "avg_loss": -96.08,
+          "expectancy_usd": -34.86,
+          "total_usd": -2858.12,
           "by_window": {
             "first_hour": {
-              "n": 61,
-              "avg_R": -0.351
+              "n": 60,
+              "avg_R": -0.37
             },
             "midday": {
-              "n": 23,
-              "avg_R": -0.159
+              "n": 22,
+              "avg_R": -0.397
             }
           }
         },
         "pm-break-retest": {
           "n": 64,
-          "win_rate": 0.234,
-          "avg_R": -0.131,
-          "avg_win": 259.77,
-          "avg_loss": -95.26,
-          "expectancy_usd": -12.05,
-          "total_usd": -770.98,
+          "win_rate": 0.219,
+          "avg_R": -0.174,
+          "avg_win": 267.36,
+          "avg_loss": -95.52,
+          "expectancy_usd": -16.14,
+          "total_usd": -1033.1,
           "by_window": {
             "first_hour": {
-              "n": 34,
-              "avg_R": 0.036
+              "n": 36,
+              "avg_R": -0.027
             },
             "last_hour": {
               "n": 1,
               "avg_R": -1.09
             },
             "midday": {
-              "n": 29,
-              "avg_R": -0.294
+              "n": 27,
+              "avg_R": -0.337
             }
           }
         },
         "power-hour-momentum": {
-          "n": 19,
-          "win_rate": 0.105,
-          "avg_R": -0.479,
+          "n": 21,
+          "win_rate": 0.095,
+          "avg_R": -0.576,
           "avg_win": 327.96,
-          "avg_loss": -89.38,
-          "expectancy_usd": -45.45,
-          "total_usd": -863.5,
+          "avg_loss": -95.05,
+          "expectancy_usd": -54.76,
+          "total_usd": -1149.94,
           "by_window": {
             "last_hour": {
-              "n": 19,
-              "avg_R": -0.479
+              "n": 21,
+              "avg_R": -0.576
             }
           }
         },
         "vwap-ema-trend": {
-          "n": 421,
-          "win_rate": 0.181,
-          "avg_R": -0.497,
-          "avg_win": 186.63,
-          "avg_loss": -98.97,
-          "expectancy_usd": -47.41,
-          "total_usd": -19959.38,
+          "n": 414,
+          "win_rate": 0.188,
+          "avg_R": -0.479,
+          "avg_win": 182.51,
+          "avg_loss": -98.68,
+          "expectancy_usd": -45.7,
+          "total_usd": -18919.24,
           "by_window": {
             "first_hour": {
-              "n": 57,
-              "avg_R": -0.158
+              "n": 55,
+              "avg_R": -0.123
             },
             "last_hour": {
-              "n": 38,
-              "avg_R": -0.59
+              "n": 37,
+              "avg_R": -0.639
             },
             "midday": {
-              "n": 326,
-              "avg_R": -0.545
+              "n": 322,
+              "avg_R": -0.521
             }
           }
         }
@@ -643,65 +635,65 @@
     },
     "SPY_5m_60d_at_1000": {
       "range": [
-        "2026-09-25",
-        "2026-12-18",
+        "2026-10-01",
+        "2026-12-24",
         60
       ],
       "skipped": {
-        "no_contract": 48,
-        "midday_filtered": 584
+        "no_contract": 44,
+        "midday_filtered": 577
       },
       "by_strategy": {
         "ema13-reversion": {
           "n": 164,
-          "win_rate": 0.116,
-          "avg_R": -0.545,
-          "avg_win": 141.71,
-          "avg_loss": -45.39,
-          "expectancy_usd": -23.72,
-          "total_usd": -3889.42,
+          "win_rate": 0.128,
+          "avg_R": -0.507,
+          "avg_win": 136.76,
+          "avg_loss": -45.31,
+          "expectancy_usd": -22.0,
+          "total_usd": -3607.42,
           "by_window": {
             "first_hour": {
-              "n": 83,
-              "avg_R": -0.625
+              "n": 85,
+              "avg_R": -0.563
             },
             "last_hour": {
               "n": 13,
               "avg_R": -0.647
             },
             "midday": {
-              "n": 68,
-              "avg_R": -0.428
+              "n": 66,
+              "avg_R": -0.408
             }
           }
         },
         "key-level-retest": {
-          "n": 35,
-          "win_rate": 0.171,
-          "avg_R": -0.397,
-          "avg_win": 122.43,
-          "avg_loss": -46.04,
-          "expectancy_usd": -17.16,
-          "total_usd": -600.52,
+          "n": 36,
+          "win_rate": 0.194,
+          "avg_R": -0.205,
+          "avg_win": 136.32,
+          "avg_loss": -43.42,
+          "expectancy_usd": -8.47,
+          "total_usd": -304.88,
           "by_window": {
             "midday": {
-              "n": 35,
-              "avg_R": -0.397
+              "n": 36,
+              "avg_R": -0.205
             }
           }
         },
         "orb-breakout": {
-          "n": 64,
-          "win_rate": 0.219,
-          "avg_R": -0.287,
-          "avg_win": 109.83,
-          "avg_loss": -44.95,
-          "expectancy_usd": -11.09,
-          "total_usd": -710.0,
+          "n": 63,
+          "win_rate": 0.206,
+          "avg_R": -0.304,
+          "avg_win": 112.14,
+          "avg_loss": -44.21,
+          "expectancy_usd": -11.95,
+          "total_usd": -752.7,
           "by_window": {
             "first_hour": {
-              "n": 61,
-              "avg_R": -0.351
+              "n": 60,
+              "avg_R": -0.37
             },
             "midday": {
               "n": 3,
@@ -710,17 +702,17 @@
           }
         },
         "pm-break-retest": {
-          "n": 39,
-          "win_rate": 0.231,
-          "avg_R": -0.108,
+          "n": 41,
+          "win_rate": 0.22,
+          "avg_R": -0.157,
           "avg_win": 133.0,
-          "avg_loss": -45.6,
-          "expectancy_usd": -4.38,
-          "total_usd": -171.0,
+          "avg_loss": -45.7,
+          "expectancy_usd": -6.48,
+          "total_usd": -265.54,
           "by_window": {
             "first_hour": {
-              "n": 34,
-              "avg_R": 0.036
+              "n": 36,
+              "avg_R": -0.027
             },
             "last_hour": {
               "n": 1,
@@ -733,40 +725,40 @@
           }
         },
         "power-hour-momentum": {
-          "n": 19,
-          "win_rate": 0.105,
-          "avg_R": -0.479,
+          "n": 21,
+          "win_rate": 0.095,
+          "avg_R": -0.576,
           "avg_win": 145.76,
-          "avg_loss": -41.32,
-          "expectancy_usd": -21.62,
-          "total_usd": -410.86,
+          "avg_loss": -43.95,
+          "expectancy_usd": -25.88,
+          "total_usd": -543.52,
           "by_window": {
             "last_hour": {
-              "n": 19,
-              "avg_R": -0.479
+              "n": 21,
+              "avg_R": -0.576
             }
           }
         },
         "vwap-ema-trend": {
-          "n": 134,
-          "win_rate": 0.194,
-          "avg_R": -0.397,
-          "avg_win": 107.99,
-          "avg_loss": -47.65,
-          "expectancy_usd": -17.45,
-          "total_usd": -2338.94,
+          "n": 127,
+          "win_rate": 0.197,
+          "avg_R": -0.377,
+          "avg_win": 111.36,
+          "avg_loss": -47.93,
+          "expectancy_usd": -16.57,
+          "total_usd": -2105.02,
           "by_window": {
             "first_hour": {
-              "n": 57,
-              "avg_R": -0.158
+              "n": 55,
+              "avg_R": -0.123
             },
             "last_hour": {
-              "n": 38,
-              "avg_R": -0.59
+              "n": 37,
+              "avg_R": -0.639
             },
             "midday": {
-              "n": 39,
-              "avg_R": -0.56
+              "n": 35,
+              "avg_R": -0.499
             }
           }
         }
@@ -774,69 +766,65 @@
     },
     "SPY_1DTE_5m_60d_at_1000": {
       "range": [
-        "2026-09-25",
-        "2026-12-18",
+        "2026-10-01",
+        "2026-12-24",
         60
       ],
       "skipped": {
         "no_contract": 0,
-        "midday_filtered": 584
+        "midday_filtered": 577
       },
       "by_strategy": {
         "ema13-reversion": {
-          "n": 172,
-          "win_rate": 0.157,
-          "avg_R": -0.557,
-          "avg_win": 71.96,
-          "avg_loss": -42.61,
-          "expectancy_usd": -24.62,
-          "total_usd": -4235.18,
+          "n": 171,
+          "win_rate": 0.17,
+          "avg_R": -0.532,
+          "avg_win": 71.54,
+          "avg_loss": -42.88,
+          "expectancy_usd": -23.48,
+          "total_usd": -4014.94,
           "by_window": {
             "first_hour": {
-              "n": 83,
-              "avg_R": -0.47
+              "n": 85,
+              "avg_R": -0.433
             },
             "last_hour": {
-              "n": 22,
-              "avg_R": -0.842
+              "n": 21,
+              "avg_R": -0.83
             },
             "midday": {
-              "n": 67,
-              "avg_R": -0.571
+              "n": 65,
+              "avg_R": -0.564
             }
           }
         },
         "key-level-retest": {
-          "n": 34,
-          "win_rate": 0.294,
-          "avg_R": -0.073,
-          "avg_win": 98.67,
-          "avg_loss": -44.65,
-          "expectancy_usd": -2.5,
-          "total_usd": -84.86,
+          "n": 35,
+          "win_rate": 0.314,
+          "avg_R": 0.07,
+          "avg_win": 102.41,
+          "avg_loss": -42.19,
+          "expectancy_usd": 3.25,
+          "total_usd": 113.9,
           "by_window": {
             "midday": {
-              "n": 34,
-              "avg_R": -0.073
+              "n": 35,
+              "avg_R": 0.07
             }
           }
         },
         "orb-breakout": {
-          "n": 65,
-          "win_rate": 0.262,
-          "avg_R": -0.183,
-          "avg_win": 84.77,
-          "avg_loss": -40.74,
-          "expectancy_usd": -7.91,
-          "total_usd": -514.46,
+          "n": 63,
+          "win_rate": 0.222,
+          "avg_R": -0.274,
+          "avg_win": 86.63,
+          "avg_loss": -40.0,
+          "expectancy_usd": -11.86,
+          "total_usd": -747.04,
           "by_window": {
             "first_hour": {
-              "n": 61,
-              "avg_R": -0.377
-            },
-            "last_hour": {
-              "n": 1,
-              "avg_R": 3.882
+              "n": 60,
+              "avg_R": -0.408
             },
             "midday": {
               "n": 3,
@@ -845,17 +833,17 @@
           }
         },
         "pm-break-retest": {
-          "n": 39,
-          "win_rate": 0.282,
-          "avg_R": -0.11,
-          "avg_win": 93.77,
-          "avg_loss": -41.15,
-          "expectancy_usd": -3.09,
-          "total_usd": -120.7,
+          "n": 41,
+          "win_rate": 0.293,
+          "avg_R": -0.125,
+          "avg_win": 86.94,
+          "avg_loss": -41.39,
+          "expectancy_usd": -3.83,
+          "total_usd": -157.18,
           "by_window": {
             "first_hour": {
-              "n": 34,
-              "avg_R": 0.033
+              "n": 36,
+              "avg_R": 0.008
             },
             "last_hour": {
               "n": 1,
@@ -868,40 +856,40 @@
           }
         },
         "power-hour-momentum": {
-          "n": 33,
-          "win_rate": 0.212,
-          "avg_R": -0.4,
-          "avg_win": 62.48,
-          "avg_loss": -37.88,
-          "expectancy_usd": -16.59,
-          "total_usd": -547.56,
+          "n": 34,
+          "win_rate": 0.176,
+          "avg_R": -0.54,
+          "avg_win": 44.27,
+          "avg_loss": -37.23,
+          "expectancy_usd": -22.85,
+          "total_usd": -776.86,
           "by_window": {
             "last_hour": {
-              "n": 33,
-              "avg_R": -0.4
+              "n": 34,
+              "avg_R": -0.54
             }
           }
         },
         "vwap-ema-trend": {
-          "n": 158,
-          "win_rate": 0.266,
-          "avg_R": -0.374,
-          "avg_win": 54.1,
-          "avg_loss": -41.9,
-          "expectancy_usd": -16.38,
-          "total_usd": -2588.18,
+          "n": 150,
+          "win_rate": 0.273,
+          "avg_R": -0.34,
+          "avg_win": 54.94,
+          "avg_loss": -41.06,
+          "expectancy_usd": -14.82,
+          "total_usd": -2223.26,
           "by_window": {
             "first_hour": {
-              "n": 57,
-              "avg_R": -0.08
+              "n": 55,
+              "avg_R": -0.068
             },
             "last_hour": {
-              "n": 61,
-              "avg_R": -0.508
+              "n": 59,
+              "avg_R": -0.475
             },
             "midday": {
-              "n": 40,
-              "avg_R": -0.589
+              "n": 36,
+              "avg_R": -0.533
             }
           }
         }
@@ -909,8 +897,8 @@
     },
     "QQQ_0DTE_5m_60d_at_1000": {
       "range": [
-        "2026-09-25",
-        "2026-12-18",
+        "2026-10-01",
+        "2026-12-24",
         60
       ],
       "skipped": {
@@ -919,40 +907,40 @@
       },
       "by_strategy": {
         "ema13-reversion": {
-          "n": 214,
-          "win_rate": 0.154,
-          "avg_R": -0.414,
-          "avg_win": 132.01,
-          "avg_loss": -46.69,
-          "expectancy_usd": -19.13,
-          "total_usd": -4094.82,
+          "n": 210,
+          "win_rate": 0.148,
+          "avg_R": -0.421,
+          "avg_win": 137.58,
+          "avg_loss": -46.61,
+          "expectancy_usd": -19.42,
+          "total_usd": -4077.74,
           "by_window": {
             "first_hour": {
-              "n": 106,
-              "avg_R": -0.408
+              "n": 107,
+              "avg_R": -0.407
             },
             "last_hour": {
               "n": 36,
               "avg_R": -0.345
             },
             "midday": {
-              "n": 72,
-              "avg_R": -0.459
+              "n": 67,
+              "avg_R": -0.484
             }
           }
         },
         "orb-breakout": {
           "n": 63,
-          "win_rate": 0.127,
-          "avg_R": -0.62,
-          "avg_win": 116.76,
-          "avg_loss": -47.31,
-          "expectancy_usd": -26.48,
-          "total_usd": -1668.22,
+          "win_rate": 0.111,
+          "avg_R": -0.642,
+          "avg_win": 131.76,
+          "avg_loss": -47.33,
+          "expectancy_usd": -27.43,
+          "total_usd": -1728.22,
           "by_window": {
             "first_hour": {
               "n": 59,
-              "avg_R": -0.638
+              "avg_R": -0.661
             },
             "midday": {
               "n": 4,
@@ -961,17 +949,17 @@
           }
         },
         "pm-break-retest": {
-          "n": 32,
-          "win_rate": 0.219,
-          "avg_R": -0.356,
-          "avg_win": 98.06,
-          "avg_loss": -46.83,
-          "expectancy_usd": -15.13,
-          "total_usd": -484.26,
+          "n": 34,
+          "win_rate": 0.294,
+          "avg_R": -0.122,
+          "avg_win": 97.77,
+          "avg_loss": -46.94,
+          "expectancy_usd": -4.37,
+          "total_usd": -148.74,
           "by_window": {
             "first_hour": {
-              "n": 29,
-              "avg_R": -0.28
+              "n": 31,
+              "avg_R": -0.029
             },
             "midday": {
               "n": 3,
@@ -980,40 +968,40 @@
           }
         },
         "power-hour-momentum": {
-          "n": 34,
-          "win_rate": 0.088,
-          "avg_R": -0.66,
+          "n": 35,
+          "win_rate": 0.086,
+          "avg_R": -0.671,
           "avg_win": 159.74,
-          "avg_loss": -47.28,
-          "expectancy_usd": -29.02,
-          "total_usd": -986.52,
+          "avg_loss": -47.25,
+          "expectancy_usd": -29.51,
+          "total_usd": -1032.82,
           "by_window": {
             "last_hour": {
-              "n": 34,
-              "avg_R": -0.66
+              "n": 35,
+              "avg_R": -0.671
             }
           }
         },
         "vwap-ema-trend": {
-          "n": 128,
-          "win_rate": 0.141,
-          "avg_R": -0.578,
-          "avg_win": 105.16,
-          "avg_loss": -47.65,
-          "expectancy_usd": -26.16,
-          "total_usd": -3348.5,
+          "n": 124,
+          "win_rate": 0.137,
+          "avg_R": -0.592,
+          "avg_win": 104.06,
+          "avg_loss": -47.22,
+          "expectancy_usd": -26.48,
+          "total_usd": -3283.12,
           "by_window": {
             "first_hour": {
-              "n": 47,
-              "avg_R": -0.367
+              "n": 48,
+              "avg_R": -0.457
             },
             "last_hour": {
-              "n": 47,
-              "avg_R": -0.817
+              "n": 45,
+              "avg_R": -0.803
             },
             "midday": {
-              "n": 34,
-              "avg_R": -0.54
+              "n": 31,
+              "avg_R": -0.494
             }
           }
         }
