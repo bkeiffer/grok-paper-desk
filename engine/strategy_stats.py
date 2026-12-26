@@ -2,7 +2,7 @@
 """Per-strategy stats (options-income guide rules 05, 14, 15, 20). PAPER ONLY, read-only on the ledger.
 Reads PAPER_LEDGER/closed_trades.jsonl (paper fills) and STRATEGY_LAB/premium_shadow.jsonl + shadow_signals.jsonl (shadow).
 Writes PERFORMANCE/strategy_stats.md and .json. Usage: strategy_stats.py
-Per strategy: n, win rate, 95% range p +/- 1.96 sqrt(p(1-p)/n), avg win, avg loss, EV per trade, half-Kelly (reference only,
+Per strategy: n, win rate, 95% Wilson score range, avg win, avg loss, EV per trade, half-Kelly (reference only,
 never sizing), longest losing streak, and the streak-safe max loss (daily max / 5)."""
 import os, json, math
 from collections import defaultdict
@@ -14,7 +14,11 @@ def stats(pnls):
     if not n: return {"n": 0}
     wins = [x for x in pnls if x > 0]; losses = [-x for x in pnls if x <= 0]
     p = len(wins) / n
-    se = math.sqrt(p * (1 - p) / n)
+    z = 1.95996
+    denom = 1 + z * z / n
+    center = (p + z * z / (2 * n)) / denom
+    half = z * math.sqrt((p * (1 - p) + z * z / (4 * n)) / n) / denom
+    ci_lo, ci_hi = max(0.0, center - half), min(1.0, center + half)
     aw = sum(wins) / len(wins) if wins else 0.0
     al = sum(losses) / len(losses) if losses else 0.0
     ev = sum(pnls) / n
@@ -23,7 +27,7 @@ def stats(pnls):
     streak = cur = 0
     for x in pnls:
         cur = cur + 1 if x <= 0 else 0; streak = max(streak, cur)
-    return {"n": n, "win_rate": round(p, 3), "win_rate_95": [round(max(0, p - 1.96 * se), 3), round(min(1, p + 1.96 * se), 3)],
+    return {"n": n, "win_rate": round(p, 3), "win_rate_95": [round(ci_lo, 3), round(ci_hi, 3)],
             "avg_win": round(aw, 2), "avg_loss": round(al, 2), "ev_per_trade": round(ev, 2),
             "half_kelly_reference_only": round(kelly / 2, 3) if kelly is not None else None, "longest_losing_streak": streak,
             "trust": "low (n < 100)" if n < 100 else "ok"}
