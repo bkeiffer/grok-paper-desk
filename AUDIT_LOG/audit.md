@@ -351,3 +351,9 @@ ENGINE: Paper runner started (pid 7067, 2026-12-15-actions-owner).
 
 ## 2026-12-28 11:45 MST / 13:45 ET
 EXECUTOR (paper engine): PAPER SPREAD OPEN 1 x QQQ 2026-12-28 -680C/+681C (call-credit-spread) credit 0.15 (shorts at bid, longs at ask), width 1, max loss USD 85.12, max profit USD 14.88, breakevens [680.15], EV after costs USD 0.84. TP at cost 0.07, stop at cost 0.45, close by 1:50 PM AZ. Limits PASS. Position 20261228-0030.
+
+## 2026-12-28 11:49 MST / 13:49 ET
+EXECUTOR (paper engine): SPREAD TP confirm 1/2 20261228-0030 QQQ 2026-12-28 -680C/+681C: cost 0.06 <= 50% of credit 0.15; not closed yet, needs 2 consecutive valid marks
+
+## 2026-12-28 11:50 MST / 13:50 ET
+EXECUTOR (paper engine): PAPER SPREAD CLOSE 1 x QQQ 2026-12-28 -680C/+681C at cost 0.06 (shorts at ask, longs at bid; whole spread, no legging out). Reason: take profit: cost 0.06 <= 50% of credit 0.15 (confirmed on 2 consecutive valid marks). P&L USD +8.88 (0.1R of max loss USD 85.12). Position 20261228-0030.
