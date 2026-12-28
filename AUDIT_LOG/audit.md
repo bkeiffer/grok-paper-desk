@@ -336,3 +336,12 @@ ENGINE: Daily scorecard, PERFORMANCE/report.md and status.json updated.
 
 ## 2026-12-28 06:56 MST / 08:56 ET
 ENGINE: Paper runner started (pid 2218, 2026-12-15-actions-owner).
+
+## 2026-12-28 09:30 MST / 11:30 ET
+EXECUTOR (paper engine): PAPER SPREAD OPEN 1 x QQQ 2026-12-28 -672P/+671P (put-credit-spread) credit 0.19 (shorts at bid, longs at ask), width 1, max loss USD 81.12, max profit USD 18.88, breakevens [671.81], EV after costs USD 1.4. TP at cost 0.09, stop at cost 0.57, close by 1:50 PM AZ. Limits PASS. Position 20261228-0029.
+
+## 2026-12-28 09:32 MST / 11:32 ET
+EXECUTOR (paper engine): SPREAD TP confirm 1/2 20261228-0029 QQQ 2026-12-28 -672P/+671P: cost 0.07 <= 50% of credit 0.19; not closed yet, needs 2 consecutive valid marks
+
+## 2026-12-28 09:33 MST / 11:33 ET
+EXECUTOR (paper engine): PAPER SPREAD CLOSE 1 x QQQ 2026-12-28 -672P/+671P at cost 0.06 (shorts at ask, longs at bid; whole spread, no legging out). Reason: take profit: cost 0.06 <= 50% of credit 0.19 (confirmed on 2 consecutive valid marks). P&L USD +12.88 (0.16R of max loss USD 81.12). Position 20261228-0029.
