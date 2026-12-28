@@ -1,2 +1,18 @@
 2026-12-28 06:56:08 AZ runner start (pid 2218, version 2026-12-15-actions-owner, host actions)
 2026-12-28 06:56:08 AZ option chain source: Alpaca market data (indicative)
+2026-12-28 07:30:09 AZ entries check IWM 0DTE [first_hour]: 212 completed 1m bars, last 09:29 ET, age 9s, fresh signals 0
+2026-12-28 07:30:09 AZ entries check QQQ 0DTE [first_hour]: 307 completed 1m bars, last 09:29 ET, age 10s, fresh signals 0
+2026-12-28 07:30:10 AZ entries check SPY 0DTE [first_hour]: 312 completed 1m bars, last 09:29 ET, age 10s, fresh signals 0
+2026-12-28 07:30:10 AZ PREMIUM-SHADOW SPY-put-credit-spread: credit 0.17 width 1.0 max loss $83.12 EV $0.73 would_trade=True [] (shadow, no order)
+2026-12-28 07:30:10 AZ PREMIUM-SHADOW SPY-call-credit-spread: credit 0.18 width 1.0 max loss $82.12 EV $0.22 would_trade=True [] (shadow, no order)
+2026-12-28 07:30:10 AZ PREMIUM-SHADOW SPY-iron-condor: credit 0.35 width 1.0 max loss $65.24 EV $-9.92 would_trade=False ['EV -9.92 <= 0'] (shadow, no order)
+2026-12-28 07:30:11 AZ PREMIUM-SHADOW QQQ-put-credit-spread: credit 0.16 width 1.0 max loss $84.12 EV $-4.6 would_trade=False ['EV -4.60 <= 0'] (shadow, no order)
+2026-12-28 07:30:11 AZ PREMIUM-SHADOW QQQ-call-credit-spread: credit 0.06 width 1.0 max loss $94.12 EV $-5.43 would_trade=False ['EV -5.43 <= 0'] (shadow, no order)
+2026-12-28 07:30:11 AZ PREMIUM-SHADOW QQQ-iron-condor: credit 0.22 width 1.0 max loss $78.24 EV $-18.25 would_trade=False ['EV -18.25 <= 0'] (shadow, no order)
+2026-12-28 07:30:11 AZ PREMIUM-SHADOW IWM-put-credit-spread: credit 0.17 width 1.0 max loss $83.12 EV $-4.42 would_trade=False ['EV -4.42 <= 0'] (shadow, no order)
+2026-12-28 07:30:11 AZ PREMIUM-SHADOW IWM-call-credit-spread: credit 0.12 width 1.0 max loss $88.12 EV $-4.12 would_trade=False ['EV -4.12 <= 0'] (shadow, no order)
+2026-12-28 07:30:11 AZ PREMIUM-SHADOW IWM-iron-condor: credit 0.29 width 1.0 max loss $71.24 EV $-23.25 would_trade=False ['EV -23.25 <= 0'] (shadow, no order)
+2026-12-28 07:30:11 AZ SPREAD no entry: SPY-put-credit-spread: outside spread entry window 10:00-15:00 ET | SPY-call-credit-spread: outside spread entry window 10:00-15:00 ET
+2026-12-28 07:31:01 AZ entries check IWM 0DTE [first_hour]: 212 completed 1m bars, last 09:29 ET, age 61s, fresh signals 0
+2026-12-28 07:31:01 AZ entries check QQQ 0DTE [first_hour]: 307 completed 1m bars, last 09:29 ET, age 61s, fresh signals 0
+2026-12-28 07:31:01 AZ entries check SPY 0DTE [first_hour]: 312 completed 1m bars, last 09:29 ET, age 62s, fresh signals 0
