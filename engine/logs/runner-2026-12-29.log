@@ -91,3 +91,19 @@
 2026-12-29 07:53:00 AZ entries check IWM 0DTE [first_hour]: 194 completed 1m bars, last 09:52 ET, age 1s, fresh signals 0
 2026-12-29 07:53:00 AZ entries check QQQ 0DTE [first_hour]: 324 completed 1m bars, last 09:52 ET, age 1s, fresh signals 0
 2026-12-29 07:53:01 AZ entries check SPY 0DTE [first_hour]: 285 completed 1m bars, last 09:52 ET, age 1s, fresh signals 0
+2026-12-29 07:54:01 AZ entries check IWM 0DTE [first_hour]: 195 completed 1m bars, last 09:53 ET, age 1s, fresh signals 0
+2026-12-29 07:54:01 AZ entries check QQQ 0DTE [first_hour]: 325 completed 1m bars, last 09:53 ET, age 1s, fresh signals 0
+2026-12-29 07:54:01 AZ entries check SPY 0DTE [first_hour]: 286 completed 1m bars, last 09:53 ET, age 2s, fresh signals 0
+2026-12-29 07:55:00 AZ entries check IWM 0DTE [first_hour]: 196 completed 1m bars, last 09:54 ET, age 1s, fresh signals 0
+2026-12-29 07:55:00 AZ entries check QQQ 0DTE [first_hour]: 326 completed 1m bars, last 09:54 ET, age 1s, fresh signals 0
+2026-12-29 07:55:01 AZ entries check SPY 0DTE [first_hour]: 287 completed 1m bars, last 09:54 ET, age 1s, fresh signals 0
+2026-12-29 07:56:00 AZ entries check IWM 0DTE [first_hour]: 197 completed 1m bars, last 09:55 ET, age 1s, fresh signals 0
+2026-12-29 07:56:00 AZ entries check QQQ 0DTE [first_hour]: 327 completed 1m bars, last 09:55 ET, age 1s, fresh signals 0
+2026-12-29 07:56:01 AZ entries check SPY 0DTE [first_hour]: 288 completed 1m bars, last 09:55 ET, age 1s, fresh signals 0
+2026-12-29 07:57:00 AZ entries check IWM 0DTE [first_hour]: 198 completed 1m bars, last 09:56 ET, age 0s, fresh signals 0
+2026-12-29 07:57:00 AZ entries check QQQ 0DTE [first_hour]: 328 completed 1m bars, last 09:56 ET, age 1s, fresh signals 0
+2026-12-29 07:57:00 AZ entries check SPY 0DTE [first_hour]: 289 completed 1m bars, last 09:56 ET, age 1s, fresh signals 0
+2026-12-29 07:58:00 AZ entries check IWM 0DTE [first_hour]: 199 completed 1m bars, last 09:57 ET, age 1s, fresh signals 0
+2026-12-29 07:58:01 AZ entries check QQQ 0DTE [first_hour]: 329 completed 1m bars, last 09:57 ET, age 1s, fresh signals 1 vwap-ema-trend-C
+2026-12-29 07:58:01 AZ entries check SPY 0DTE [first_hour]: 290 completed 1m bars, last 09:57 ET, age 1s, fresh signals 0
+2026-12-29 07:59:00 AZ entries check IWM 0DTE [first_hour]: 200 completed 1m bars, last 09:58 ET, age 0s, fresh signals 0
