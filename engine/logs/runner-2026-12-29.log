@@ -146,3 +146,19 @@
 2026-12-29 08:09:00 AZ entries check IWM 0DTE [first_hour]: 210 completed 1m bars, last 10:08 ET, age 0s, fresh signals 0
 2026-12-29 08:09:00 AZ entries check QQQ 0DTE [first_hour]: 340 completed 1m bars, last 10:08 ET, age 1s, fresh signals 0
 2026-12-29 08:09:00 AZ entries check SPY 0DTE [first_hour]: 301 completed 1m bars, last 10:08 ET, age 1s, fresh signals 0
+2026-12-29 08:10:00 AZ entries check IWM 0DTE [first_hour]: 211 completed 1m bars, last 10:09 ET, age 1s, fresh signals 0
+2026-12-29 08:10:01 AZ entries check QQQ 0DTE [first_hour]: 341 completed 1m bars, last 10:09 ET, age 1s, fresh signals 0
+2026-12-29 08:10:01 AZ entries check SPY 0DTE [first_hour]: 302 completed 1m bars, last 10:09 ET, age 1s, fresh signals 0
+2026-12-29 08:11:00 AZ entries check IWM 0DTE [first_hour]: 212 completed 1m bars, last 10:10 ET, age 1s, fresh signals 0
+2026-12-29 08:11:01 AZ entries check QQQ 0DTE [first_hour]: 342 completed 1m bars, last 10:10 ET, age 1s, fresh signals 0
+2026-12-29 08:11:01 AZ entries check SPY 0DTE [first_hour]: 303 completed 1m bars, last 10:10 ET, age 1s, fresh signals 0
+2026-12-29 08:12:00 AZ entries check IWM 0DTE [first_hour]: 213 completed 1m bars, last 10:11 ET, age 0s, fresh signals 0
+2026-12-29 08:12:00 AZ entries check QQQ 0DTE [first_hour]: 343 completed 1m bars, last 10:11 ET, age 1s, fresh signals 1 vwap-ema-trend-P
+2026-12-29 08:12:00 AZ entries check SPY 0DTE [first_hour]: 304 completed 1m bars, last 10:11 ET, age 1s, fresh signals 1 orb-breakout-P
+2026-12-29 08:13:01 AZ entries check IWM 0DTE [first_hour]: 214 completed 1m bars, last 10:12 ET, age 1s, fresh signals 0
+2026-12-29 08:13:01 AZ entries check QQQ 0DTE [first_hour]: 344 completed 1m bars, last 10:12 ET, age 1s, fresh signals 1 vwap-ema-trend-P
+2026-12-29 08:13:01 AZ entries check SPY 0DTE [first_hour]: 305 completed 1m bars, last 10:12 ET, age 1s, fresh signals 2 orb-breakout-P, pm-break-retest-P
+2026-12-29 08:13:01 AZ SHADOW pm-break-retest-P-202612291013: pm-break-retest-P spot 737.10 [first_hour] NO order placed (shadow mode); would have bought 11 x SPY261229P00736000 at ask $0.50
+2026-12-29 08:14:01 AZ entries check IWM 0DTE [first_hour]: 215 completed 1m bars, last 10:13 ET, age 1s, fresh signals 0
+2026-12-29 08:14:01 AZ entries check QQQ 0DTE [first_hour]: 345 completed 1m bars, last 10:13 ET, age 1s, fresh signals 0
+2026-12-29 08:14:01 AZ entries check SPY 0DTE [first_hour]: 306 completed 1m bars, last 10:13 ET, age 2s, fresh signals 1 pm-break-retest-P
