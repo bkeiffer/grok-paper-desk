@@ -44,8 +44,8 @@
     "tp_confirm_hits": 0,
     "entry_time": "2026-12-29T11:30:02-07:00",
     "entry_close_cost": 0.19,
-    "last_close_cost": 0.18,
-    "last_mark_time": "2026-12-29T11:57:00-07:00",
+    "last_close_cost": 0.1,
+    "last_mark_time": "2026-12-29T12:02:01-07:00",
     "fees_paid": 0.06,
     "equity_at_entry": 2334.16,
     "limits_check": "PASS",
@@ -78,9 +78,9 @@
         "right": "P",
         "strike": 673.0,
         "expiry": "2026-12-29",
-        "bid": 0.21,
-        "ask": 0.22,
-        "age_s": 0.625186,
+        "bid": 0.19,
+        "ask": 0.2,
+        "age_s": 0.757316,
         "source": "Alpaca market data (data.alpaca.markets, indicative options feed / IEX stocks) (age = quote timestamp)"
       },
       {
@@ -88,9 +88,9 @@
         "right": "P",
         "strike": 672.0,
         "expiry": "2026-12-29",
-        "bid": 0.04,
-        "ask": 0.05,
-        "age_s": 0.143194,
+        "bid": 0.1,
+        "ask": 0.11,
+        "age_s": 0.120793,
         "source": "Alpaca market data (data.alpaca.markets, indicative options feed / IEX stocks) (age = quote timestamp)"
       }
     ]
