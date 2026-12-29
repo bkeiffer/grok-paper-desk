@@ -556,3 +556,18 @@
 2026-12-29 10:06:00 AZ entries check IWM 0DTE [midday]: 327 completed 1m bars, last 12:05 ET, age 0s, fresh signals 0
 2026-12-29 10:06:00 AZ entries check QQQ 0DTE [midday]: 457 completed 1m bars, last 12:05 ET, age 0s, fresh signals 0
 2026-12-29 10:06:00 AZ entries check SPY 0DTE [midday]: 418 completed 1m bars, last 12:05 ET, age 1s, fresh signals 0
+2026-12-29 10:07:01 AZ entries check IWM 0DTE [midday]: 328 completed 1m bars, last 12:06 ET, age 1s, fresh signals 0
+2026-12-29 10:07:01 AZ entries check QQQ 0DTE [midday]: 458 completed 1m bars, last 12:06 ET, age 1s, fresh signals 0
+2026-12-29 10:07:01 AZ entries check SPY 0DTE [midday]: 419 completed 1m bars, last 12:06 ET, age 1s, fresh signals 0
+2026-12-29 10:08:00 AZ entries check IWM 0DTE [midday]: 329 completed 1m bars, last 12:07 ET, age 1s, fresh signals 0
+2026-12-29 10:08:00 AZ entries check QQQ 0DTE [midday]: 459 completed 1m bars, last 12:07 ET, age 1s, fresh signals 0
+2026-12-29 10:08:01 AZ entries check SPY 0DTE [midday]: 420 completed 1m bars, last 12:07 ET, age 1s, fresh signals 0
+2026-12-29 10:09:00 AZ entries check IWM 0DTE [midday]: 330 completed 1m bars, last 12:08 ET, age 0s, fresh signals 0
+2026-12-29 10:09:00 AZ entries check QQQ 0DTE [midday]: 460 completed 1m bars, last 12:08 ET, age 1s, fresh signals 0
+2026-12-29 10:09:00 AZ entries check SPY 0DTE [midday]: 421 completed 1m bars, last 12:08 ET, age 1s, fresh signals 0
+2026-12-29 10:10:01 AZ entries check IWM 0DTE [midday]: 331 completed 1m bars, last 12:09 ET, age 1s, fresh signals 0
+2026-12-29 10:10:01 AZ entries check QQQ 0DTE [midday]: 461 completed 1m bars, last 12:09 ET, age 1s, fresh signals 1 orb-breakout-P
+2026-12-29 10:10:01 AZ entries check SPY 0DTE [midday]: 422 completed 1m bars, last 12:09 ET, age 2s, fresh signals 0
+2026-12-29 10:11:00 AZ entries check IWM 0DTE [midday]: 332 completed 1m bars, last 12:10 ET, age 1s, fresh signals 1 vwap-ema-trend-P
+2026-12-29 10:11:01 AZ entries check QQQ 0DTE [midday]: 462 completed 1m bars, last 12:10 ET, age 1s, fresh signals 1 orb-breakout-P
+2026-12-29 10:11:01 AZ entries check SPY 0DTE [midday]: 423 completed 1m bars, last 12:10 ET, age 1s, fresh signals 0
