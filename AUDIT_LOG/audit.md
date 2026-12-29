@@ -393,3 +393,6 @@ EXECUTOR (paper engine): SPREAD TP confirm reset to 0 for 20261229-0033: mark sk
 
 ## 2026-12-29 09:25 MST / 11:25 ET
 EXECUTOR (paper engine): SPREAD TP confirm 1/2 20261229-0033 SPY 2026-12-29 -734P/+733P: cost 0.06 <= 50% of credit 0.16; not closed yet, needs 2 consecutive valid marks
+
+## 2026-12-29 09:26 MST / 11:26 ET
+EXECUTOR (paper engine): PAPER SPREAD CLOSE 1 x SPY 2026-12-29 -734P/+733P at cost 0.06 (shorts at ask, longs at bid; whole spread, no legging out). Reason: take profit: cost 0.06 <= 50% of credit 0.16 (confirmed on 2 consecutive valid marks). P&L USD +9.88 (0.12R of max loss USD 84.12). Position 20261229-0033.
