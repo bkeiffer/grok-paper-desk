@@ -1313,3 +1313,8 @@
 2026-12-29 13:45:01 AZ PREMIUM-SHADOW SPY-call-credit-spread: credit 0.03 width 1.0 max loss $97.12 EV $-1.54 would_trade=False ['EV -1.54 <= 0'] (shadow, no order)
 2026-12-29 13:45:02 AZ PREMIUM-SHADOW QQQ-call-credit-spread: credit 0.11 width 1.0 max loss $89.12 EV $-0.17 would_trade=False ['EV -0.17 <= 0'] (shadow, no order)
 2026-12-29 13:45:02 AZ post-entry monitor: loop ok (entries closed, waiting for session end)
+2026-12-29 13:46:01 AZ post-entry monitor: loop ok (entries closed, waiting for session end)
+2026-12-29 13:47:02 AZ post-entry monitor: loop ok (entries closed, waiting for session end)
+2026-12-29 13:48:01 AZ post-entry monitor: loop ok (entries closed, waiting for session end)
+2026-12-29 13:49:01 AZ post-entry monitor: loop ok (entries closed, waiting for session end)
+2026-12-29 13:50:01 AZ post-entry monitor: loop ok (entries closed, waiting for session end)
