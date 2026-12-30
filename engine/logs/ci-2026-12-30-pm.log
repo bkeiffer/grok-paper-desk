@@ -1,2 +1,5 @@
 2026-12-30 14:06:55 AZ [pm] start: role pm, branch main, run 52800234853-1, trading day True
 2026-12-30 14:06:56 AZ [pm] option chain source: Alpaca market data (indicative)
+2026-12-30 14:06:57 AZ [pm] claimed pm for 2026-12-30 (run 52800234853-1)
+2026-12-30 14:06:57 AZ [pm] PM ready; waiting for the AM handoff
+2026-12-30 14:06:57 AZ [pm] AM finished (done); taking over
