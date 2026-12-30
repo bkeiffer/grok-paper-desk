@@ -432,3 +432,6 @@ ENGINE: Paper runner started (pid 2465, 2026-12-15-actions-owner).
 
 ## 2026-12-30 14:06 MST / 16:06 ET
 ENGINE: Daily scorecard, PERFORMANCE/report.md and status.json updated.
+
+## 2026-12-30 14:30 MST / 16:30 ET
+DESK OPS (paper-only reliability fix): Hardened AM->PM cloud handoff after Dec 30 GitHub Actions runner-queue outage (incident 7tc25rmr251l delayed PM run 52800234853 by 3h51m). Dispatches PM earlier (09:00 AZ + 09:05 AZ cron), added in-flight PM guard to stop duplicate concurrency-cancelled dispatches, fixed PM ready-lease refresh skip bug, bumped --max-minutes to 350 (timeout 356m), added uncovered_handoff alert on AM time-limit exit, added -1.0s clock-skew tolerance in skeptic_audit.py, synced early-close/holiday-aware session_gap_report.py and added desk_checks scripts to box_sync.py. No changes to limits.json, active.json, strategy rules, capital, or universe. All 6 test suites passed.

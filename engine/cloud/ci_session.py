@@ -159,7 +159,30 @@ def control_check():
     if os.path.exists(os.path.join(ROOT, "engine", "STOP")): return "engine/STOP exists (runner stopped on purpose)"
     return None
 
+def pm_run_inflight():
+    """Return an existing queued/in_progress workflow_dispatch PM run created after this AM job started, or None."""
+    try:
+        r = subprocess.run(
+            ["gh", "run", "list", "--workflow", "paper-session.yml", "--branch", BRANCH, "--limit", "10",
+             "--json", "databaseId,status,event,createdAt"],
+            cwd=ROOT, capture_output=True, text=True, timeout=30,
+        )
+        if r.returncode != 0 or not r.stdout.strip(): return None
+        t0_utc = datetime.fromtimestamp(T0, tz=ZoneInfo("UTC"))
+        for run in json.loads(r.stdout):
+            if run.get("event") != "workflow_dispatch" or run.get("status") not in ("queued", "in_progress"): continue
+            ca = datetime.fromisoformat(run["createdAt"].replace("Z", "+00:00"))
+            if ca >= t0_utc - timedelta(minutes=2): return run
+    except Exception:
+        pass
+    return None
+
 def dispatch_pm():
+    inflight = pm_run_inflight()
+    if inflight:
+        age_m = (datetime.now(ZoneInfo("UTC")) - datetime.fromisoformat(inflight["createdAt"].replace("Z", "+00:00"))).total_seconds() / 60
+        say(f"PM run {inflight['databaseId']} already {inflight['status']} ({age_m:.0f}m); skipping duplicate dispatch")
+        return
     cmd = ["gh", "workflow", "run", "paper-session.yml", "--ref", BRANCH, "-f", "role=pm"] + (["-f", f"extra_args={ARGS.pm_args}"] if ARGS.pm_args else [])
     r = subprocess.run(cmd, cwd=ROOT, capture_output=True, text=True)
     say("dispatched PM job" if r.returncode == 0 else f"PM dispatch failed: {r.stderr.strip()[:200]}")
@@ -215,13 +238,21 @@ def main():
             return None
         why = run_session("am", am_end)
         if why in ("handoff to PM", "AM job time limit"):
+            pm_now = jrd(lease_path("pm")) or {}
+            pm_ok = pm_now.get("status") in ("ready", "running") and lease_age(pm_now) < 12 * 60
+            if why == "AM job time limit" and not pm_ok:
+                say("WARNING: AM hit job time limit without PM ready; session uncovered until PM starts")
+                print("::error::AM hit job time limit without PM ready — session uncovered until PM runner starts", flush=True)
+                dispatch_pm()
             stop_runner(why, wait_for_loop=True)
             hb = jrd("PERFORMANCE/runner_heartbeat.json") or {}
-            lease_set("am", "done", reason=why, last_loop_started=hb.get("last_loop_started"), stopped=now().isoformat(timespec="seconds"))
+            lease_set("am", "done", reason=why, pm_ready_at_exit=pm_ok, uncovered_handoff=(why == "AM job time limit" and not pm_ok),
+                      last_loop_started=hb.get("last_loop_started"), stopped=now().isoformat(timespec="seconds"))
             push(f"am: {why}"); say(f"AM done: {why}; final state pushed")
         return
     # PM: READY (claimed) -> wait for the AM handoff (or a dead AM) -> run
     say("PM ready; waiting for the AM handoff")
+    last_ready_push = time.time()
     while True:
         guard_paper()
         am = None
@@ -233,7 +264,7 @@ def main():
         if am and str(am.get("status", "")).startswith("done"): say(f"AM finished ({am.get('status')}); taking over"); break
         if am and lease_age(am) > 12 * 60: say(f"AM lease stale ({lease_age(am):.0f}s); AM job presumed dead; taking over"); break
         if not am and now() >= at("07:15"): say("no AM job today; taking over now"); break
-        if time.time() - T0 > 30 and int(time.time()) % 300 < 3: lease_set("pm", "ready"); push("pm: ready")
+        if time.time() - last_ready_push >= 240: lease_set("pm", "ready"); push("pm: ready"); last_ready_push = time.time()
         why = control_check()
         if why: say(f"not running: {why}"); lease_set("pm", "done-control", reason=why); push("pm: not started"); return
         time.sleep(3)
@@ -300,8 +331,8 @@ def test():
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("--role", choices=["am", "pm", "test"], required=True)
-    ap.add_argument("--handoff", default="10:50"); ap.add_argument("--dispatch-at", default="10:15"); ap.add_argument("--end", default="14:40")
-    ap.add_argument("--max-minutes", type=int, default=345); ap.add_argument("--test-minutes", type=float, default=6)
+    ap.add_argument("--handoff", default="10:50"); ap.add_argument("--dispatch-at", default="09:00"); ap.add_argument("--end", default="14:40")
+    ap.add_argument("--max-minutes", type=int, default=350); ap.add_argument("--test-minutes", type=float, default=6)
     ap.add_argument("--pm-args", default="", help="tests only: extra args for the dispatched PM job")
     ap.add_argument("--force", action="store_true", help="run on a non-trading day (tests on a test branch only)")
     ARGS = ap.parse_args()

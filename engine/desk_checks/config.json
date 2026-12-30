@@ -10,6 +10,7 @@
     "fill_vs_quote_tolerance_usd": 0.011,
     "stale_quote_warn_factor": 1.0,
     "stale_quote_hard_factor": 1.5,
+    "min_quote_age_seconds": -1.0,
     "time_stop_grace_min_warn": 3,
     "time_stop_grace_min_hard": 10,
     "flatten_grace_min_warn": 2,

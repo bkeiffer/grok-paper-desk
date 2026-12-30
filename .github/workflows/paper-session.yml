@@ -10,8 +10,9 @@ on:
     - cron: "0 13 * * 1-5"    # AM 06:00 AZ (primary; absorbs 35-45 min GitHub cron lag before open)
     - cron: "20 13 * * 1-5"   # AM 06:20 AZ (backup; exits at once if an AM run already owns today)
     - cron: "40 13 * * 1-5"   # AM 06:40 AZ (2nd backup)
-    - cron: "7 17 * * 1-5"    # PM 10:07 AZ (backup; the AM job also dispatches the PM job from 10:15 AZ)
-    - cron: "31 17 * * 1-5"   # PM 10:31 AZ (2nd backup)
+    - cron: "5 16 * * 1-5"    # PM 09:05 AZ (early backup; AM dispatches PM from 09:00 AZ so PM has ~2h buffer before 10:50 handoff)
+    - cron: "7 17 * * 1-5"    # PM 10:07 AZ (2nd PM backup)
+    - cron: "31 17 * * 1-5"   # PM 10:31 AZ (3rd PM backup)
   workflow_dispatch:
     inputs:
       role: { description: "am | pm | test", required: true, default: test, type: choice, options: [am, pm, test] }
@@ -21,18 +22,18 @@ permissions:
   contents: write
   actions: write
 concurrency:
-  group: paper-${{ github.ref_name }}-${{ github.event.inputs.role || (contains(github.event.schedule, ' 17 ') && 'pm' || 'am') }}
+  group: paper-${{ github.ref_name }}-${{ github.event.inputs.role || ((contains(github.event.schedule, ' 16 ') || contains(github.event.schedule, ' 17 ')) && 'pm' || 'am') }}
   cancel-in-progress: false
 jobs:
   session:
     runs-on: ubuntu-latest
-    timeout-minutes: 355
+    timeout-minutes: 356
     env:
       TZ: America/Phoenix
       GROK_RUNNER_HOST: actions
       GH_TOKEN: ${{ github.token }}
       PYTHONUNBUFFERED: "1"
-      ROLE: ${{ github.event.inputs.role || (contains(github.event.schedule, ' 17 ') && 'pm' || 'am') }}
+      ROLE: ${{ github.event.inputs.role || ((contains(github.event.schedule, ' 16 ') || contains(github.event.schedule, ' 17 ')) && 'pm' || 'am') }}
     steps:
       - uses: actions/checkout@v4
         with: { fetch-depth: 0 }

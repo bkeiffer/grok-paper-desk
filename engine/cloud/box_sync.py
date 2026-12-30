@@ -37,7 +37,9 @@ ENGINE_CODE = ["engine/" + f for f in ("common.py", "data.py", "executor.py", "k
                "runner.py", "sources.py", "strategies.py", "backtest.py", "rescore.py", "README.md", "requirements.txt")] + \
               ["engine/cloud/ci_session.py", "engine/cloud/box_sync.py", "engine/cloud/owner.sh",
               "engine/premium_shadow.py", "engine/spreads.py", "engine/pretrade_checklist.py", "engine/strategy_stats.py",
-              "DESK_RULES/options_income_rules.md"]
+              "DESK_RULES/options_income_rules.md"] + \
+              ["engine/desk_checks/" + f for f in ("analyst_rescore.py", "config.json", "daily.sh", "lib.py",
+               "risk_guard.py", "selftest.py", "session_gap_report.py", "skeptic_audit.py", "weekly.sh")]
 PUSH = ["DESK_RULES/limits.json", "DESK_RULES/catalyst_calendar.json", "STRATEGY_LAB/active.json", "STRATEGY_LAB/results.json",
         "STRATEGY_LAB/changelog.md"] + ENGINE_CODE
 

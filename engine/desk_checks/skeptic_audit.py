@@ -13,7 +13,7 @@ def main():
     ap = lib.common_args("SKEPTIC daily audit"); ap.add_argument("--date", default=None, help="ET session date to audit (default: latest completed session)")
     ap.add_argument("--no-kill", action="store_true", help="report hard anomalies but do not create KILL")
     a = ap.parse_args(); ctx = lib.Ctx(a.desk_root, a.now, a.dry_run, "SKEPTIC (desk_checks/skeptic_audit)")
-    C = lib.config(ctx, "skeptic"); L, prof = lib.limits(ctx); fills_cfg = L["fills"]; max_age = fills_cfg["max_quote_age_seconds"]
+    C = lib.config(ctx, "skeptic"); L, prof = lib.limits(ctx); fills_cfg = L["fills"]; max_age = fills_cfg["max_quote_age_seconds"]; min_age = float(C.get("min_quote_age_seconds", -1.0))
     F = []  # findings
     def add(sev, code, ref, msg): F.append({"sev": sev, "code": code, "ref": ref, "msg": msg})
 
@@ -88,6 +88,7 @@ def main():
         age = q.get("age_s")
         if str(q.get("source", "")).startswith("SIMULATED"): add("hard", "simulated-quote", ref, f"{side} used a SIMULATED quote on a non-test trade"); return
         if age is None: add("warn", "no-quote-age", ref, f"{side} quote has no age_s"); return
+        if float(age) < min_age: add("warn", "negative-quote-age", ref, f"{side} quote age {float(age):.3f}s (< {min_age:.1f}s clock-skew tolerance)"); return
         if age > max_age * C["stale_quote_hard_factor"]: add("hard", "stale-quote", ref, f"{side} quote {age:.0f}s old (limit {max_age}s)")
         elif age > max_age * C["stale_quote_warn_factor"]: add("warn", "stale-quote", ref, f"{side} quote {age:.0f}s old (limit {max_age}s)")
 
@@ -171,6 +172,8 @@ def main():
             if str(l.get("source", "")).startswith("SIMULATED"):
                 add("hard", "simulated-quote", ref, f"spread {side_lbl} used a SIMULATED leg quote on a non-test trade")
             age = l.get("age_s")
+            if age is not None and float(age) < min_age:
+                add("warn", "spread-negative-quote-age", ref, f"spread {side_lbl} leg {l.get('right')} {l.get('strike')} quote age {float(age):.3f}s (< {min_age:.1f}s clock-skew tolerance)")
             if age is not None and float(age) > 900:
                 add("warn", "spread-stale-quote", ref, f"spread {side_lbl} leg {l.get('right')} {l.get('strike')} quote {float(age):.0f}s old (> 900s)")
             b, a_ = float(l.get("bid") or 0), float(l.get("ask") or 0)

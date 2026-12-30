@@ -100,6 +100,21 @@ def test_skeptic():
     # not yet closed -> audits previous session, flat
     r = run("skeptic_audit.py", d, "--no-kill", now=ts("2026-12-07", "06:00")); check("skeptic: pre-open Monday audits Friday", r["session_date"] == "2026-12-04")
     r = run("skeptic_audit.py", mkdesk(), now=ts("2026-12-12", "12:00")); check("skeptic: weekend date handled", r["session_date"] == "2026-12-11")
+    # clock-skew negative quote age tolerance: -0.122s allowed, < -1.0s flagged (Dec 30, 2026)
+    d = mkdesk(); lg = Ledger(d); lg.trade("2026-12-04", "09:40", "09:48", ask=0.50, bid=0.48, qty=1, stop=0.40, exit_price=0.40, age=-0.122, xage=-0.5, risk=10.06); lg.write()
+    r = run("skeptic_audit.py", d, "--dry-run", now=NOW)
+    check("skeptic: small negative quote age (-0.122s/-0.5s) within -1.0s tolerance passes", r["hard"] == 0 and r["warn"] == 0, json.dumps(r["findings"]))
+    d = mkdesk(); lg = Ledger(d); lg.trade("2026-12-04", "09:40", "09:48", ask=0.50, bid=0.48, qty=1, stop=0.40, exit_price=0.40, age=-1.5, xage=-0.1, risk=10.06); lg.write()
+    r = run("skeptic_audit.py", d, "--dry-run", now=NOW); wcodes = {f["code"] for f in r["findings"] if f["sev"] == "warn"}
+    check("skeptic: quote age < -1.0s (-1.5s) flagged as negative-quote-age warn", "negative-quote-age" in wcodes and r["hard"] == 0, json.dumps(r["findings"]))
+    # cloud handoff + box_sync invariants (Dec 30, 2026)
+    ci_src = open(os.path.join(HERE, "..", "cloud", "ci_session.py")).read()
+    bs_src = open(os.path.join(HERE, "..", "cloud", "box_sync.py")).read()
+    check("ci_session: early PM dispatch (09:00), max-minutes 350, inflight guard, non-skipping ready refresh",
+          '--dispatch-at", default="09:00"' in ci_src and '--max-minutes", type=int, default=350' in ci_src
+          and "def pm_run_inflight(" in ci_src and "last_ready_push" in ci_src and "uncovered_handoff" in ci_src)
+    check("box_sync: desk_checks scripts included in ENGINE_CODE",
+          "session_gap_report.py" in bs_src and "skeptic_audit.py" in bs_src)
 
 def test_risk():
     d = mkdesk(); L = Ledger(d); L.write()
