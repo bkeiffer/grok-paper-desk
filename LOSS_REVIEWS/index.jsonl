@@ -1,1 +1,2 @@
 {"id": "20261214-0001", "date": "2026-12-14", "strategy": "pm-break-retest", "pnl": -24.48, "tags": ["stopped-fast"], "test": false}
+{"id": "20261230-0035", "date": "2026-12-30", "strategy": "premium-credit-spreads", "structure": "put-credit-spread", "pnl": -39.12, "tags": ["stop-hit", "itm-assignment-risk"], "test": false}

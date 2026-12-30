@@ -423,3 +423,6 @@ EXECUTOR (paper engine): PAPER SPREAD OPEN 1 x QQQ 2026-12-30 -672P/+671P (put-c
 
 ## 2026-12-30 08:37 MST / 10:37 ET
 EXECUTOR (paper engine): SPREAD RISK NOTE 20261230-0035: short P 672.0 is in the money (spot 671.98); early assignment possible on a real account. Paper: no action beyond the normal exits.
+
+## 2026-12-30 09:25 MST / 11:25 ET
+EXECUTOR (paper engine): PAPER SPREAD CLOSE 1 x QQQ 2026-12-30 -672P/+671P at cost 0.58 (shorts at ask, longs at bid; whole spread, no legging out). Reason: stop: loss reached 2x credit (cost 0.58 >= 0.57). P&L USD -39.12 (-0.48R of max loss USD 81.12). Position 20261230-0035.
