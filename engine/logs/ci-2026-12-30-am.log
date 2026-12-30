@@ -1,2 +1,4 @@
 2026-12-30 06:52:14 AZ [am] start: role am, branch main, run 52763735679-1, trading day True
 2026-12-30 06:52:15 AZ [am] option chain source: Alpaca market data (indicative)
+2026-12-30 06:52:16 AZ [am] claimed am for 2026-12-30 (run 52763735679-1)
+2026-12-30 06:52:16 AZ [am] paper runner started (pid 2383)
