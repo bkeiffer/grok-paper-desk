@@ -1096,3 +1096,6 @@
 2026-12-30 12:38:00 AZ entries check QQQ 0DTE [midday]: 576 completed 1m bars, last 14:37 ET, age 1s, fresh signals 0
 2026-12-30 12:38:00 AZ entries check SPY 0DTE [midday]: 558 completed 1m bars, last 14:37 ET, age 1s, fresh signals 0
 2026-12-30 12:38:03 AZ cloud stop file found (actions job handoff/end); exiting
+2026-12-30 14:06:58 AZ runner start (pid 2465, version 2026-12-15-actions-owner, host actions)
+2026-12-30 14:06:58 AZ option chain source: Alpaca market data (indicative)
+2026-12-30 14:06:59 AZ cloud stop file found (actions job handoff/end); exiting

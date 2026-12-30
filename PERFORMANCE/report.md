@@ -1,10 +1,10 @@
 # Grok Trading Desk: $200 to $10k paper challenge, performance report
-Generated Tue Dec 29, 2026 02:05 PM AZ. Paper only; local ledger; real money disabled.
+Generated Wed Dec 30, 2026 02:06 PM AZ. Paper only; local ledger; real money disabled.
 
-**Equity $2,349.04** (start $2,000.00, return +17.5%). Goal $10,000: 23.5% of the way. Busted: no. Kill switch: off. Max drawdown (daily closes): 4.9%.
+**Equity $2,309.92** (start $2,000.00, return +15.5%). Goal $10,000: 23.1% of the way. Busted: no. Kill switch: off. Max drawdown (daily closes): 4.9%.
 
 ## Overall
-Trades 34, win rate 97%, avg win $10.58, avg loss $-24.48, expectancy $+9.55/trade, avg +0.09R, net P&L $+324.56.
+Trades 35, win rate 94%, avg win $10.58, avg loss $-31.80, expectancy $+8.16/trade, avg +0.08R, net P&L $+285.44.
 
 ## Equity curve (end of day)
 | Date | Equity |
@@ -26,18 +26,19 @@ Trades 34, win rate 97%, avg win $10.58, avg loss $-24.48, expectancy $+9.55/tra
 | 2026-12-24 | $2,278.76 |
 | 2026-12-28 | $2,310.40 |
 | 2026-12-29 | $2,349.04 |
+| 2026-12-30 | $2,309.92 |
 
 ## Per strategy
 | Strategy | Trades | Win rate | Avg R | Avg win | Avg loss | Expectancy | P&L |
 |---|---|---|---|---|---|---|---|
 | pm-break-retest | 1 | 0% | -1.00 | $0.00 | $-24.48 | $-24.48 | $-24.48 |
-| premium-credit-spreads | 33 | 100% | +0.12 | $10.58 | $0.00 | $+10.58 | $+349.04 |
+| premium-credit-spreads | 34 | 97% | +0.11 | $10.58 | $-39.12 | $+9.12 | $+309.92 |
 
 
 ## Midday trades by filter
 | Strategy | Trades | Win rate | Avg R | Avg win | Avg loss | Expectancy | P&L |
 |---|---|---|---|---|---|---|---|
-|  | 33 | 100% | +0.12 | $10.58 | $0.00 | $+10.58 | $+349.04 |
+|  | 34 | 97% | +0.11 | $10.58 | $-39.12 | $+9.12 | $+309.92 |
 
 
 ## Active strategies
@@ -50,8 +51,9 @@ Trades 34, win rate 97%, avg win $10.58, avg loss $-24.48, expectancy $+9.55/tra
 - premium-credit-spreads: active (ACTIVE (paper fills) from Dec 16, 2026. Renn Dec 15, 2026 10:14 PM AZ: 'Yes do it for spreads'. Gate met Dec 15 ~10:35 PM AZ: test_spreads 41/41, selftest ALL PASS, test_rebuild 58/58, synthetic_flow 75/75, test_dec15 46/46, live-loop dry run (real Yahoo chains, fake clock) with no stalls (2-6 s per loop) and the 1:50 PM AZ spread close firing. Defined-risk 0DTE put/call credit spreads and iron condors on SPY/QQQ/IWM, PAPER multi-leg fills (engine/spreads.py). Entries only when the checklist passes (EV > 0 after costs) 10:00-15:00 ET; max loss <= $100 and the daily budget; 1 position shared with long options; TP 50% of max profit, stop at a 2x-credit loss, closed by 1:50 PM AZ; no naked shorts, no rolling. To go back to log-only: set status to 'shadow' (no restart needed).); windows []
 
 ## Losing trades
-1 losing trades. Most common post-mortem tags: stopped-fast (1)
+2 losing trades. Most common post-mortem tags: stopped-fast (1), stop-hit (1), itm-assignment-risk (1)
 - 2026-12-14T07:45 pm-break-retest SPY261214C00719000 $-24.48: premium stop 0.11 hit (bid 0.11)
+- 2026-12-30T09:25 premium-credit-spreads QQQ 2026-12-30 -672P/+671P $-39.12: stop: loss reached 2x credit (cost 0.58 >= 0.57)
 
 ## Changes made (STRATEGY_LAB/changelog.md, latest)
 - **pm-break-retest VIX > 17.85 (split after Dec 14):** STILL NOT CONFIRMED (0 new VIX > 17.85 sessions Dec 21-23; SPY OOS n=4 -0.052R; pooled stress -0.242R). Unfiltered rolling 60d SPY +0.004R (stress -0.219R), QQQ -0.080R, IWM +0.220R (stress -0.288R). Keep SHADOW.
