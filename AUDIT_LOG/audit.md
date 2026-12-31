@@ -480,3 +480,9 @@ EXECUTOR (paper engine): SPREAD TP confirm 1/2 20261231-0039 QQQ 2026-12-31 -655
 
 ## 2026-12-31 11:32 MST / 13:32 ET
 EXECUTOR (paper engine): SPREAD TP confirm reset to 0 for 20261231-0039: mark skipped (no valid quote); needs 2 consecutive valid marks
+
+## 2026-12-31 11:36 MST / 13:36 ET
+EXECUTOR (paper engine): SPREAD TP confirm 1/2 20261231-0039 QQQ 2026-12-31 -655P/+654P: cost 0.07 <= 50% of credit 0.17; not closed yet, needs 2 consecutive valid marks
+
+## 2026-12-31 11:37 MST / 13:37 ET
+EXECUTOR (paper engine): PAPER SPREAD CLOSE 1 x QQQ 2026-12-31 -655P/+654P at cost 0.07 (shorts at ask, longs at bid; whole spread, no legging out). Reason: take profit: cost 0.07 <= 50% of credit 0.17 (confirmed on 2 consecutive valid marks). P&L USD +9.88 (0.12R of max loss USD 83.12). Position 20261231-0039.
