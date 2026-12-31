@@ -1,10 +1,10 @@
 # Grok Trading Desk: $200 to $10k paper challenge, performance report
-Generated Wed Dec 30, 2026 02:06 PM AZ. Paper only; local ledger; real money disabled.
+Generated Thu Dec 31, 2026 02:05 PM AZ. Paper only; local ledger; real money disabled.
 
-**Equity $2,309.92** (start $2,000.00, return +15.5%). Goal $10,000: 23.1% of the way. Busted: no. Kill switch: off. Max drawdown (daily closes): 4.9%.
+**Equity $2,368.32** (start $2,000.00, return +18.4%). Goal $10,000: 23.7% of the way. Busted: no. Kill switch: off. Max drawdown (daily closes): 4.9%.
 
 ## Overall
-Trades 35, win rate 94%, avg win $10.58, avg loss $-31.80, expectancy $+8.16/trade, avg +0.08R, net P&L $+285.44.
+Trades 40, win rate 95%, avg win $10.72, avg loss $-31.80, expectancy $+8.60/trade, avg +0.08R, net P&L $+343.84.
 
 ## Equity curve (end of day)
 | Date | Equity |
@@ -27,18 +27,19 @@ Trades 35, win rate 94%, avg win $10.58, avg loss $-31.80, expectancy $+8.16/tra
 | 2026-12-28 | $2,310.40 |
 | 2026-12-29 | $2,349.04 |
 | 2026-12-30 | $2,309.92 |
+| 2026-12-31 | $2,368.32 |
 
 ## Per strategy
 | Strategy | Trades | Win rate | Avg R | Avg win | Avg loss | Expectancy | P&L |
 |---|---|---|---|---|---|---|---|
 | pm-break-retest | 1 | 0% | -1.00 | $0.00 | $-24.48 | $-24.48 | $-24.48 |
-| premium-credit-spreads | 34 | 97% | +0.11 | $10.58 | $-39.12 | $+9.12 | $+309.92 |
+| premium-credit-spreads | 39 | 97% | +0.11 | $10.72 | $-39.12 | $+9.44 | $+368.32 |
 
 
 ## Midday trades by filter
 | Strategy | Trades | Win rate | Avg R | Avg win | Avg loss | Expectancy | P&L |
 |---|---|---|---|---|---|---|---|
-|  | 34 | 97% | +0.11 | $10.58 | $-39.12 | $+9.12 | $+309.92 |
+|  | 39 | 97% | +0.11 | $10.72 | $-39.12 | $+9.44 | $+368.32 |
 
 
 ## Active strategies
@@ -56,18 +57,18 @@ Trades 35, win rate 94%, avg win $10.58, avg loss $-31.80, expectancy $+8.16/tra
 - 2026-12-30T09:25 premium-credit-spreads QQQ 2026-12-30 -672P/+671P $-39.12: stop: loss reached 2x credit (cost 0.58 >= 0.57)
 
 ## Changes made (STRATEGY_LAB/changelog.md, latest)
-- **pm-break-retest VIX > 17.85 (split after Dec 14):** STILL NOT CONFIRMED (0 new VIX > 17.85 sessions Dec 21-23; SPY OOS n=4 -0.052R; pooled stress -0.242R). Unfiltered rolling 60d SPY +0.004R (stress -0.219R), QQQ -0.080R, IWM +0.220R (stress -0.288R). Keep SHADOW.
-- **ib-break-rvol (split after Dec 18):** 0 new OOS trades Dec 21-23; rolling 60d pooled n=30 +0.438R (ex2 +0.103R, stress +0.175R, stress ex2 -0.161R). Keep as OPEN LEAD.
-- **vwap-first-reclaim (split after Dec 18):** REJECTED on SPY (n=38 -0.314R) and QQQ (n=36 +0.020R, stress -0.381R). **SMALL-N SHADOW PITCH** drafted for IWM (PIPELINE/pitches/20261223-1450-IWM-vwap-first-reclaim-pitch.json): n=20 base +1.100R (ex2 +0.661R), stress n=19 +0.664R (ex2 +0.159R), OOS20 +0.877R base / +0.514R stress, post-Dec 18 OOS 1/1 (+3.076R) vs random -0.272R. Caveats flagged (SPY/QQQ fail, n=1 prospective OOS, ^VIX vs ^RVX, live IWM strike-band skips).
-- **New H1 gap-go-pullback:** REJECTED (pooled n=94 -0.080R, stress -0.422R, OOS20 -0.566R).
-- **New H2 midday-vwap-band-break:** REJECTED (pooled n=11 -0.218R, ex2 -0.911R, stress -0.375R).
-- **Artifacts:** STRATEGY_LAB/hunt-2026-12-23.md, STRATEGY_LAB/hunt-2026-12-23/, STRATEGY_LAB/hunt-2026-12-23-desk-lead-message.md. No changes to limits.json, active.json, strategies.py, or runner.
-- 2026-12-25 15:42 AZ: ANALYST weekly re-score (desk_checks, backtest.py (fresh run); data ['2026-10-01', '2026-12-24', 60]). No changes to active.json. Active: ['premium-credit-spreads']. Backups: results results.json.before-analyst-20261225T154218.
-
-- 2026-12-26 08:52 AZ: STRATEGY HUNT (ANALYST, Saturday weekly). Yahoo SPY/QQQ/IWM 5m 60 sessions (2026-10-01 to 2026-12-24); BS-modeled premiums, $2,000 equity / $100 budget / $0.40-$0.65 ask band / -20% stop / +100% target / 15m time stop. Re-tested pm-break-retest (VIX > 17.85 still unconfirmed, 0 new sessions, stress -0.255R), ib-break-rvol (open lead, 0 new OOS trades, stress ex2 -0.308R), vwap-first-reclaim (CRITICAL: IWM real 20d realized-vol calibration collapses modeled edge from +0.994R to -0.142R base / -0.387R stress; keep SHADOW). Tested 3 new hypotheses — orb-retest-rvol (-0.089R ex2, -0.628R stress), ib-failed-break-reclaim (-0.466R), midday-ema-vwap-squeeze (-0.595R): all REJECTED. No pitches, no recommendations; active.json, limits.json, strategies.py, runner untouched. Files: STRATEGY_LAB/hunt-2026-12-26.md, hunt-2026-12-26/, hunt-2026-12-26-recommendations.md, hunt-2026-12-26-desk-lead-message.md.
-
-## 2026-12-26 09:54 AZ — Weekly Desk Process Review (Trading Desk Lead)
 - **Fixed `engine/desk_checks/session_gap_report.py`:** Uses `common.is_trading_day` and `common.session_bounds_az` so holidays exit PASS cleanly (no `FileNotFoundError`) and NYSE early-close days check `07:30–10:55 AZ` instead of `07:30–13:55 AZ`.
 - **Fixed `engine/runner.py`:** Logs `post-entry monitor: loop ok` each minute after `first_hour` on `EARLY_CLOSE` days so early-close sessions have minute-level liveness lines (no change to full-day sessions, entries, exits, or risk).
 - **Fixed `engine/strategy_stats.py`:** Switched 95% win-rate range from Wald (`p ± 1.96*SE`, which collapsed to `100-100%` / `0-0%` on small samples) to Wilson score interval (`z = 1.95996`). Refreshed `PERFORMANCE/strategy_stats.{md,json}`.
 - **No changes** to `DESK_RULES/limits.json`, `STRATEGY_LAB/active.json`, universe, or capital. Backups saved in `STATE/backups/2026-12-26/`. All 5 engine test suites + `selftest.py` passed.
+
+## 2026-12-30 14:30 AZ (13:30 PT) — Cloud PM handoff hardening & desk_checks sync (PAPER ONLY)
+- **Root cause (Dec 30 PM handoff gap 12:38–14:00 AZ / 11:38–13:00 PT):** GitHub Actions incident `7tc25rmr251l` ("Run start delays for Actions runners") held PM run `52800234853` (dispatched 10:15:04 AM AZ) in `queued` for 3h 51m 34s until 2:06:40 PM AZ (and AM backup `52769803537` until the exact same second). AM hit its 345m job limit at 12:38:03 PM AZ while 8 follow-up PM runs cancelled each other in concurrency group `paper-main-pm`.
+- **Fixed `.github/workflows/paper-session.yml` & `engine/cloud/ci_session.py`:** Moved PM dispatch from `10:15` to `09:00 AZ` (+ added `09:05 AZ` backup cron with updated `' 16 ' || ' 17 '` role/concurrency match), bumped `--max-minutes` to `350` (`timeout-minutes: 356`), added `pm_run_inflight()` to prevent duplicate concurrency-cancelled dispatches and preserve FIFO queue position, fixed PM wait-loop `ready` lease refresh skip bug (`% 300 < 3` -> 240s monotonic timer), and added explicit `::error::` + `uncovered_handoff` lease flag if AM hits time limit without PM ready.
+- **Fixed `engine/desk_checks/skeptic_audit.py` & `config.json`:** Added `min_quote_age_seconds: -1.0` clock-skew tolerance (accepts small negatives like `-0.122s`; warns on `< -1.0s`).
+- **Synced `engine/desk_checks/session_gap_report.py` & fixed `engine/cloud/box_sync.py`:** Committed the Dec 26 early-close/holiday-aware `session_gap_report.py` and added `engine/desk_checks/*` code/config files to `ENGINE_CODE` in `box_sync.py`.
+- **Tests:** `test_alpaca_env` 26/26, `test_dec15_changes` 47/47, `test_spreads` 69/69, `test_tradier_feed` 46/46, `test_rebuild` 58/58, `selftest` ALL PASS.
+- **Untouched:** `DESK_RULES/limits.json`, `STRATEGY_LAB/active.json`, strategy rules, capital, universe.
+
+## 2026-12-30 — Wednesday strategy hunt (ANALYST)
+- hunt-2026-12-30.md + hunt-2026-12-30/. Re-tested pm-break-retest (VIX>17.85 still unconfirmed, keep SHADOW), ib-break-rvol (open lead, 0 new OOS trades), vwap-first-reclaim (keep SHADOW; IWM RV calibration flag stands). New gap-fill-through and trend-day-hod-break REJECTED. No pitches, no recommendations, nothing changed.
