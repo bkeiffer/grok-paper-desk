@@ -724,3 +724,32 @@
 2026-12-31 10:51:00 AZ entries check QQQ 0DTE [midday]: 494 completed 1m bars, last 12:50 ET, age 0s, fresh signals 0
 2026-12-31 10:51:00 AZ entries check SPY 0DTE [midday]: 467 completed 1m bars, last 12:50 ET, age 1s, fresh signals 1 key-level-retest-P
 2026-12-31 10:51:02 AZ cloud stop file found (actions job handoff/end); exiting
+2026-12-31 10:51:06 AZ runner start (pid 16572, version 2026-12-15-actions-owner, host actions)
+2026-12-31 10:51:06 AZ option chain source: Alpaca market data (indicative)
+2026-12-31 10:51:07 AZ entries check IWM 0DTE [midday]: 387 completed 1m bars, last 12:50 ET, age 7s, fresh signals 0
+2026-12-31 10:51:08 AZ entries check QQQ 0DTE [midday]: 494 completed 1m bars, last 12:50 ET, age 8s, fresh signals 0
+2026-12-31 10:51:08 AZ entries check SPY 0DTE [midday]: 467 completed 1m bars, last 12:50 ET, age 8s, fresh signals 2 vwap-ema-trend-P, key-level-retest-P
+2026-12-31 10:51:09 AZ PREMIUM-SHADOW SPY-put-credit-spread: credit 0.16 width 1.0 max loss $84.12 EV $-0.36 would_trade=False ['EV -0.36 <= 0'] (shadow, no order)
+2026-12-31 10:51:09 AZ PREMIUM-SHADOW SPY-call-credit-spread: credit 0.12 width 1.0 max loss $88.12 EV $-1.28 would_trade=False ['EV -1.28 <= 0'] (shadow, no order)
+2026-12-31 10:51:09 AZ PREMIUM-SHADOW SPY-iron-condor: credit 0.28 width 1.0 max loss $72.24 EV $-13.2 would_trade=False ['EV -13.20 <= 0'] (shadow, no order)
+2026-12-31 10:51:09 AZ PREMIUM-SHADOW QQQ-put-credit-spread: credit 0.04 width 1.0 max loss $96.12 EV $-1.66 would_trade=False ['EV -1.66 <= 0'] (shadow, no order)
+2026-12-31 10:51:09 AZ PREMIUM-SHADOW QQQ-call-credit-spread: credit 0.11 width 1.0 max loss $89.12 EV $-0.77 would_trade=False ['EV -0.77 <= 0'] (shadow, no order)
+2026-12-31 10:51:09 AZ PREMIUM-SHADOW QQQ-iron-condor: credit 0.15 width 1.0 max loss $85.24 EV $-8.18 would_trade=False ['EV -8.18 <= 0'] (shadow, no order)
+2026-12-31 10:51:10 AZ PREMIUM-SHADOW IWM-put-credit-spread: credit 0.14 width 1.0 max loss $86.12 EV $-1.6 would_trade=False ['EV -1.60 <= 0'] (shadow, no order)
+2026-12-31 10:51:10 AZ PREMIUM-SHADOW IWM-call-credit-spread: credit 0.07 width 1.0 max loss $93.12 EV $-2.94 would_trade=False ['EV -2.94 <= 0'] (shadow, no order)
+2026-12-31 10:51:10 AZ PREMIUM-SHADOW IWM-iron-condor: credit 0.21 width 1.0 max loss $79.24 EV $-16.42 would_trade=False ['EV -16.42 <= 0'] (shadow, no order)
+2026-12-31 10:52:00 AZ entries check IWM 0DTE [midday]: 388 completed 1m bars, last 12:51 ET, age 1s, fresh signals 0
+2026-12-31 10:52:00 AZ entries check QQQ 0DTE [midday]: 495 completed 1m bars, last 12:51 ET, age 1s, fresh signals 0
+2026-12-31 10:52:01 AZ entries check SPY 0DTE [midday]: 468 completed 1m bars, last 12:51 ET, age 1s, fresh signals 0
+2026-12-31 10:53:00 AZ entries check IWM 0DTE [midday]: 389 completed 1m bars, last 12:52 ET, age 1s, fresh signals 0
+2026-12-31 10:53:00 AZ entries check QQQ 0DTE [midday]: 496 completed 1m bars, last 12:52 ET, age 1s, fresh signals 0
+2026-12-31 10:53:01 AZ entries check SPY 0DTE [midday]: 469 completed 1m bars, last 12:52 ET, age 1s, fresh signals 0
+2026-12-31 10:54:00 AZ entries check IWM 0DTE [midday]: 390 completed 1m bars, last 12:53 ET, age 1s, fresh signals 0
+2026-12-31 10:54:01 AZ entries check QQQ 0DTE [midday]: 497 completed 1m bars, last 12:53 ET, age 1s, fresh signals 0
+2026-12-31 10:54:01 AZ entries check SPY 0DTE [midday]: 470 completed 1m bars, last 12:53 ET, age 1s, fresh signals 0
+2026-12-31 10:55:00 AZ entries check IWM 0DTE [midday]: 391 completed 1m bars, last 12:54 ET, age 1s, fresh signals 0
+2026-12-31 10:55:00 AZ entries check QQQ 0DTE [midday]: 498 completed 1m bars, last 12:54 ET, age 1s, fresh signals 0
+2026-12-31 10:55:01 AZ entries check SPY 0DTE [midday]: 471 completed 1m bars, last 12:54 ET, age 1s, fresh signals 0
+2026-12-31 10:56:00 AZ entries check IWM 0DTE [midday]: 392 completed 1m bars, last 12:55 ET, age 1s, fresh signals 0
+2026-12-31 10:56:01 AZ entries check QQQ 0DTE [midday]: 499 completed 1m bars, last 12:55 ET, age 1s, fresh signals 0
+2026-12-31 10:56:01 AZ entries check SPY 0DTE [midday]: 472 completed 1m bars, last 12:55 ET, age 1s, fresh signals 0
