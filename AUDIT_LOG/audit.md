@@ -459,3 +459,6 @@ EXECUTOR (paper engine): SPREAD TP confirm 1/2 20261231-0037 QQQ 2026-12-31 -664
 
 ## 2026-12-31 09:54 MST / 11:54 ET
 EXECUTOR (paper engine): PAPER SPREAD CLOSE 1 x QQQ 2026-12-31 -664C/+665C at cost 0.02 (shorts at ask, longs at bid; whole spread, no legging out). Reason: take profit: cost 0.02 <= 50% of credit 0.17 (confirmed on 2 consecutive valid marks). P&L USD +14.88 (0.18R of max loss USD 83.12). Position 20261231-0037.
+
+## 2026-12-31 10:15 MST / 12:15 ET
+EXECUTOR (paper engine): PAPER SPREAD OPEN 1 x IWM 2026-12-31 -257P/+256P (put-credit-spread) credit 0.10 (shorts at bid, longs at ask), width 1, max loss USD 90.12, max profit USD 9.88, breakevens [256.9], EV after costs USD 0.98. TP at cost 0.05, stop at cost 0.30, close by 1:50 PM AZ. Limits PASS. Position 20261231-0038.
