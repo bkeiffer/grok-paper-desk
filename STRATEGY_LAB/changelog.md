@@ -144,3 +144,6 @@ Every activation, kill, promotion and scale-up, with the reason.
 - **Synced `engine/desk_checks/session_gap_report.py` & fixed `engine/cloud/box_sync.py`:** Committed the Dec 26 early-close/holiday-aware `session_gap_report.py` and added `engine/desk_checks/*` code/config files to `ENGINE_CODE` in `box_sync.py`.
 - **Tests:** `test_alpaca_env` 26/26, `test_dec15_changes` 47/47, `test_spreads` 69/69, `test_tradier_feed` 46/46, `test_rebuild` 58/58, `selftest` ALL PASS.
 - **Untouched:** `DESK_RULES/limits.json`, `STRATEGY_LAB/active.json`, strategy rules, capital, universe.
+
+## 2026-12-30 — Wednesday strategy hunt (ANALYST)
+- hunt-2026-12-30.md + hunt-2026-12-30/. Re-tested pm-break-retest (VIX>17.85 still unconfirmed, keep SHADOW), ib-break-rvol (open lead, 0 new OOS trades), vwap-first-reclaim (keep SHADOW; IWM RV calibration flag stands). New gap-fill-through and trend-day-hod-break REJECTED. No pitches, no recommendations, nothing changed.
