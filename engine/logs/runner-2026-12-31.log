@@ -183,3 +183,19 @@
 2026-12-31 08:18:01 AZ entries check IWM 0DTE [first_hour]: 234 completed 1m bars, last 10:17 ET, age 1s, fresh signals 0
 2026-12-31 08:18:01 AZ entries check QQQ 0DTE [first_hour]: 341 completed 1m bars, last 10:17 ET, age 1s, fresh signals 1 vwap-ema-trend-P
 2026-12-31 08:18:01 AZ entries check SPY 0DTE [first_hour]: 314 completed 1m bars, last 10:17 ET, age 1s, fresh signals 0
+2026-12-31 08:19:00 AZ entries check IWM 0DTE [first_hour]: 235 completed 1m bars, last 10:18 ET, age 1s, fresh signals 0
+2026-12-31 08:19:00 AZ entries check QQQ 0DTE [first_hour]: 342 completed 1m bars, last 10:18 ET, age 1s, fresh signals 1 vwap-ema-trend-P
+2026-12-31 08:19:00 AZ entries check SPY 0DTE [first_hour]: 315 completed 1m bars, last 10:18 ET, age 1s, fresh signals 1 vwap-ema-trend-P
+2026-12-31 08:20:00 AZ entries check IWM 0DTE [first_hour]: 236 completed 1m bars, last 10:19 ET, age 0s, fresh signals 0
+2026-12-31 08:20:00 AZ entries check QQQ 0DTE [first_hour]: 343 completed 1m bars, last 10:19 ET, age 1s, fresh signals 0
+2026-12-31 08:20:00 AZ entries check SPY 0DTE [first_hour]: 316 completed 1m bars, last 10:19 ET, age 1s, fresh signals 1 vwap-ema-trend-P
+2026-12-31 08:21:00 AZ entries check IWM 0DTE [first_hour]: 237 completed 1m bars, last 10:20 ET, age 0s, fresh signals 0
+2026-12-31 08:21:00 AZ entries check QQQ 0DTE [first_hour]: 344 completed 1m bars, last 10:20 ET, age 0s, fresh signals 0
+2026-12-31 08:21:00 AZ entries check SPY 0DTE [first_hour]: 317 completed 1m bars, last 10:20 ET, age 1s, fresh signals 0
+2026-12-31 08:22:01 AZ entries check IWM 0DTE [first_hour]: 238 completed 1m bars, last 10:21 ET, age 1s, fresh signals 1 vwap-ema-trend-P
+2026-12-31 08:22:01 AZ entries check QQQ 0DTE [first_hour]: 345 completed 1m bars, last 10:21 ET, age 1s, fresh signals 0
+2026-12-31 08:22:01 AZ entries check SPY 0DTE [first_hour]: 318 completed 1m bars, last 10:21 ET, age 1s, fresh signals 0
+2026-12-31 08:23:00 AZ entries check IWM 0DTE [first_hour]: 239 completed 1m bars, last 10:22 ET, age 1s, fresh signals 0
+2026-12-31 08:23:00 AZ entries check QQQ 0DTE [first_hour]: 346 completed 1m bars, last 10:22 ET, age 1s, fresh signals 3 orb-breakout-P, pm-break-retest-P, ema13-reversion-C
+2026-12-31 08:23:01 AZ SHADOW pm-break-retest-P-202612311023-QQQ: pm-break-retest-P spot 664.38 [first_hour] NO order placed (shadow mode); would have bought 8 x QQQ261231P00659000 at ask $0.64
+2026-12-31 08:23:01 AZ entries check SPY 0DTE [first_hour]: 319 completed 1m bars, last 10:22 ET, age 1s, fresh signals 1 orb-breakout-P
